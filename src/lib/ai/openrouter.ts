@@ -3,6 +3,10 @@ import { buildCaseGenerationPrompt } from "./prompt";
 import { validateCaseWithSql } from "@/lib/sql/validator";
 
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
+// A função da Vercel morre em 300s: paramos antes para devolver um erro legível.
+const TOTAL_BUDGET_MS = 270_000;
+const CALL_TIMEOUT_MS = 150_000;
+const MIN_CALL_MS = 20_000;
 
 function extractJsonObject(rawText: string): string {
   const withoutFences = rawText
@@ -21,10 +25,12 @@ function extractJsonObject(rawText: string): string {
 async function callOpenRouter(
   apiKey: string,
   model: string,
-  messages: { role: "system" | "user" | "assistant"; content: string }[]
+  messages: { role: "system" | "user" | "assistant"; content: string }[],
+  timeoutMs: number
 ): Promise<string> {
   const response = await fetch(OPENROUTER_URL, {
     method: "POST",
+    signal: AbortSignal.timeout(timeoutMs),
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
@@ -59,20 +65,22 @@ export async function generateCaseWithOpenRouter(
     throw new Error("MISSING_API_KEY");
   }
 
-  const configuredModel = process.env.OPENROUTER_MODEL?.trim() || "openrouter/free";
+  // Grátis mais rápidos que passaram na validação em dez/2026; "openrouter/free" estourava o tempo.
+  const configuredModel =
+    process.env.OPENROUTER_MODEL?.trim() || "prime-intellect/intellect-4:free";
   const models = Array.from(
     new Set([
       configuredModel,
-      "openrouter/free",
-      "google/gemma-3-27b-it:free",
-      "meta-llama/llama-3.3-70b-instruct:free",
+      "prime-intellect/intellect-4:free",
+      "nvidia/nemotron-3-ultra-550b-a55b:free",
     ])
   );
 
   const basePrompt = buildCaseGenerationPrompt(theme);
-  let lastError = "Falha desconhecida ao gerar caso.";
+  const errors: string[] = [];
+  const deadline = Date.now() + TOTAL_BUDGET_MS;
 
-  for (const model of models) {
+  outer: for (const model of models) {
     const messages: { role: "system" | "user" | "assistant"; content: string }[] = [
       {
         role: "system",
@@ -83,8 +91,15 @@ export async function generateCaseWithOpenRouter(
     ];
 
     for (let attempt = 0; attempt < 2; attempt++) {
+      const remaining = deadline - Date.now();
+      if (remaining < MIN_CALL_MS) break outer;
       try {
-        const raw = await callOpenRouter(apiKey, model, messages);
+        const raw = await callOpenRouter(
+          apiKey,
+          model,
+          messages,
+          Math.min(CALL_TIMEOUT_MS, remaining)
+        );
         const jsonStr = extractJsonObject(raw);
         const parsed = JSON.parse(jsonStr);
 
@@ -108,7 +123,14 @@ export async function generateCaseWithOpenRouter(
 
         return zodResult.data;
       } catch (err) {
-        lastError = err instanceof Error ? err.message : String(err);
+        if (err instanceof Error && err.name === "TimeoutError") {
+          errors.push(`${model}: demorou demais para responder`);
+          continue outer; // modelo lento: tenta o próximo em vez de repetir
+        }
+        const lastError = err instanceof Error ? err.message : String(err);
+        errors.push(`${model}: ${lastError.slice(0, 160)}`);
+        // 429/5xx: repetir no mesmo modelo só gasta tempo, pula para o próximo.
+        if (lastError.startsWith("OpenRouter HTTP")) continue outer;
         messages.push({
           role: "user",
           content: `O JSON anterior falhou na validação: ${lastError}. Corrija e retorne APENAS o JSON válido completo.`,
@@ -117,5 +139,5 @@ export async function generateCaseWithOpenRouter(
     }
   }
 
-  throw new Error(lastError);
+  throw new Error(errors.join(" | ") || "Falha desconhecida ao gerar caso.");
 }
