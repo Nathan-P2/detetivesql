@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, Landmark, Newspaper as PaperIcon } from "lucide-react";
 import { Backdrop } from "@/components/scene/Backdrop";
+import { playSfx } from "@/lib/audio/sfx";
 import type { Save } from "@/lib/campaign/progress";
 import { updateSave } from "@/lib/campaign/store";
 import type { EndingStep } from "@/lib/campaign/types";
@@ -32,6 +33,7 @@ export function Finale({ step, save, onEnd }: { step: EndingStep; save: Save; on
                 className="verdict-option paper rise"
                 style={{ "--i": i + 1 } as React.CSSProperties}
                 onClick={() => {
+                  playSfx("chapterDone", { enabled: save.sfx });
                   updateSave((s) => ({ ending: e.id, endings: [...new Set([...s.endings, e.id])] }));
                   setPicked(e.id);
                   setPhase("paper");

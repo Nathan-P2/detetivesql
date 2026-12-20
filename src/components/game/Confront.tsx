@@ -5,6 +5,7 @@ import { Gavel } from "lucide-react";
 import { Character } from "@/components/cast/Character";
 import { Backdrop } from "@/components/scene/Backdrop";
 import { SCENERY } from "@/components/scene/places";
+import { playSfx } from "@/lib/audio/sfx";
 import { CAST } from "@/lib/campaign/cast";
 import { cluesUpTo, confrontXp, type Save } from "@/lib/campaign/progress";
 import { updateSave } from "@/lib/campaign/store";
@@ -39,12 +40,14 @@ function Statement({
   step,
   index,
   clues,
+  sfx,
   onMiss,
   onBreak,
 }: {
   step: ConfrontStep;
   index: number;
   clues: MissionStep[];
+  sfx: boolean;
   onMiss: () => void;
   onBreak: () => void;
 }) {
@@ -58,9 +61,11 @@ function Statement({
   const present = () => {
     if (!selected || broken) return;
     if (lie.proofs.includes(selected)) {
+      playSfx("lieBroken", { enabled: sfx });
       setBroken(true);
       return;
     }
+    playSfx("confrontMiss", { enabled: sfx });
     setSpent(new Set(spent).add(selected));
     setSelected(null);
     onMiss();
@@ -146,6 +151,7 @@ export function Confront({
         step={step}
         index={lie}
         clues={save.perks.includes("labia") ? thinOut(clues, proofs) : clues}
+        sfx={save.sfx}
         onMiss={miss}
         onBreak={() => setAt(at + 1)}
       />

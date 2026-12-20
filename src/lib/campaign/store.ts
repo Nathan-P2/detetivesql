@@ -1,7 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { NEW_SAVE, type Save } from "./progress";
+import { playSfx } from "@/lib/audio/sfx";
+import { MEDALS, NEW_SAVE, type Save } from "./progress";
 
 const KEY = "detetive_sql_campanha_v2";
 
@@ -39,6 +40,12 @@ export function updateSave(change: (save: Save) => Partial<Save>): Save {
     localStorage.setItem(KEY, JSON.stringify(cache));
   } catch {
     // Private mode or full storage: the campaign goes on, it just will not be remembered.
+  }
+  if (before.name && cache.name && cache.sfx) {
+    const unlocked = MEDALS.some((m) => !m.won(before) && m.won(cache!));
+    if (unlocked) {
+      setTimeout(() => playSfx("medal", { enabled: cache?.sfx }), 650);
+    }
   }
   listeners.forEach((l) => l());
   return cache;

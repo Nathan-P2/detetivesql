@@ -6,6 +6,7 @@ import { Character } from "@/components/cast/Character";
 import { HAIRS, SKINS, TONES } from "@/components/cast/player";
 import { Backdrop } from "@/components/scene/Backdrop";
 import { SCENERY } from "@/components/scene/places";
+import { playSfx } from "@/lib/audio/sfx";
 import { NEW_SAVE, type Look, type Save } from "@/lib/campaign/progress";
 import "./enlist.css";
 
@@ -46,7 +47,10 @@ export function Enlist({ signed, onSign }: { signed: boolean; onSign: (who: Pick
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (name.trim() && !signed) onSign({ name: name.trim(), look, voices });
+    if (name.trim() && !signed) {
+      playSfx("stamp");
+      onSign({ name: name.trim(), look, voices });
+    }
   };
 
   return (

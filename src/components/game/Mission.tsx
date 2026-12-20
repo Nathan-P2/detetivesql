@@ -7,6 +7,7 @@ import { Backdrop } from "@/components/scene/Backdrop";
 import { ResultTable } from "@/components/sql/ResultTable";
 import { SchemaExplorer } from "@/components/sql/SchemaExplorer";
 import { SqlEditor, type SqlEditorHandle } from "@/components/sql/SqlEditor";
+import { playSfx } from "@/lib/audio/sfx";
 import { CAST } from "@/lib/campaign/cast";
 import { MANUAL } from "@/lib/campaign/manual";
 import { missionXp, outfitOf, starsFor, type Save } from "@/lib/campaign/progress";
@@ -91,6 +92,9 @@ export function Mission({
     setAsked(text);
     setResult(next);
     setPrinted((was) => was || printsAnswer(next, step.answer));
+    if (next.error) playSfx("queryError", { enabled: save.sfx });
+    else if (isBreakthrough(next, step.answer)) playSfx("clueFound", { enabled: save.sfx });
+    else playSfx("queryRun", { enabled: save.sfx });
     updateSave((s) => ({
       queries: s.queries + 1,
       tampered: s.tampered || !!next.tampered,
@@ -105,8 +109,10 @@ export function Mission({
     if (!isAccepted(answer, step.answer)) {
       keepLog({ misses: log.misses + 1 });
       setVerdict({ kind: "miss", key });
+      playSfx("wrongAnswer", { enabled: save.sfx });
     } else if (!printed) {
       setVerdict({ kind: "unprinted", key });
+      playSfx("unprinted", { enabled: save.sfx });
     } else {
       const best = Math.max(log.stars, worth);
       setVerdict(null);
@@ -219,7 +225,14 @@ export function Mission({
           {log.hints < 3 ? (
             <>
               {log.hints === 0 && <p className="text-muted">Ele passou por aqui antes de você. Três anotações sobre este caso.</p>}
-              <button type="button" className="btn btn-line mt-3" onClick={() => keepLog({ hints: log.hints + 1 })}>
+              <button
+                type="button"
+                className="btn btn-line mt-3"
+                onClick={() => {
+                  keepLog({ hints: log.hints + 1 });
+                  playSfx("hint", { enabled: save.sfx });
+                }}
+              >
                 {["Abrir a primeira anotação", "Abrir o esqueleto da pergunta", "Abrir a pergunta inteira"][log.hints]}
               </button>
               <p className="mt-2 text-[0.9375rem] text-muted">

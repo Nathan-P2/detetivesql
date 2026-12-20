@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Phone, ScrollText, SkipForward } from "lucide-re
 import { Character } from "@/components/cast/Character";
 import { Backdrop } from "@/components/scene/Backdrop";
 import { SCENERY } from "@/components/scene/places";
+import { playSfx } from "@/lib/audio/sfx";
 import { hushVoices, prepareLine, setVoiceRate, speakLine } from "@/lib/audio/voices";
 import { CAST } from "@/lib/campaign/cast";
 import { outfitOf, type Save } from "@/lib/campaign/progress";
@@ -105,6 +106,7 @@ export function Scene({
     if (!option) return;
     updateSave((s) => ({ choices: { ...s.choices, [`${id}:${at}`]: option.trait } }));
     setGain({ trait: option.trait, key: at });
+    playSfx("traitGain", { enabled: save.sfx });
     setBeats(beats.toSpliced(at, 1, { who: "voce", mood: "neutro", text: option.text }, ...option.reply));
   };
 

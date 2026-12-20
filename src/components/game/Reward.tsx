@@ -1,7 +1,8 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useEffect, useEffectEvent, type CSSProperties } from "react";
 import { ArrowRight, Star } from "lucide-react";
+import { playSfx } from "@/lib/audio/sfx";
 import { isFinished, RANKS, rankOf, type Save } from "@/lib/campaign/progress";
 import { Dialog } from "./ui";
 import "./reward.css";
@@ -46,6 +47,14 @@ export function Reward({
   save: Save;
   onEnd: () => void;
 }) {
+  const announce = useEffectEvent(() => {
+    if (stars !== undefined) playSfx("missionWin", { enabled: save.sfx, stars });
+    else playSfx("confrontWin", { enabled: save.sfx });
+  });
+  useEffect(() => {
+    if (open) announce();
+  }, [open]);
+
   return (
     <Dialog open={open} label={stamp} className="reward">
       {open && (

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Gavel, Plus } from "lucide-react";
 import { Character } from "@/components/cast/Character";
 import { Backdrop } from "@/components/scene/Backdrop";
+import { playSfx } from "@/lib/audio/sfx";
 import { CAST, type CastId } from "@/lib/campaign/cast";
 import { cluesUpTo, type Save } from "@/lib/campaign/progress";
 import type { AccuseStep } from "@/lib/campaign/types";
@@ -61,6 +62,7 @@ export function Accuse({
     } else {
       miss();
       setVerdict({ named, held, key: (verdict?.key ?? 0) + 1 });
+      playSfx("confrontMiss", { enabled: save.sfx });
     }
   };
 

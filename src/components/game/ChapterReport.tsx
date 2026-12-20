@@ -1,8 +1,10 @@
 "use client";
 
+import { useEffect, useEffectEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import { Backdrop } from "@/components/scene/Backdrop";
+import { playSfx } from "@/lib/audio/sfx";
 import { CHAPTERS } from "@/lib/campaign/chapters";
 import { chapterStars, type Save } from "@/lib/campaign/progress";
 import type { Chapter } from "@/lib/campaign/types";
@@ -28,6 +30,11 @@ export function ChapterReport({
   const { earned, total } = chapterStars(save, chapter.number);
   const last = chapter.steps.at(-1);
   const ending = last?.kind === "ending" ? last.endings.find((e) => e.id === save.ending) : undefined;
+
+  const announce = useEffectEvent(() => playSfx("chapterDone", { enabled: save.sfx }));
+  useEffect(() => {
+    announce();
+  }, []);
 
   return (
     <div className="report">

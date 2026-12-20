@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { Character } from "@/components/cast/Character";
 import { Backdrop } from "@/components/scene/Backdrop";
 import { SCENERY } from "@/components/scene/places";
+import { playSfx } from "@/lib/audio/sfx";
 import { outfitFor, PERKS, RANKS, type PerkId, type Save } from "@/lib/campaign/progress";
 import { updateSave } from "@/lib/campaign/store";
 import "./rankup.css";
@@ -16,6 +17,11 @@ export function RankUp({ save }: { save: Save }) {
   const outfit = outfitFor(rank);
   const [perk, setPerk] = useState<PerkId | null>(null);
   const left = (Object.keys(PERKS) as PerkId[]).filter((id) => !save.perks.includes(id));
+
+  const fanfare = useEffectEvent(() => playSfx("rankUp", { enabled: save.sfx }));
+  useEffect(() => {
+    fanfare();
+  }, []);
 
   return (
     <div className="rankup" style={{ "--luz": SCENERY.gabinete.light } as React.CSSProperties}>
@@ -45,7 +51,11 @@ export function RankUp({ save }: { save: Save }) {
           type="button"
           className="btn btn-amber mt-6 w-full sm:w-auto"
           disabled={!perk}
-          onClick={() => perk && updateSave((s) => ({ perks: [...s.perks, perk] }))}
+          onClick={() => {
+            if (!perk) return;
+            playSfx("stamp", { enabled: save.sfx });
+            updateSave((s) => ({ perks: [...s.perks, perk] }));
+          }}
         >
           Assumir o posto
         </button>

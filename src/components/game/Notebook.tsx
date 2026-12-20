@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { Check, Copy, X } from "lucide-react";
 import { Character } from "@/components/cast/Character";
+import { playSfx } from "@/lib/audio/sfx";
 import { CAST } from "@/lib/campaign/cast";
 import { CHAPTERS } from "@/lib/campaign/chapters";
 import { MANUAL, type TechniqueId } from "@/lib/campaign/manual";
@@ -93,6 +94,22 @@ function Settings({ save }: { save: Save }) {
   const id = useId();
   return (
     <div className="grid content-start gap-8">
+      <section>
+        <h3>Sons</h3>
+        <label className="notebook-check">
+          <input
+            type="checkbox"
+            checked={save.sfx}
+            onChange={(e) => {
+              const sfx = e.target.checked;
+              updateSave(() => ({ sfx }));
+              if (sfx) playSfx("clueFound", { enabled: true });
+            }}
+          />
+          Efeitos sonoros
+        </label>
+        <p className="mt-1 leading-6 text-muted">Carimbos, alertas da Matilde, conquistas, promoções e erros.</p>
+      </section>
       <section>
         <h3>Vozes</h3>
         <label className="notebook-check">

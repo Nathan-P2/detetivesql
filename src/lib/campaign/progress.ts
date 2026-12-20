@@ -21,6 +21,7 @@ export interface Save {
   notes: string;
   history: string[];
   voices: boolean;
+  sfx: boolean;
   rate: number;
 }
 
@@ -46,6 +47,7 @@ export const NEW_SAVE: Save = {
   notes: "",
   history: [],
   voices: false,
+  sfx: true,
   rate: 1,
 };
 
