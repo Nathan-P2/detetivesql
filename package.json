@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/lib/campaign/campaign.test.mts",
+    "test": "tsx --test src/lib/campaign/campaign.test.mts src/lib/tts/tts.test.mts",
     "postinstall": "cp node_modules/sql.js/dist/sql-wasm.wasm public/sql-wasm.wasm"
   },
   "dependencies": {

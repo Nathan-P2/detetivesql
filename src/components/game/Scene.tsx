@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useEffectEvent, useMemo, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Phone, ScrollText, SkipForward } from "lucide-react";
 import { Character } from "@/components/cast/Character";
 import { Backdrop } from "@/components/scene/Backdrop";
 import { SCENERY } from "@/components/scene/places";
-import { hushVoices, prepareLine, speakLine } from "@/lib/audio/voices";
+import { hushVoices, prepareLine, setVoiceRate, speakLine } from "@/lib/audio/voices";
 import { CAST } from "@/lib/campaign/cast";
 import { outfitOf, type Save } from "@/lib/campaign/progress";
 import { readScript } from "@/lib/campaign/screenplay";
@@ -127,12 +127,17 @@ export function Scene({
   const spoken = line ? say(line.text) : "";
   const nextBeat = beats[find(beats, at + 1, 1, playable)];
   const ahead = isLine(nextBeat) ? nextBeat : null;
+  const rateRef = useRef(save.rate);
+  useEffect(() => {
+    rateRef.current = save.rate;
+    setVoiceRate(save.rate);
+  }, [save.rate]);
   useEffect(() => {
     if (!save.voices || !line) return;
-    void speakLine(line.who, spoken, save.rate);
-    if (ahead) void prepareLine(ahead.who, ahead.text.replaceAll("{nome}", save.name), save.rate).catch(() => {});
+    void speakLine(line.who, spoken, rateRef.current, { mood: line.mood, via: line.via });
+    if (ahead) void prepareLine(ahead.who, ahead.text.replaceAll("{nome}", save.name), { mood: ahead.mood }).catch(() => {});
     return hushVoices;
-  }, [line, spoken, ahead, save.voices, save.rate, save.name]);
+  }, [line, spoken, ahead, save.voices, save.name]);
 
   const speaker = line && line.who !== "narra" ? line.who : null;
   const talking = !!line && !complete;
