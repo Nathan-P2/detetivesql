@@ -4,6 +4,7 @@ import { CAST, NARRATOR_VOICE } from "@/lib/campaign/cast";
 import { MOODS } from "@/lib/campaign/types";
 import { escapeXml, normalizeSpeechText } from "./normalize";
 import { PROSODY_BOUNDS, parseMood, resolveProsody } from "./prosody";
+import { GEMINI_CAST, buildGeminiPrompt, pcmToWav, type SpeakerId } from "./gemini-cast";
 
 test("normalizeSpeechText handles abbreviations and ordinals", () => {
   assert.equal(normalizeSpeechText("Detetive da S.Q.L., ramal de V.K."), "Detetive da Ésse Quê Éle, ramal de Vê Ká");
@@ -119,4 +120,32 @@ test("resolveProsody clamps pitch, rate, and volume strictly across all moods an
   // Unknown mood falls back to neutro.
   assert.equal(parseMood("desconhecido"), "neutro");
   assert.equal(resolveProsody(NARRATOR_VOICE, "invalido").mood, "neutro");
+});
+
+test("GEMINI_CAST assigns 11 unique prebuilt voices and builds acting prompts", () => {
+  const speakers: SpeakerId[] = ["narra", ...(Object.keys(CAST) as (keyof typeof CAST)[])];
+  const voices = new Set<string>();
+  for (const s of speakers) {
+    const profile = GEMINI_CAST[s];
+    assert.ok(profile, `missing Gemini profile for ${s}`);
+    assert.ok(profile.voiceName.length > 0);
+    assert.ok(profile.direction.length > 20);
+    voices.add(profile.voiceName);
+  }
+  assert.equal(voices.size, speakers.length, "every speaker should have a distinct Gemini voice");
+
+  const prompt = buildGeminiPrompt("rangel", "Feche a porta.", "bravo", "tel");
+  assert.match(prompt, /português brasileiro/i);
+  assert.match(prompt, /telefone/i);
+  assert.match(prompt, /"Feche a porta\."/);
+});
+
+test("pcmToWav wraps raw 24kHz mono 16-bit PCM with a valid RIFF/WAVE header", () => {
+  const pcm = Buffer.alloc(4800, 0x12);
+  const wav = pcmToWav(pcm, 24000, 1, 16);
+  assert.equal(wav.length, 44 + pcm.length);
+  assert.equal(wav.subarray(0, 4).toString("ascii"), "RIFF");
+  assert.equal(wav.subarray(8, 12).toString("ascii"), "WAVE");
+  assert.equal(wav.readUInt32LE(24), 24000);
+  assert.equal(wav.readUInt32LE(40), pcm.length);
 });

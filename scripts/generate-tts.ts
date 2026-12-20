@@ -1,0 +1,222 @@
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { CHAPTERS } from "../src/lib/campaign/chapters/index";
+import { readScript } from "../src/lib/campaign/screenplay";
+import type { Beat, Line, Mood } from "../src/lib/campaign/types";
+import { normalizeSpeechText } from "../src/lib/tts/normalize";
+import { synthesizeGeminiRaw } from "../src/lib/tts/provider";
+import type { SpeakerId } from "../src/lib/tts/gemini-cast";
+
+const ROOT = process.cwd();
+const OUT_DIR = path.join(ROOT, "public", "audio", "lines");
+const MANIFEST_PATH = path.join(ROOT, "src", "lib", "audio", "manifest.json");
+
+interface TargetLine {
+  key: string;
+  id: string;
+  who: SpeakerId;
+  mood: Mood;
+  via?: Line["via"];
+  text: string;
+}
+
+function loadEnvFile() {
+  const envPath = path.join(ROOT, ".env");
+  if (!existsSync(envPath)) return;
+  const raw = readFileSync(envPath, "utf8");
+  for (const line of raw.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const eq = trimmed.indexOf("=");
+    if (eq <= 0) continue;
+    const k = trimmed.slice(0, eq).trim();
+    const v = trimmed
+      .slice(eq + 1)
+      .trim()
+      .replace(/^["']|["']$/g, "");
+    if (!process.env[k]) process.env[k] = v;
+  }
+}
+
+function collectFromBeats(beats: Beat[], acc: Map<string, TargetLine>) {
+  const add = (who: SpeakerId, mood: Mood, text: string, via?: Line["via"]) => {
+    if (text.includes("{nome}")) return; // Dynamic player name — synthesized at runtime.
+    const key = `${who}|${mood}|${text}`;
+    if (acc.has(key)) return;
+    const hash = createHash("sha1").update(key).digest("hex").slice(0, 10);
+    acc.set(key, { key, id: `${who}-${hash}`, who, mood, via, text });
+  };
+
+  for (const beat of beats) {
+    if ("place" in beat) continue;
+    if ("options" in beat) {
+      for (const opt of beat.options) {
+        add("voce", "neutro", opt.text);
+        for (const reply of opt.reply) {
+          add(reply.who, reply.mood, reply.text, reply.via);
+        }
+      }
+    } else {
+      add(beat.who, beat.mood, beat.text, beat.via);
+    }
+  }
+}
+
+function collectAllStaticLines(): TargetLine[] {
+  const acc = new Map<string, TargetLine>();
+  for (const ch of CHAPTERS) {
+    for (const step of ch.steps) {
+      if (step.kind === "scene") {
+        collectFromBeats(readScript(step.script), acc);
+      } else if (step.kind === "confront") {
+        collectFromBeats(readScript(step.intro), acc);
+        for (const lie of step.lies) {
+          collectFromBeats(readScript(lie.broken), acc);
+        }
+        collectFromBeats(readScript(step.outro), acc);
+      } else if (step.kind === "accuse") {
+        collectFromBeats(readScript(step.intro), acc);
+        collectFromBeats(readScript(step.outro), acc);
+      } else if (step.kind === "ending") {
+        collectFromBeats(readScript(step.intro), acc);
+        for (const end of step.endings) {
+          collectFromBeats(readScript(end.script), acc);
+        }
+        collectFromBeats(readScript(step.epilogue), acc);
+      }
+    }
+  }
+  return [...acc.values()];
+}
+
+function pickSample(all: TargetLine[]): TargetLine[] {
+  const wanted: SpeakerId[] = ["rangel", "iris", "bruno", "clara"];
+  const picked: TargetLine[] = [];
+  for (const who of wanted) {
+    const match =
+      all.find((l) => l.who === who && l.mood !== "neutro" && l.text.length >= 45) ??
+      all.find((l) => l.who === who && l.text.length >= 45) ??
+      all.find((l) => l.who === who);
+    if (match) picked.push(match);
+  }
+  return picked;
+}
+
+function encodePcmToMp3(pcm: Buffer, sampleRate: number, outFile: string) {
+  const res = spawnSync(
+    "ffmpeg",
+    [
+      "-y",
+      "-f",
+      "s16le",
+      "-ar",
+      String(sampleRate),
+      "-ac",
+      "1",
+      "-i",
+      "pipe:0",
+      "-codec:a",
+      "libmp3lame",
+      "-b:a",
+      "96k",
+      "-f",
+      "mp3",
+      outFile,
+    ],
+    { input: pcm, stdio: ["pipe", "ignore", "pipe"] }
+  );
+  if (res.status !== 0) {
+    throw new Error(`ffmpeg falhou (${res.status}): ${res.stderr.toString("utf8").slice(0, 200)}`);
+  }
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function generateWithRetry(target: TargetLine, maxAttempts = 5) {
+  const normalized = normalizeSpeechText(target.text);
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await synthesizeGeminiRaw({
+        who: target.who,
+        text: normalized,
+        mood: target.mood,
+        via: target.via,
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      const isRateLimit = msg.includes("(429)") || msg.includes("(503)") || msg.includes("RESOURCE_EXHAUSTED");
+      if (!isRateLimit || attempt === maxAttempts) throw err;
+      const waitMs = Math.min(60_000, 6_000 * attempt);
+      console.log(`  [429/503] aguardando ${Math.round(waitMs / 1000)}s (tentativa ${attempt}/${maxAttempts})...`);
+      await sleep(waitMs);
+    }
+  }
+  throw new Error("Falha inesperada ao gerar áudio.");
+}
+
+async function main() {
+  loadEnvFile();
+  if (!process.env.GEMINI_API_KEY?.trim()) {
+    console.error("Erro: defina GEMINI_API_KEY no arquivo .env antes de rodar este script.");
+    process.exit(1);
+  }
+
+  const args = new Set(process.argv.slice(2));
+  const isSample = args.has("--sample");
+  const force = args.has("--force");
+  const delayArg = process.argv.find((a) => a.startsWith("--delay="));
+  const delayMs = delayArg ? Number.parseInt(delayArg.split("=")[1], 10) : 2500;
+
+  mkdirSync(OUT_DIR, { recursive: true });
+  const manifest: Record<string, string> = existsSync(MANIFEST_PATH)
+    ? (JSON.parse(readFileSync(MANIFEST_PATH, "utf8")) as Record<string, string>)
+    : {};
+
+  const all = collectAllStaticLines();
+  const targets = isSample ? pickSample(all) : all;
+
+  console.log(
+    `[tts] modo=${isSample ? "sample" : "full"} | alvo=${targets.length} falas (total estático=${all.length}) | modelo=${process.env.TTS_GEMINI_MODEL || "gemini-2.5-flash-preview-tts"}`
+  );
+
+  let generated = 0;
+  let skipped = 0;
+
+  for (let i = 0; i < targets.length; i++) {
+    const t = targets[i];
+    const relUrl = `/audio/lines/${t.id}.mp3`;
+    const outFile = path.join(OUT_DIR, `${t.id}.mp3`);
+
+    if (!force && existsSync(outFile) && manifest[t.key] === relUrl) {
+      skipped++;
+      continue;
+    }
+
+    process.stdout.write(`[${i + 1}/${targets.length}] ${t.who} (${t.mood}) -> ${t.id}.mp3 ... `);
+    const raw = await generateWithRetry(t);
+
+    if (raw.mimeType.toLowerCase().includes("mpeg") || raw.mimeType.toLowerCase().includes("mp3")) {
+      writeFileSync(outFile, raw.data);
+    } else {
+      encodePcmToMp3(raw.data, raw.sampleRate, outFile);
+    }
+
+    manifest[t.key] = relUrl;
+    writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
+    generated++;
+    console.log(`ok (${raw.sampleRate}Hz)`);
+
+    if (i < targets.length - 1 && delayMs > 0) {
+      await sleep(delayMs);
+    }
+  }
+
+  console.log(`[tts] concluído: ${generated} gerados, ${skipped} já existentes, ${Object.keys(manifest).length} no manifesto.`);
+}
+
+main().catch((err) => {
+  console.error("[tts] erro fatal:", err);
+  process.exit(1);
+});

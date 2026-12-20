@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "tsx --test src/lib/campaign/campaign.test.mts src/lib/tts/tts.test.mts",
+    "tts:sample": "tsx scripts/generate-tts.ts --sample",
+    "tts:generate": "tsx scripts/generate-tts.ts",
     "postinstall": "cp node_modules/sql.js/dist/sql-wasm.wasm public/sql-wasm.wasm"
   },
   "dependencies": {

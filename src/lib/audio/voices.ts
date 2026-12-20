@@ -1,4 +1,7 @@
 import type { Line, Mood } from "@/lib/campaign/types";
+import rawManifest from "./manifest.json";
+
+const STATIC_AUDIO = rawManifest as Record<string, string>;
 
 type Who = Line["who"];
 type Via = Line["via"];
@@ -81,6 +84,7 @@ function applyPlaybackRate(audio: HTMLAudioElement, rate: number) {
 }
 
 function revokeOrDefer(url: string) {
+  if (!url.startsWith("blob:")) return;
   if (url === activeUrl) {
     deferredRevocations.add(url);
     return;
@@ -210,6 +214,9 @@ export function setVoiceRate(rate: number) {
 export function prepareLine(who: Who, text: string, options?: SpeakOptions): Promise<string> {
   const mood: Mood = options?.mood ?? "neutro";
   const key = `${who}|${mood}|${text}`;
+  const staticUrl = STATIC_AUDIO[key];
+  if (staticUrl) return Promise.resolve(staticUrl);
+
   const existing = lines.get(key);
   if (existing) {
     // Refresh LRU position.
@@ -221,7 +228,7 @@ export function prepareLine(who: Who, text: string, options?: SpeakOptions): Pro
   const pending = fetch("/api/tts", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ who, text, mood }),
+    body: JSON.stringify({ who, text, mood, via: options?.via }),
   }).then(async (response) => {
     if (!response.ok) throw new Error(`voz: ${response.status}`);
     const objectUrl = URL.createObjectURL(await response.blob());

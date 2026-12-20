@@ -1,21 +1,31 @@
 import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
-import type { Mood } from "@/lib/campaign/types";
+import type { Line, Mood } from "@/lib/campaign/types";
+import { buildGeminiPrompt, geminiProfileFor, pcmToWav, type SpeakerId } from "./gemini-cast";
 import { escapeXml } from "./normalize";
 
-export type TtsProviderName = "openai" | "azure" | "edge";
+export type TtsProviderName = "gemini" | "openai" | "azure" | "edge";
 
 export interface SynthesizeRequest {
+  who?: SpeakerId;
   voiceId: string;
   text: string;
   pitch: string;
   rate: string;
   volume: string;
   mood?: Mood;
+  via?: Line["via"];
+}
+
+export interface SynthesizeResult {
+  buffer: Buffer;
+  contentType: string;
+  provider: TtsProviderName;
 }
 
 const EDGE_CONNECT_TIMEOUT_MS = 10_000;
 const EDGE_SYNTHESIS_TIMEOUT_MS = 15_000;
-const HTTP_TIMEOUT_MS = 15_000;
+const HTTP_TIMEOUT_MS = 20_000;
+const GEMINI_TIMEOUT_MS = 30_000;
 
 const MOOD_INSTRUCTIONS: Record<Mood, string> = {
   neutro: "tom calmo e natural de rádio-teatro noir brasileiro",
@@ -28,6 +38,11 @@ const MOOD_INSTRUCTIONS: Record<Mood, string> = {
 };
 
 export function activeProviderName(): TtsProviderName {
+  const forced = process.env.TTS_PROVIDER?.trim().toLowerCase();
+  if (forced === "gemini" || forced === "openai" || forced === "azure" || forced === "edge") {
+    return forced;
+  }
+  if (process.env.GEMINI_API_KEY?.trim()) return "gemini";
   if (process.env.OPENAI_API_KEY?.trim()) return "openai";
   if (process.env.AZURE_SPEECH_KEY?.trim() && process.env.AZURE_SPEECH_REGION?.trim()) return "azure";
   return "edge";
@@ -44,7 +59,92 @@ function voiceLocaleFor(voiceId: string): string {
   return match ? match[1] : "pt-BR";
 }
 
-async function synthesizeWithOpenAI(req: SynthesizeRequest): Promise<Buffer> {
+export interface GeminiRawAudio {
+  data: Buffer;
+  mimeType: string;
+  sampleRate: number;
+}
+
+/**
+ * Calls Gemini 2.5 TTS (`generateContent` with `responseModalities: ["AUDIO"]`) and returns raw PCM/audio bytes.
+ */
+export async function synthesizeGeminiRaw(req: {
+  who?: SpeakerId;
+  text: string;
+  mood?: Mood;
+  via?: Line["via"];
+  apiKey?: string;
+  model?: string;
+}): Promise<GeminiRawAudio> {
+  const apiKey = (req.apiKey ?? process.env.GEMINI_API_KEY)?.trim();
+  if (!apiKey) throw new Error("GEMINI_API_KEY não configurada.");
+
+  const model = (req.model ?? process.env.TTS_GEMINI_MODEL)?.trim() || "gemini-2.5-flash-preview-tts";
+  const profile = geminiProfileFor(req.who);
+  const prompt = buildGeminiPrompt(req.who, req.text, req.mood ?? "neutro", req.via);
+
+  const response = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseModalities: ["AUDIO"],
+          speechConfig: {
+            voiceConfig: {
+              prebuiltVoiceConfig: { voiceName: profile.voiceName },
+            },
+          },
+        },
+      }),
+      signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
+    }
+  );
+
+  if (!response.ok) {
+    const detail = await response.text().catch(() => "");
+    throw new Error(`Gemini TTS falhou (${response.status})${detail ? `: ${detail.slice(0, 180)}` : ""}`);
+  }
+
+  const payload = (await response.json()) as {
+    candidates?: Array<{
+      content?: { parts?: Array<{ inlineData?: { mimeType?: string; data?: string } }> };
+    }>;
+  };
+  const inline = payload.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data)?.inlineData;
+  if (!inline?.data) throw new Error("Gemini TTS retornou resposta sem áudio.");
+
+  const data = Buffer.from(inline.data, "base64");
+  if (data.length === 0) throw new Error("Gemini TTS retornou áudio vazio.");
+
+  const mimeType = inline.mimeType || "audio/L16;codec=pcm;rate=24000";
+  const rateMatch = mimeType.match(/rate=(\d+)/i);
+  const sampleRate = rateMatch ? Number.parseInt(rateMatch[1], 10) : 24000;
+
+  return { data, mimeType, sampleRate };
+}
+
+async function synthesizeWithGemini(req: SynthesizeRequest): Promise<SynthesizeResult> {
+  const raw = await synthesizeGeminiRaw({
+    who: req.who,
+    text: req.text,
+    mood: req.mood,
+    via: req.via,
+  });
+
+  if (raw.mimeType.toLowerCase().includes("mpeg") || raw.mimeType.toLowerCase().includes("mp3")) {
+    return { buffer: raw.data, contentType: "audio/mpeg", provider: "gemini" };
+  }
+  if (raw.mimeType.toLowerCase().includes("wav")) {
+    return { buffer: raw.data, contentType: "audio/wav", provider: "gemini" };
+  }
+  // Gemini TTS returns raw 16-bit signed LE mono PCM (audio/L16;codec=pcm;rate=24000).
+  return { buffer: pcmToWav(raw.data, raw.sampleRate, 1, 16), contentType: "audio/wav", provider: "gemini" };
+}
+
+async function synthesizeWithOpenAI(req: SynthesizeRequest): Promise<SynthesizeResult> {
   const apiKey = process.env.OPENAI_API_KEY!.trim();
   const model = process.env.TTS_OPENAI_MODEL?.trim() || "gpt-4o-mini-tts";
   const moodHint = MOOD_INSTRUCTIONS[req.mood ?? "neutro"];
@@ -75,10 +175,10 @@ async function synthesizeWithOpenAI(req: SynthesizeRequest): Promise<Buffer> {
 
   const buffer = Buffer.from(await response.arrayBuffer());
   if (buffer.length === 0) throw new Error("Áudio vazio.");
-  return buffer;
+  return { buffer, contentType: "audio/mpeg", provider: "openai" };
 }
 
-async function synthesizeWithAzure(req: SynthesizeRequest): Promise<Buffer> {
+async function synthesizeWithAzure(req: SynthesizeRequest): Promise<SynthesizeResult> {
   const key = process.env.AZURE_SPEECH_KEY!.trim();
   const region = process.env.AZURE_SPEECH_REGION!.trim();
   const locale = voiceLocaleFor(req.voiceId);
@@ -106,7 +206,7 @@ async function synthesizeWithAzure(req: SynthesizeRequest): Promise<Buffer> {
 
   const buffer = Buffer.from(await response.arrayBuffer());
   if (buffer.length === 0) throw new Error("Áudio vazio.");
-  return buffer;
+  return { buffer, contentType: "audio/mpeg", provider: "azure" };
 }
 
 async function synthesizeWithEdgeOnce(req: SynthesizeRequest): Promise<Buffer> {
@@ -134,11 +234,12 @@ async function synthesizeWithEdgeOnce(req: SynthesizeRequest): Promise<Buffer> {
   }
 }
 
-async function synthesizeWithEdge(req: SynthesizeRequest): Promise<Buffer> {
+async function synthesizeWithEdge(req: SynthesizeRequest): Promise<SynthesizeResult> {
   let lastError: unknown;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      return await synthesizeWithEdgeOnce(req);
+      const buffer = await synthesizeWithEdgeOnce(req);
+      return { buffer, contentType: "audio/mpeg", provider: "edge" };
     } catch (err) {
       lastError = err;
     }
@@ -146,8 +247,16 @@ async function synthesizeWithEdge(req: SynthesizeRequest): Promise<Buffer> {
   throw lastError instanceof Error ? lastError : new Error("Falha ao gerar a voz.");
 }
 
-export async function synthesizeSpeech(req: SynthesizeRequest): Promise<Buffer> {
+export async function synthesizeSpeech(req: SynthesizeRequest): Promise<SynthesizeResult> {
   const provider = activeProviderName();
+  if (provider === "gemini") {
+    try {
+      return await synthesizeWithGemini(req);
+    } catch {
+      // Graceful fallback to Edge TTS on runtime quota/rate-limit errors so gameplay never goes silent.
+      return synthesizeWithEdge(req);
+    }
+  }
   if (provider === "openai") return synthesizeWithOpenAI(req);
   if (provider === "azure") return synthesizeWithAzure(req);
   return synthesizeWithEdge(req);
