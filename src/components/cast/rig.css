@@ -1,0 +1,115 @@
+/* ---------- Cast: one puppet rig, moved only with transforms ---------- */
+.rig {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.rig-breathe {
+  animation: rig-breathe 4.6s ease-in-out infinite;
+  animation-delay: var(--beat);
+}
+.rig-head {
+  transform-origin: 200px 300px;
+  transition: transform 420ms cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+.rig-brow {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rig-lid {
+  transform: scaleY(var(--lid));
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rig-blink {
+  animation: rig-blink 5.2s infinite;
+  animation-delay: var(--beat);
+}
+.rig-small,
+.rig-wide {
+  opacity: 0;
+}
+.rig-speaking .rig-rest {
+  animation: rig-rest 0.52s steps(1) infinite;
+}
+.rig-speaking .rig-small {
+  animation: rig-small 0.52s steps(1) infinite;
+}
+.rig-speaking .rig-wide {
+  animation: rig-wide 0.52s steps(1) infinite;
+}
+.rig-smoke path {
+  stroke-dasharray: 60 170;
+  opacity: 0.3;
+  animation: rig-smoke 4.4s linear infinite;
+}
+.rig-smoke path + path {
+  animation-delay: -2.1s;
+}
+.rig-ember {
+  animation: rig-ember 3.6s ease-in-out infinite;
+}
+@keyframes rig-breathe {
+  50% {
+    transform: translateY(3px);
+  }
+}
+@keyframes rig-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  96.5% {
+    transform: scaleY(0.06);
+  }
+}
+@keyframes rig-rest {
+  0% {
+    opacity: 1;
+  }
+  25%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rig-small {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  75%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes rig-wide {
+  0%,
+  25% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rig-smoke {
+  from {
+    stroke-dashoffset: 60;
+  }
+  to {
+    stroke-dashoffset: -170;
+  }
+}
+@keyframes rig-ember {
+  50% {
+    opacity: 0.45;
+  }
+}

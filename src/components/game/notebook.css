@@ -1,0 +1,204 @@
+.notebook {
+  width: min(1080px, calc(100vw - 20px));
+  height: min(780px, calc(100dvh - 20px));
+}
+.notebook-box {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.notebook-box > header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+}
+.notebook-tabs {
+  display: flex;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.notebook-tabs button {
+  position: relative;
+  min-height: 44px;
+  flex: none;
+  padding: 0 16px;
+  color: var(--muted);
+  font-weight: 600;
+  transition: color var(--duration-quick);
+}
+.notebook-tabs button:hover {
+  color: var(--ink);
+}
+.notebook-tabs button::after {
+  content: "";
+  position: absolute;
+  inset: auto 16px 2px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transition: transform var(--duration-fast) var(--ease-smooth-out);
+}
+.notebook-tabs button[aria-selected="true"] {
+  color: var(--ink);
+}
+.notebook-tabs button[aria-selected="true"]::after {
+  transform: none;
+}
+.notebook-name {
+  display: none;
+}
+/* Five names do not fit beside the close button: they get a row of their own. */
+@media (max-width: 639px) {
+  .notebook-box > header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-bottom: 0;
+  }
+  .notebook-name {
+    display: block;
+    padding-left: 10px;
+    font-size: 1.75rem;
+  }
+  .notebook-tabs {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+  .notebook-tabs button {
+    padding: 0 5px;
+    font-size: 0.9375rem;
+  }
+  .notebook-tabs button::after {
+    inset-inline: 5px;
+  }
+}
+.notebook-page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 18px 28px;
+  animation: rise var(--duration-fast) var(--ease-smooth-out) backwards;
+}
+.notebook-page h3 {
+  margin-bottom: 8px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+.notebook-page .evidence {
+  overflow: visible;
+  padding: 4px 0;
+}
+.notebook-people {
+  display: grid;
+  gap: 16px 28px;
+}
+.notebook-people li {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: center;
+  gap: 14px;
+  line-height: 1.45rem;
+}
+.notebook-people strong {
+  display: block;
+  font-size: 1.0625rem;
+}
+.notebook-people span {
+  display: block;
+  color: var(--amber);
+}
+.notebook-face {
+  height: 92px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #24383c;
+}
+.notebook-face .rig {
+  height: 130%;
+}
+.notebook-query {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0f1215;
+  padding: 4px 4px 4px 14px;
+}
+.notebook-query pre {
+  min-width: 0;
+  flex: 1;
+  overflow-x: auto;
+  padding-block: 10px;
+  color: #f6cf8f;
+  font-family: var(--face-jetbrains), monospace;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  white-space: pre-wrap;
+}
+.notebook-notes {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  resize: none;
+  border-radius: 4px;
+  background-image: repeating-linear-gradient(transparent 0 31px, rgb(35 29 20 / 0.16) 31px 32px);
+  background-attachment: local;
+  padding: 0 20px;
+  font-size: 1.125rem;
+  line-height: 32px;
+}
+.notebook-notes::placeholder {
+  color: #756850;
+}
+.notebook-check {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.notebook-check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--amber);
+}
+.notebook-rate {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 16px;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-quick),
+    background-color var(--duration-quick);
+}
+.notebook-rate:has(:checked) {
+  border-color: var(--amber);
+  background: #2a2418;
+}
+.notebook-rate:has(:focus-visible) {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+@media (min-width: 760px) {
+  .notebook-page {
+    padding: 28px 32px 36px;
+  }
+  .notebook-people {
+    grid-template-columns: 1fr 1fr;
+  }
+}

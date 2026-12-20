@@ -1,0 +1,78 @@
+/* The moment a case moves forward. */
+.reward {
+  width: min(600px, calc(100vw - 16px));
+  /* Room for the stamp and the tilt, which a dialog would cut. */
+  padding: 32px 16px 12px;
+  text-align: center;
+}
+dialog.reward::backdrop {
+  background: rgb(5 7 9 / 0.93);
+}
+.reward-clue {
+  position: relative;
+  border-radius: 4px;
+  padding: 34px 28px 28px;
+  text-align: left;
+  rotate: -1.2deg;
+}
+.reward-clue .stamp {
+  position: absolute;
+  top: -18px;
+  right: 18px;
+  background: var(--paper);
+  font-size: 1.5rem;
+  mix-blend-mode: normal;
+}
+.reward-stars {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 26px 0 8px;
+}
+.reward-stars svg {
+  width: 52px;
+  height: 52px;
+  color: #4b5360;
+}
+.reward-stars svg[data-on="true"] {
+  fill: var(--amber);
+  color: var(--amber);
+  animation: star-in var(--duration-very-slow) var(--ease-bounce) backwards;
+  animation-delay: calc(360ms + var(--i) * 170ms);
+}
+.reward-clue + .reward-xp {
+  margin-top: 30px;
+}
+.reward-xp {
+  animation: rise var(--duration-very-slow) var(--ease-smooth-out) 900ms backwards;
+}
+.meter {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--panel-2);
+}
+.meter > i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--amber);
+  transform: scaleX(var(--to));
+  transform-origin: left;
+  animation: meter-grow 1100ms var(--ease-smooth-out) backwards;
+}
+.reward .meter > i {
+  animation-delay: 1050ms;
+}
+
+@keyframes star-in {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-70deg);
+  }
+}
+@keyframes meter-grow {
+  from {
+    transform: scaleX(var(--from));
+  }
+}

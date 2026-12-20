@@ -1,112 +1,78 @@
 "use client";
 
-import React, { useState } from "react";
-import { ChevronDown, ChevronRight, Eye, Table2, KeyRound } from "lucide-react";
-import { SCHEMA_METADATA } from "@/lib/sql/schema";
+import { useState } from "react";
+import { ChevronDown, CornerDownRight, KeyRound } from "lucide-react";
+import type { TableMeta } from "@/lib/sql/schema";
 
-interface SchemaExplorerProps {
-  onInsertText: (text: string) => void;
-  onPreviewTable: (tableName: string) => void;
-}
-
+/** The drawers of the archive. Touching a name writes it in the question. */
 export function SchemaExplorer({
-  onInsertText,
-  onPreviewTable,
-}: SchemaExplorerProps) {
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({
-    crime_reports: true,
-    suspects: true,
-  });
+  tables,
+  chapter,
+  open: first,
+  onInsert,
+  samplesOf,
+}: {
+  tables: TableMeta[];
+  chapter: number;
+  open?: string;
+  onInsert: (text: string) => void;
+  /** With the right skill, each column shows what is inside. */
+  samplesOf?: (table: string) => Promise<Record<string, string>>;
+}) {
+  const [open, setOpen] = useState<string | null>(first ?? null);
+  const [samples, setSamples] = useState<Record<string, Record<string, string>>>({});
 
   const toggle = (name: string) => {
-    setExpanded((prev) => ({ ...prev, [name]: !prev[name] }));
+    setOpen(open === name ? null : name);
+    if (open !== name && samplesOf && !samples[name]) {
+      void samplesOf(name).then((found) => setSamples((all) => ({ ...all, [name]: found })));
+    }
   };
 
   return (
-    <div className="space-y-2.5">
-      <p className="font-dossier text-xs text-noir-muted">
-        Clique em uma tabela ou coluna para inserir no terminal, ou use{" "}
-        <span className="text-noir-amber">Preview</span> para espiar os primeiros registros.
-      </p>
-
-      {SCHEMA_METADATA.map((table) => {
-        const isOpen = !!expanded[table.name];
+    <ul className="grid gap-2">
+      {tables.toReversed().map((table) => {
+        const isOpen = open === table.name;
         return (
-          <div
-            key={table.name}
-            className="overflow-hidden rounded border border-noir-border bg-noir-surface/80"
-          >
-            <div className="flex items-center justify-between px-3 py-2">
-              <button
-                type="button"
-                onClick={() => toggle(table.name)}
-                className="flex flex-1 items-center gap-2 text-left"
-              >
-                {isOpen ? (
-                  <ChevronDown className="h-4 w-4 text-noir-amber" />
-                ) : (
-                  <ChevronRight className="h-4 w-4 text-noir-muted" />
-                )}
-                <Table2 className="h-3.5 w-3.5 text-noir-amber" />
-                <span
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onInsertText(table.name);
-                  }}
-                  className="font-mono text-xs font-semibold text-noir-ink hover:text-noir-amber"
-                >
-                  {table.name}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onPreviewTable(table.name)}
-                className="inline-flex items-center gap-1 rounded border border-noir-border bg-noir-dossier px-2 py-0.5 font-mono text-[10px] uppercase text-noir-muted transition hover:border-noir-amber/50 hover:text-noir-amber"
-              >
-                <Eye className="h-3 w-3" />
-                Preview
-              </button>
-            </div>
-
-            {isOpen && (
-              <div className="border-t border-noir-border/70 bg-noir-bg/50 px-3 py-2">
-                <p className="mb-2 font-dossier text-[11px] text-noir-muted">
-                  {table.description}
-                </p>
-                <div className="space-y-1">
-                  {table.columns.map((col) => (
-                    <button
-                      key={col.name}
-                      type="button"
-                      onClick={() => onInsertText(col.name)}
-                      className="flex w-full items-center justify-between rounded px-1.5 py-1 text-left transition hover:bg-noir-surface"
-                    >
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-mono text-[11px] text-amber-200/90">
-                          {col.name}
-                        </span>
-                        {col.fk && (
-                          <span
-                            title={`Chave estrangeira -> ${col.fk}`}
-                            className="inline-flex items-center gap-0.5 rounded bg-noir-amber/10 px-1 py-0.2 font-mono text-[9px] text-noir-amber"
-                          >
-                            <KeyRound className="h-2.5 w-2.5" />
-                            FK
-                          </span>
-                        )}
-                      </div>
-                      <span className="font-mono text-[10px] text-noir-muted">
-                        {col.type}
-                      </span>
+          <li key={table.name} className="drawer" data-open={isOpen}>
+            <button type="button" className="drawer-front" aria-expanded={isOpen} onClick={() => toggle(table.name)}>
+              <span className="drawer-label">{table.name}</span>
+              {table.chapter === chapter && chapter > 1 && <span className="text-sm font-semibold text-amber">nova</span>}
+              <ChevronDown size={18} aria-hidden className="drawer-arrow" />
+            </button>
+            <div className="drawer-body" inert={!isOpen}>
+              <div>
+                <p className="px-3 pt-2 text-[0.9375rem] leading-6 text-muted">{table.description}</p>
+                <ul className="p-1.5">
+                  <li>
+                    <button type="button" className="drawer-column" onClick={() => onInsert(table.name)}>
+                      <CornerDownRight size={16} aria-hidden className="text-amber" /> Escrever {table.name}
                     </button>
+                  </li>
+                  {table.columns.map((column) => (
+                    <li key={column.name}>
+                      <button type="button" className="drawer-column" onClick={() => onInsert(column.name)}>
+                        <span className="font-mono text-ink">{column.name}</span>
+                        <span className="min-w-0 flex-1 text-muted">
+                          {column.description}
+                          {column.fk && (
+                            <span className="flex items-center gap-1.5 text-teal">
+                              <KeyRound size={14} aria-hidden /> {column.fk}
+                            </span>
+                          )}
+                          {samples[table.name]?.[column.name] && (
+                            <span className="block text-amber">{samples[table.name][column.name]}</span>
+                          )}
+                        </span>
+                      </button>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
-            )}
-          </div>
+            </div>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }

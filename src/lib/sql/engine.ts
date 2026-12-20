@@ -1,251 +1,130 @@
-import type { Database, SqlJsStatic } from "sql.js";
-import type { CaseDataset } from "@/lib/ai/case-schema";
-import { SCHEMA_DDL } from "./schema";
+import type { Database } from "sql.js";
+import { rowsOf, type Row } from "@/lib/campaign/archive";
+import { tablesUpTo } from "./schema";
+
+export const PRINT_LIMIT = 200;
+
+/** One result table, as Matilde prints it. */
+export interface Print {
+  columns: string[];
+  rows: Row[];
+  /** Real row count; `rows` stops at PRINT_LIMIT. */
+  total: number;
+}
 
 export interface QueryResult {
-  columns: string[];
-  rows: (string | number | null)[][];
-  rowCount: number;
-  durationMs: number;
-  error?: string;
+  prints: Print[];
+  ms: number;
+  error?: { message: string; raw: string };
+  /** The player tried to change the archive. */
+  tampered?: boolean;
 }
 
-let browserSqlPromise: Promise<SqlJsStatic> | null = null;
-
-async function getBrowserSqlJs(): Promise<SqlJsStatic> {
-  if (!browserSqlPromise) {
-    browserSqlPromise = (async () => {
-      const initSqlJs = (await import("sql.js")).default;
-      return initSqlJs({
-        locateFile: () => "/sql-wasm.wasm",
-      });
-    })();
+export function fillArchive(db: Database, chapter: number): void {
+  for (const table of tablesUpTo(chapter)) {
+    const columns = table.columns.map((c) => `${c.name} ${c.type}`).join(", ");
+    db.run(`CREATE TABLE ${table.name} (${columns})`);
+    const insert = db.prepare(`INSERT INTO ${table.name} VALUES (${table.columns.map(() => "?").join(", ")})`);
+    for (const row of rowsOf(table, chapter)) insert.run(row);
+    insert.free();
   }
-  return browserSqlPromise;
 }
 
-export async function createBrowserDatabase(dataset: CaseDataset): Promise<Database> {
-  const SQL = await getBrowserSqlJs();
-  const db = new SQL.Database();
-  populateDatabase(db, dataset);
-  return db;
+const BLANKS = "A pergunta ainda tem lacunas. Troque cada ___ pelo que falta.";
+const ERRORS: [RegExp, (found: string) => string][] = [
+  [/___/, () => BLANKS],
+  [/readonly database/, () => "O arquivo é só para leitura. Comece a pergunta com SELECT."],
+  [/no such table: (.+)/, (t) => `Não existe gaveta chamada "${t}". Confira os nomes na lista de gavetas.`],
+  [/no such column: (\w+\.\w+)/, (c) => `Não existe "${c}". Confira o apelido da gaveta e o nome da coluna.`],
+  [/no such column: "?([^"\s]+)/, (c) => `Não existe coluna "${c}" nessas gavetas. Se for um texto, ele vai entre aspas simples: '${c}'.`],
+  [/ambiguous column name: (.+)/, (c) => `"${c}" existe em mais de uma gaveta. Diga de qual: gaveta.${c}.`],
+  [/no such function: (.+)/, (f) => `A Matilde não conhece a função ${f}.`],
+  [/misuse of aggregate/, () => "COUNT, SUM e companhia não entram no WHERE. Filtre grupos com HAVING, depois do GROUP BY."],
+  [/HAVING clause on a non-aggregate/, () => "HAVING só funciona depois de um GROUP BY."],
+  [/ORDER BY clause should come before|LIMIT clause should come before/, () => "Num UNION, o ORDER BY e o LIMIT ficam só no final de tudo."],
+  [/SELECTs to the left and right/, () => "Os dois lados do UNION precisam ter o mesmo número de colunas."],
+  [/unrecognized token/, () => "Alguma aspa abriu e não fechou."],
+  [/incomplete input/, () => "A pergunta terminou no meio. Falta alguma coisa depois da última palavra."],
+  [/near "([^"]+)": syntax error/, (w) => `Ela se perdeu perto de "${w}". Veja a vírgula, a aspa ou a ordem: SELECT, FROM, WHERE, GROUP BY, ORDER BY, LIMIT.`],
+];
+
+function explain(raw: string): string {
+  for (const [pattern, message] of ERRORS) {
+    const match = raw.match(pattern);
+    if (match) return message(match[1] ?? "");
+  }
+  return "A Matilde não entendeu a pergunta.";
 }
 
-export async function createServerDatabase(dataset: CaseDataset): Promise<Database> {
-  const path = await import("path");
-  const initSqlJs = (await import("sql.js")).default;
-  const SQL = await initSqlJs({
-    locateFile: (file: string) =>
-      path.join(process.cwd(), "node_modules/sql.js/dist", file),
-  });
-  const db = new SQL.Database();
-  populateDatabase(db, dataset);
-  return db;
-}
-
-export function populateDatabase(db: Database, dataset: CaseDataset): void {
-  db.run(SCHEMA_DDL);
-
-  const insertReport = db.prepare(
-    "INSERT INTO crime_reports (id, case_code, title, location, incident_date, incident_time, summary, reported_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
-  );
-  for (const r of dataset.crime_reports) {
-    insertReport.run([
-      r.id,
-      r.case_code,
-      r.title,
-      r.location,
-      r.incident_date,
-      r.incident_time,
-      r.summary,
-      r.reported_by,
-    ]);
-  }
-  insertReport.free();
-
-  const insertSuspect = db.prepare(
-    "INSERT INTO suspects (id, name, alias, role, age, has_criminal_record, motive_notes, alibi_location) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
-  );
-  for (const s of dataset.suspects) {
-    insertSuspect.run([
-      s.id,
-      s.name,
-      s.alias,
-      s.role,
-      s.age,
-      s.has_criminal_record,
-      s.motive_notes,
-      s.alibi_location,
-    ]);
-  }
-  insertSuspect.free();
-
-  const insertInterview = db.prepare(
-    "INSERT INTO interviews (id, suspect_id, interview_date, statement, interviewer) VALUES (?, ?, ?, ?, ?)"
-  );
-  for (const i of dataset.interviews) {
-    insertInterview.run([i.id, i.suspect_id, i.interview_date, i.statement, i.interviewer]);
-  }
-  insertInterview.free();
-
-  const insertAccess = db.prepare(
-    "INSERT INTO access_logs (id, suspect_id, location, entry_time, exit_time, badge_status) VALUES (?, ?, ?, ?, ?, ?)"
-  );
-  for (const a of dataset.access_logs) {
-    insertAccess.run([a.id, a.suspect_id, a.location, a.entry_time, a.exit_time, a.badge_status]);
-  }
-  insertAccess.free();
-
-  const insertFinancial = db.prepare(
-    "INSERT INTO financial_records (id, suspect_id, record_date, amount, transaction_type, counterparty, description) VALUES (?, ?, ?, ?, ?, ?, ?)"
-  );
-  for (const f of dataset.financial_records) {
-    insertFinancial.run([
-      f.id,
-      f.suspect_id,
-      f.record_date,
-      f.amount,
-      f.transaction_type,
-      f.counterparty,
-      f.description,
-    ]);
-  }
-  insertFinancial.free();
-
-  const insertEvidence = db.prepare(
-    "INSERT INTO evidence (id, location_found, item_type, description, linked_suspect_id, collected_at) VALUES (?, ?, ?, ?, ?, ?)"
-  );
-  for (const e of dataset.evidence) {
-    insertEvidence.run([
-      e.id,
-      e.location_found,
-      e.item_type,
-      e.description,
-      e.linked_suspect_id,
-      e.collected_at,
-    ]);
-  }
-  insertEvidence.free();
-}
-
-const FORBIDDEN_KEYWORDS =
-  /^\s*(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|REPLACE|ATTACH|DETACH|PRAGMA|VACUUM)\b/i;
-
-function stripLeadingComments(sql: string): string {
-  return sql
-    .replace(/^\s*(--[^\n]*\n\s*|\/\*[\s\S]*?\*\/\s*)*/g, "")
-    .trim();
-}
-
-function translateSqliteError(message: string): string {
-  if (message.includes("no such table:")) {
-    const table = message.split("no such table:")[1]?.trim() ?? "";
-    return `Tabela não encontrada: "${table}". Confira a aba Tabelas (Schema) para ver os nomes exatos. (${message})`;
-  }
-  if (message.includes("no such column:")) {
-    const col = message.split("no such column:")[1]?.trim() ?? "";
-    return `Coluna não encontrada: "${col}". Verifique a ortografia ou use o prefixo da tabela no JOIN. (${message})`;
-  }
-  if (message.includes("ambiguous column name:")) {
-    const col = message.split("ambiguous column name:")[1]?.trim() ?? "";
-    return `Coluna ambígua: "${col}" existe em mais de uma tabela. Use alias (ex: s.${col}). (${message})`;
-  }
-  if (message.includes("syntax error")) {
-    return `Erro de sintaxe SQL perto de alguma palavra-chave ou aspas. Verifique vírgulas, parênteses e aspas simples ('texto'). (${message})`;
-  }
-  return message;
-}
-
-export function executeReadOnlyQuery(db: Database, rawSql: string): QueryResult {
+/** Runs every statement in the text. Reading is the only thing allowed. */
+export function runQuery(db: Database, sql: string): QueryResult {
   const start = performance.now();
-  const cleaned = stripLeadingComments(rawSql);
-
-  if (!cleaned) {
-    return {
-      columns: [],
-      rows: [],
-      rowCount: 0,
-      durationMs: 0,
-      error: "Digite uma consulta SQL (ex: SELECT * FROM crime_reports;) antes de executar.",
-    };
-  }
-
-  if (FORBIDDEN_KEYWORDS.test(cleaned)) {
-    return {
-      columns: [],
-      rows: [],
-      rowCount: 0,
-      durationMs: 0,
-      error:
-        "Acesso negado: você não pode adulterar os arquivos da delegacia. Use apenas consultas de leitura (SELECT).",
-    };
-  }
-
+  const prints: Print[] = [];
+  const done = (extra: Partial<QueryResult> = {}): QueryResult => ({
+    prints,
+    ms: Math.round(performance.now() - start),
+    ...extra,
+  });
   try {
-    const results = db.exec(cleaned);
-    const durationMs = Math.round((performance.now() - start) * 10) / 10;
-
-    if (!results || results.length === 0) {
-      return {
-        columns: [],
-        rows: [],
-        rowCount: 0,
-        durationMs,
-      };
+    db.run("PRAGMA query_only = ON");
+    for (const statement of db.iterateStatements(sql)) {
+      const columns = statement.getColumnNames();
+      const print: Print = { columns, rows: [], total: 0 };
+      while (statement.step()) {
+        print.total++;
+        if (print.rows.length < PRINT_LIMIT) print.rows.push(statement.get() as Row);
+      }
+      if (columns.length > 0) prints.push(print);
     }
-
-    const lastResult = results[results.length - 1];
-    return {
-      columns: lastResult.columns,
-      rows: lastResult.values as (string | number | null)[][],
-      rowCount: lastResult.values.length,
-      durationMs,
-    };
+    return done();
   } catch (err) {
-    const durationMs = Math.round((performance.now() - start) * 10) / 10;
-    const rawMsg = err instanceof Error ? err.message : String(err);
-    return {
-      columns: [],
-      rows: [],
-      rowCount: 0,
-      durationMs,
-      error: translateSqliteError(rawMsg),
-    };
+    const raw = err instanceof Error ? err.message : String(err);
+    return done({ error: { message: explain(raw), raw }, tampered: /readonly database/.test(raw) });
   }
+}
+
+/** Advice for queries that run but answer nothing, the silent mistakes of whoever is learning. */
+export function adviceFor(sql: string, result: QueryResult): string | null {
+  if (result.error) return null;
+  if (sql.includes("___")) return BLANKS;
+  if (result.prints.at(-1)?.total !== 0) return null;
+  if (/(=|<>|!=)\s*null/i.test(sql)) return "Vazio não é igual a nada. Use IS NULL ou IS NOT NULL.";
+  if (/like\s+'[^'%_]*'/i.test(sql)) return "LIKE sem % só acha o texto exato. Coloque % onde pode vir qualquer coisa: '%pedaço%'.";
+  if (/'\d{1,2}\/\d{1,2}(\/\d{2,4})?'/.test(sql)) return "As datas são guardadas assim: '1954-11-14'.";
+  return "Nenhuma linha passou pelo filtro. Confira acentos, maiúsculas e se uma condição não briga com a outra.";
 }
 
 export function normalizeAnswer(value: string): string {
-  return value
-    .normalize("NFD")
+  const text = value
+    .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/r\$\s*/g, "")
+    .trim()
+    .replace(/^(r\$|cr\$)\s*/, "")
     .replace(/\s+/g, " ")
-    .trim();
+    .replace(/[.!]$/, "");
+  return /^\d{1,3}(\.\d{3})+$/.test(text) ? text.replaceAll(".", "") : text;
 }
 
-export function isAnswerCorrect(input: string, acceptedAnswers: string[]): boolean {
-  const normalizedInput = normalizeAnswer(input);
-  if (!normalizedInput) return false;
-  return acceptedAnswers.some((ans) => normalizeAnswer(ans) === normalizedInput);
+export function isAccepted(input: string, accepted: readonly string[]): boolean {
+  const value = normalizeAnswer(input);
+  return value !== "" && accepted.some((a) => normalizeAnswer(a) === value);
 }
 
-export function checkResultContainsClue(
-  result: QueryResult,
-  keyMatchValues: string[]
-): boolean {
-  if (result.error || result.rowCount === 0 || keyMatchValues.length === 0) {
-    return false;
-  }
-  const normalizedKeys = keyMatchValues.map(normalizeAnswer);
-  for (const row of result.rows) {
-    for (const cell of row) {
-      if (cell === null || cell === undefined) continue;
-      const cellNorm = normalizeAnswer(String(cell));
-      if (normalizedKeys.some((k) => cellNorm.includes(k))) {
-        return true;
-      }
-    }
-  }
-  return false;
+/** True when the accepted answer is readable in what was printed, as a cell or as the number of rows. */
+export function printsAnswer(result: QueryResult, accepted: readonly string[]): boolean {
+  return result.prints.some(
+    (p) =>
+      accepted.includes(String(p.total)) ||
+      p.rows.some((row) => row.some((cell) => cell !== null && isAccepted(String(cell), accepted)))
+  );
+}
+
+/** A result short enough to read, with the answer in it: the moment to ring the bell. */
+export function isBreakthrough(result: QueryResult, accepted: readonly string[]): boolean {
+  const last = result.prints.at(-1);
+  if (!last || last.total === 0 || last.total > 12) return false;
+  // A small number such as 14 turns up by chance in ids and hours: only count it alone.
+  if (accepted.some((a) => /^\d{1,2}$/.test(a)) && last.total > 1) return false;
+  return printsAnswer({ ...result, prints: [last] }, accepted);
 }

@@ -1,0 +1,236 @@
+/* ---------- Scenery: only transforms and opacity move ---------- */
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0b1012;
+}
+.scene > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scene-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 38%, transparent 42%, rgb(6 8 10 / 0.72) 100%),
+    linear-gradient(180deg, transparent 55%, rgb(8 10 12 / 0.82) 100%);
+}
+.scene-rain {
+  position: absolute;
+  inset: -420px -80px 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='420'%3E%3Cg stroke='%23cfe3e2' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M24 10l-6 46M88 96l-7 52M150 22l-6 44M212 140l-7 54M54 210l-6 46M128 262l-7 52M196 318l-6 46M244 44l-5 38M14 334l-6 46M102 366l-5 40M170 176l-5 38'/%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.34;
+  animation: scene-rain 0.62s linear infinite;
+}
+.scene-rain-far {
+  background-size: 150px 242px;
+  opacity: 0.18;
+  animation: scene-rain-far 0.8s linear infinite;
+}
+.scene-swing {
+  animation: scene-swing 7s ease-in-out infinite;
+}
+.scene-flicker {
+  animation: scene-flicker 6.4s steps(1) infinite;
+}
+.scene-valve {
+  animation: scene-valve 3.4s ease-in-out infinite;
+}
+.scene-reel {
+  animation: scene-spin 9s linear infinite;
+}
+.scene-hand {
+  animation: scene-spin 60s linear infinite;
+}
+.scene-needle {
+  animation: scene-needle 2.6s ease-in-out infinite;
+}
+.scene-drip {
+  animation: scene-drip 2.8s cubic-bezier(0.6, 0, 0.9, 0.4) infinite;
+}
+.scene-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: scene-ripple 2.8s ease-out infinite;
+}
+.scene-neon {
+  animation: scene-neon 7.5s steps(1) infinite;
+}
+.scene-neon-bad {
+  animation: scene-neon 2.6s steps(1) infinite;
+}
+.scene-fog {
+  animation: scene-fog 26s ease-in-out infinite alternate;
+}
+.scene-bob {
+  animation: scene-bob 6s ease-in-out infinite;
+}
+.scene-waves {
+  animation: scene-waves 5s ease-in-out infinite alternate;
+}
+.scene-steam {
+  animation: scene-steam 5s ease-out infinite;
+}
+.scene-dangle {
+  animation: scene-dangle 4.2s ease-in-out infinite;
+}
+.scene-beam {
+  animation: scene-beam 11s ease-in-out infinite;
+}
+.scene-still * {
+  animation: none !important;
+}
+@keyframes scene-rain {
+  to {
+    transform: translate3d(-52px, 420px, 0);
+  }
+}
+@keyframes scene-rain-far {
+  to {
+    transform: translate3d(-30px, 242px, 0);
+  }
+}
+@keyframes scene-swing {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+@keyframes scene-flicker {
+  0%,
+  78%,
+  82%,
+  100% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.72;
+  }
+  84% {
+    opacity: 0.86;
+  }
+}
+@keyframes scene-valve {
+  50% {
+    opacity: 0.28;
+  }
+}
+@keyframes scene-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes scene-needle {
+  0%,
+  100% {
+    transform: rotate(-38deg);
+  }
+  40% {
+    transform: rotate(24deg);
+  }
+  60% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes scene-drip {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    transform: translateY(636px);
+    opacity: 0;
+  }
+  54% {
+    opacity: 1;
+  }
+}
+@keyframes scene-ripple {
+  0%,
+  54% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  58% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+@keyframes scene-neon {
+  0%,
+  88%,
+  92%,
+  100% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.42;
+  }
+  94% {
+    opacity: 0.66;
+  }
+  96% {
+    opacity: 1;
+  }
+}
+@keyframes scene-fog {
+  from {
+    transform: translateX(-60px);
+  }
+  to {
+    transform: translateX(80px);
+  }
+}
+@keyframes scene-bob {
+  50% {
+    transform: translateY(6px) rotate(-0.25deg);
+  }
+}
+@keyframes scene-waves {
+  to {
+    transform: translateX(34px);
+  }
+}
+@keyframes scene-steam {
+  from {
+    transform: translate(0, 12px);
+    opacity: 0.62;
+  }
+  to {
+    transform: translate(46px, -54px);
+    opacity: 0;
+  }
+}
+@keyframes scene-dangle {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes scene-beam {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: rotate(9deg);
+    opacity: 0.5;
+  }
+}

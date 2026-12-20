@@ -1,0 +1,135 @@
+.enlist {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100dvh;
+  justify-items: center;
+  overflow: hidden;
+  padding: 16px 12px 24px;
+}
+.enlist > .scene {
+  z-index: -2;
+}
+.enlist-who {
+  width: 100%;
+  height: 38dvh;
+  min-height: 240px;
+  margin-bottom: -20px;
+}
+.enlist-who .rig {
+  width: auto;
+  aspect-ratio: 400 / 520;
+  margin-inline: auto;
+}
+.enlist-letter {
+  position: relative;
+  width: min(560px, 100%);
+  border-radius: 4px;
+  padding: 22px 20px 24px;
+  line-height: 1.5rem;
+  animation: letter-in 700ms var(--ease-smooth-out) backwards;
+}
+.enlist-letter > header {
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--paper-ink);
+  padding-bottom: 14px;
+}
+.enlist-letter h1 {
+  margin-top: 8px;
+}
+.enlist-letter legend,
+.enlist-legend {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.enlist-name {
+  height: 48px;
+  border-bottom: 2px solid var(--paper-ink);
+  background: rgb(35 29 20 / 0.06);
+  padding: 0 12px;
+  font-size: 1.375rem;
+}
+.enlist-name::placeholder {
+  color: #756850;
+  font-size: 1.0625rem;
+}
+.cut {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  border: 1px solid #9c8f75;
+  border-radius: 6px;
+  padding: 0 14px;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-quick),
+    color var(--duration-quick);
+}
+.cut:hover {
+  background: rgb(35 29 20 / 0.08);
+}
+.cut:has(:checked) {
+  border-color: var(--paper-ink);
+  background: var(--paper-ink);
+  color: var(--paper);
+}
+.swatch {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  background: var(--cor);
+  box-shadow: 0 0 0 1px #9c8f75;
+  cursor: pointer;
+  transition:
+    box-shadow var(--duration-quick),
+    transform var(--duration-quick) var(--ease-smooth-out);
+}
+.swatch:hover {
+  transform: scale(1.06);
+}
+.swatch:has(:checked) {
+  box-shadow: 0 0 0 3px var(--paper-ink);
+}
+.cut:has(:focus-visible),
+.swatch:has(:focus-visible) {
+  outline: 2px solid #b3262b;
+  outline-offset: 4px;
+}
+.enlist-voices {
+  display: flex;
+  min-height: 44px;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+.enlist-voices input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin-top: 1px;
+  accent-color: var(--paper-ink);
+}
+@media (min-width: 960px) {
+  .enlist {
+    grid-template-columns: 1fr minmax(0, 600px);
+    align-items: center;
+    padding: 32px clamp(32px, 5vw, 80px);
+  }
+  .enlist-who {
+    align-self: end;
+    height: 88dvh;
+    margin-bottom: -32px;
+  }
+  .enlist-letter {
+    padding: 34px 36px 36px;
+    rotate: 1deg;
+  }
+}
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(70px) rotate(4deg);
+  }
+}

@@ -1,0 +1,268 @@
+/* The desk: brief on the left, Matilde in the middle, drawers on the right. On a phone, one at a time. */
+.desk {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  height: 100dvh;
+  min-height: 560px;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  gap: 10px;
+  padding: 72px 12px 10px;
+}
+.desk > .scene {
+  z-index: -2;
+}
+.desk-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(8 10 12 / 0.8);
+}
+.desk-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  padding: 4px;
+}
+.desk-tabs button {
+  min-height: 44px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-weight: 600;
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast);
+}
+.desk-tabs button[aria-selected="true"] {
+  background: var(--panel-2);
+  color: var(--ink);
+}
+.desk-pane {
+  display: none;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.desk[data-tab="missao"] .desk-brief,
+.desk[data-tab="gavetas"] .desk-drawers {
+  display: block;
+}
+.desk[data-tab="matilde"] .desk-matilde {
+  display: flex;
+}
+.desk-matilde {
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.memo {
+  border-radius: 4px;
+  padding: 0 18px 18px;
+}
+.memo > p {
+  font-size: 1.0625rem;
+}
+.memo-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--paper-ink);
+  padding: 14px 0;
+}
+.memo-face {
+  width: 112px;
+  height: 124px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #24383c;
+}
+.memo-face .rig {
+  height: 122%;
+}
+.note-card {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 16px;
+  line-height: 1.6rem;
+}
+.note-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.note-code {
+  margin-top: 10px;
+  overflow-x: auto;
+  border-radius: 6px;
+  background: #0f1215;
+  padding: 12px 14px;
+  color: #f6cf8f;
+  font-family: var(--face-jetbrains), monospace;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+}
+
+.terminal {
+  overflow: hidden;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0f1215;
+}
+.terminal:focus-within {
+  border-color: rgb(232 169 75 / 0.55);
+}
+.terminal-editor {
+  height: clamp(132px, 24dvh, 230px);
+}
+.terminal-editor .cm-editor {
+  outline: none !important;
+}
+.printer {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgb(13 15 18 / 0.86);
+  padding: 14px;
+}
+.printer-feed {
+  position: relative;
+}
+/* The stamp gets a blank strip of its own, so it never covers what the paper says. */
+.printer-stamp ~ .print {
+  padding-top: 64px;
+}
+.printer-stamp {
+  position: absolute;
+  top: 8px;
+  right: 40px;
+  z-index: 2;
+  font-size: 1.625rem;
+  pointer-events: none;
+}
+.printer-jam {
+  display: flex;
+  gap: 12px;
+  border: 1px solid rgb(214 69 61 / 0.6);
+  border-radius: 8px;
+  background: #2a1514;
+  padding: 14px 16px;
+}
+.print + .printer-jam,
+.printer-advice {
+  margin-top: 12px;
+}
+.printer-advice {
+  border-radius: 8px;
+  background: var(--panel-2);
+  padding: 12px 16px;
+  line-height: 1.5rem;
+}
+
+.answer {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  padding: 10px 12px;
+}
+.answer-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  line-height: 1.375rem;
+}
+.answer-label span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.answer input {
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #0f1215;
+  padding: 0 14px;
+  color: var(--ink);
+  font-family: var(--face-courier), monospace;
+  font-size: 1.125rem;
+  transition: border-color var(--duration-quick);
+}
+.answer input::placeholder {
+  color: #8c877c;
+}
+.answer input:focus {
+  border-color: var(--amber);
+}
+.answer-verdict {
+  line-height: 1.5rem;
+}
+.answer-verdict:not(:empty) {
+  padding-top: 8px;
+}
+.answer[data-miss] {
+  border-color: var(--red);
+}
+.answer[data-miss] .answer-verdict {
+  color: var(--red-ink);
+}
+.answer[data-miss="0"] {
+  animation: shake 320ms ease-in-out;
+}
+.answer[data-miss="1"] {
+  animation: shake-again 320ms ease-in-out;
+}
+
+@media (min-width: 1100px) {
+  .desk {
+    grid-template: "brief matilde drawers" minmax(0, 1fr) "brief answer drawers" auto / clamp(340px, 28vw, 420px) minmax(0, 1fr) clamp(260px, 20vw, 310px);
+    gap: 14px;
+    padding: 76px 20px 18px;
+  }
+  .desk-tabs {
+    display: none;
+  }
+  .desk .desk-brief {
+    display: block;
+    grid-area: brief;
+  }
+  .desk .desk-matilde {
+    display: flex;
+    grid-area: matilde;
+  }
+  .desk .desk-drawers {
+    display: block;
+    grid-area: drawers;
+  }
+  .answer {
+    grid-area: answer;
+    padding: 14px 16px;
+  }
+}
+
+@keyframes shake-again {
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}

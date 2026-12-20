@@ -1,70 +1,6 @@
-export const SCHEMA_DDL = `
-CREATE TABLE crime_reports (
-  id INTEGER PRIMARY KEY,
-  case_code TEXT NOT NULL,
-  title TEXT NOT NULL,
-  location TEXT NOT NULL,
-  incident_date TEXT NOT NULL,
-  incident_time TEXT NOT NULL,
-  summary TEXT NOT NULL,
-  reported_by TEXT NOT NULL
-);
-
-CREATE TABLE suspects (
-  id INTEGER PRIMARY KEY,
-  name TEXT NOT NULL,
-  alias TEXT,
-  role TEXT NOT NULL,
-  age INTEGER NOT NULL,
-  has_criminal_record INTEGER NOT NULL,
-  motive_notes TEXT NOT NULL,
-  alibi_location TEXT NOT NULL
-);
-
-CREATE TABLE interviews (
-  id INTEGER PRIMARY KEY,
-  suspect_id INTEGER NOT NULL,
-  interview_date TEXT NOT NULL,
-  statement TEXT NOT NULL,
-  interviewer TEXT NOT NULL,
-  FOREIGN KEY (suspect_id) REFERENCES suspects(id)
-);
-
-CREATE TABLE access_logs (
-  id INTEGER PRIMARY KEY,
-  suspect_id INTEGER NOT NULL,
-  location TEXT NOT NULL,
-  entry_time TEXT NOT NULL,
-  exit_time TEXT NOT NULL,
-  badge_status TEXT NOT NULL,
-  FOREIGN KEY (suspect_id) REFERENCES suspects(id)
-);
-
-CREATE TABLE financial_records (
-  id INTEGER PRIMARY KEY,
-  suspect_id INTEGER NOT NULL,
-  record_date TEXT NOT NULL,
-  amount REAL NOT NULL,
-  transaction_type TEXT NOT NULL,
-  counterparty TEXT NOT NULL,
-  description TEXT NOT NULL,
-  FOREIGN KEY (suspect_id) REFERENCES suspects(id)
-);
-
-CREATE TABLE evidence (
-  id INTEGER PRIMARY KEY,
-  location_found TEXT NOT NULL,
-  item_type TEXT NOT NULL,
-  description TEXT NOT NULL,
-  linked_suspect_id INTEGER,
-  collected_at TEXT NOT NULL,
-  FOREIGN KEY (linked_suspect_id) REFERENCES suspects(id)
-);
-`;
-
 export interface ColumnMeta {
   name: string;
-  type: string;
+  type: "INTEGER" | "TEXT";
   description: string;
   fk?: string;
 }
@@ -72,122 +8,277 @@ export interface ColumnMeta {
 export interface TableMeta {
   name: string;
   description: string;
+  /** Chapter in which the drawer is delivered to the basement. */
+  chapter: number;
+  /** Column used to hide rows that have not happened yet in the story. */
+  dated?: string;
   columns: ColumnMeta[];
 }
 
-export const SCHEMA_METADATA: TableMeta[] = [
-  {
-    name: "crime_reports",
-    description: "Boletins de ocorrência registrados na delegacia.",
-    columns: [
-      { name: "id", type: "INTEGER", description: "ID único do boletim" },
-      { name: "case_code", type: "TEXT", description: "Código oficial do caso" },
-      { name: "title", type: "TEXT", description: "Título da ocorrência" },
-      { name: "location", type: "TEXT", description: "Local do crime" },
-      { name: "incident_date", type: "TEXT", description: "Data (YYYY-MM-DD)" },
-      { name: "incident_time", type: "TEXT", description: "Hora aproximada (HH:MM)" },
-      { name: "summary", type: "TEXT", description: "Resumo dos fatos" },
-      { name: "reported_by", type: "TEXT", description: "Quem registrou a queixa" },
-    ],
-  },
-  {
-    name: "suspects",
-    description: "Fichas criminais e perfis dos suspeitos investigados.",
-    columns: [
-      { name: "id", type: "INTEGER", description: "ID único do suspeito" },
-      { name: "name", type: "TEXT", description: "Nome completo" },
-      { name: "alias", type: "TEXT", description: "Codinome ou apelido (pode ser NULL)" },
-      { name: "role", type: "TEXT", description: "Ocupação / vínculo com o local" },
-      { name: "age", type: "INTEGER", description: "Idade" },
-      { name: "has_criminal_record", type: "INTEGER", description: "1 = ficha suja, 0 = limpo" },
-      { name: "motive_notes", type: "TEXT", description: "Possível motivação" },
-      { name: "alibi_location", type: "TEXT", description: "Onde alega ter estado" },
-    ],
-  },
-  {
-    name: "interviews",
-    description: "Transcrições dos depoimentos colhidos.",
-    columns: [
-      { name: "id", type: "INTEGER", description: "ID do depoimento" },
-      { name: "suspect_id", type: "INTEGER", description: "ID do suspeito", fk: "suspects.id" },
-      { name: "interview_date", type: "TEXT", description: "Data do interrogatório" },
-      { name: "statement", type: "TEXT", description: "Declaração prestada" },
-      { name: "interviewer", type: "TEXT", description: "Detetive responsável" },
-    ],
-  },
-  {
-    name: "access_logs",
-    description: "Registros eletrônicos de entrada e saída por crachá.",
-    columns: [
-      { name: "id", type: "INTEGER", description: "ID do registro" },
-      { name: "suspect_id", type: "INTEGER", description: "ID do suspeito", fk: "suspects.id" },
-      { name: "location", type: "TEXT", description: "Setor / sala acessada" },
-      { name: "entry_time", type: "TEXT", description: "Horário de entrada (HH:MM)" },
-      { name: "exit_time", type: "TEXT", description: "Horário de saída (HH:MM)" },
-      { name: "badge_status", type: "TEXT", description: "VALID, CLONED, EXPIRED, etc." },
-    ],
-  },
-  {
-    name: "financial_records",
-    description: "Movimentações bancárias e transferências rastreadas.",
-    columns: [
-      { name: "id", type: "INTEGER", description: "ID da transação" },
-      { name: "suspect_id", type: "INTEGER", description: "ID do suspeito", fk: "suspects.id" },
-      { name: "record_date", type: "TEXT", description: "Data da movimentação" },
-      { name: "amount", type: "REAL", description: "Valor da operação" },
-      { name: "transaction_type", type: "TEXT", description: "WIRE_IN, WIRE_OUT, CASH, etc." },
-      { name: "counterparty", type: "TEXT", description: "Origem ou destino" },
-      { name: "description", type: "TEXT", description: "Descrição / observação" },
-    ],
-  },
-  {
-    name: "evidence",
-    description: "Provas físicas coletadas pela perícia.",
-    columns: [
-      { name: "id", type: "INTEGER", description: "ID da evidência" },
-      { name: "location_found", type: "TEXT", description: "Onde foi encontrada" },
-      { name: "item_type", type: "TEXT", description: "Categoria do item" },
-      { name: "description", type: "TEXT", description: "Detalhes periciais" },
-      { name: "linked_suspect_id", type: "INTEGER", description: "Suspeito ligado (ou NULL)", fk: "suspects.id" },
-      { name: "collected_at", type: "TEXT", description: "Data/hora da coleta" },
-    ],
-  },
-];
+const int = (name: string, description: string, fk?: string): ColumnMeta => ({
+  name,
+  type: "INTEGER",
+  description,
+  fk,
+});
+const text = (name: string, description: string, fk?: string): ColumnMeta => ({
+  name,
+  type: "TEXT",
+  description,
+  fk,
+});
 
-export const SQL_CHEAT_SHEET = [
+export const TABLES = [
   {
-    chapter: "Capítulo 1 — Consultas Básicas",
-    commands: [
-      { syntax: "SELECT * FROM tabela;", desc: "Lista todas as colunas e linhas de uma tabela." },
-      { syntax: "SELECT col1, col2 FROM tabela;", desc: "Seleciona apenas as colunas desejadas." },
-      { syntax: "WHERE coluna = 'valor'", desc: "Filtra linhas que correspondem exatamente ao valor." },
-      { syntax: "WHERE coluna LIKE '%texto%'", desc: "Busca parcial de texto (% substitui qualquer caractere)." },
+    name: "ocorrencias",
+    description: "Boletins registrados na 4ª Delegacia.",
+    chapter: 1,
+    dated: "data",
+    columns: [
+      int("codigo", "Número da ficha, em sequência"),
+      text("data", "AAAA-MM-DD"),
+      text("hora", "HH:MM"),
+      text("bairro", "Bairro da cidade"),
+      text("local", "Onde aconteceu"),
+      text("tipo", "Furto, Roubo, Briga..."),
+      text("resumo", "O que a ronda anotou"),
     ],
   },
   {
-    chapter: "Capítulo 2 — Filtros e Ordenação",
-    commands: [
-      { syntax: "WHERE cond1 AND cond2", desc: "Exige que ambas as condições sejam verdadeiras." },
-      { syntax: "WHERE cond1 OR cond2", desc: "Aceita se pelo menos uma condição for verdadeira." },
-      { syntax: "WHERE hora BETWEEN '22:00' AND '23:30'", desc: "Filtra valores dentro de um intervalo." },
-      { syntax: "ORDER BY coluna DESC LIMIT 5", desc: "Ordena do maior para o menor e limita a 5 resultados." },
+    name: "pessoas",
+    description: "Cadastro de moradores e envolvidos.",
+    chapter: 1,
+    columns: [
+      int("id", "Número da pessoa"),
+      text("nome", "Nome completo"),
+      text("apelido", "Pode estar em branco"),
+      text("profissao", "Ocupação"),
+      int("idade", "Em anos"),
+      text("bairro", "Onde mora"),
+      text("ficha", "limpa ou suja"),
     ],
   },
   {
-    chapter: "Capítulo 3 — Cruzando Tabelas e Agregações",
-    commands: [
-      { syntax: "FROM a INNER JOIN b ON a.id = b.suspect_id", desc: "Combina registros relacionados entre duas tabelas." },
-      { syntax: "SELECT suspect_id, SUM(amount) FROM ...", desc: "Soma valores (também existem COUNT, AVG, MAX)." },
-      { syntax: "GROUP BY suspect_id", desc: "Agrupa linhas para aplicar funções de agregação." },
-      { syntax: "HAVING SUM(amount) > 40000", desc: "Filtra grupos já agregados (diferente do WHERE)." },
+    name: "depoimentos",
+    description: "O que as testemunhas disseram.",
+    chapter: 1,
+    dated: "data",
+    columns: [
+      int("id", "Número do depoimento"),
+      int("ocorrencia", "Código da ficha", "ocorrencias.codigo"),
+      int("pessoa_id", "Quem falou", "pessoas.id"),
+      text("data", "AAAA-MM-DD"),
+      text("texto", "Transcrição"),
     ],
   },
   {
-    chapter: "Capítulo 4 — Investigação Avançada",
-    commands: [
-      { syntax: "JOIN tabela1 ... JOIN tabela2 ...", desc: "Encadeia múltiplos JOINs para cruzar 3 ou mais tabelas." },
-      { syntax: "LEFT JOIN evidence e ON s.id = e.linked_suspect_id", desc: "Mantém todos os registros da esquerda mesmo sem correspondência." },
-      { syntax: "WHERE id IN (SELECT suspect_id FROM ...)", desc: "Subquery: usa o resultado de uma consulta dentro de outra." },
+    name: "crachas",
+    description: "Crachás emitidos pela Galeria Lumière.",
+    chapter: 2,
+    columns: [
+      int("numero", "Número do crachá"),
+      text("nome", "Nome impresso"),
+      text("funcao", "Função na galeria"),
+      text("emitido_em", "AAAA-MM-DD"),
+      text("saiu_em", "Data de desligamento, em branco se ainda trabalha lá"),
+      text("devolvido_em", "Em branco se não devolveu"),
     ],
   },
-];
+  {
+    name: "acessos",
+    description: "Fita das portas da galeria, porta por porta.",
+    chapter: 2,
+    columns: [
+      int("id", "Linha da fita"),
+      int("cracha", "Crachá que abriu", "crachas.numero"),
+      text("setor", "Sala ou corredor"),
+      text("data", "AAAA-MM-DD"),
+      text("entrada", "HH:MM"),
+      text("saida", "HH:MM"),
+    ],
+  },
+  {
+    name: "convidados",
+    description: "Lista da portaria na noite da inauguração.",
+    chapter: 3,
+    columns: [
+      int("convite", "Número do convite"),
+      text("nome", "Nome no convite"),
+      int("mesa", "Mesa reservada"),
+      text("chegada", "HH:MM, em branco se não veio"),
+      text("saida", "HH:MM, em branco se não saiu"),
+    ],
+  },
+  {
+    name: "provas",
+    description: "O que a perícia recolheu.",
+    chapter: 3,
+    dated: "recolhida_em",
+    columns: [
+      int("id", "Número da prova"),
+      int("ocorrencia", "Código da ficha", "ocorrencias.codigo"),
+      text("local", "Onde foi recolhida"),
+      text("item", "O que é"),
+      text("descricao", "Detalhes do laudo"),
+      text("recolhida_em", "AAAA-MM-DD"),
+    ],
+  },
+  {
+    name: "transacoes",
+    description: "Livro de lançamentos do Banco do Cais.",
+    chapter: 4,
+    dated: "data",
+    columns: [
+      int("id", "Número do lançamento"),
+      text("data", "AAAA-MM-DD"),
+      text("origem", "Quem pagou"),
+      text("destino", "Quem recebeu"),
+      int("valor", "Em cruzeiros"),
+      text("descricao", "Motivo declarado"),
+    ],
+  },
+  {
+    name: "encomendas",
+    description: "Livro de pedidos do Ateliê Vasconcelos.",
+    chapter: 5,
+    columns: [
+      int("id", "Número do pedido"),
+      int("cliente_id", "Quem pediu", "pessoas.id"),
+      text("data", "AAAA-MM-DD"),
+      text("peca", "O que foi pedido"),
+      int("valor", "Em cruzeiros"),
+    ],
+  },
+  {
+    name: "telefones",
+    description: "Catálogo de linhas da cidade.",
+    chapter: 5,
+    columns: [
+      text("numero", "Quatro algarismos"),
+      text("titular", "Em nome de quem está a linha"),
+      text("endereco", "Onde o aparelho toca"),
+    ],
+  },
+  {
+    name: "telefonemas",
+    description: "Registro da central telefônica.",
+    chapter: 5,
+    dated: "data",
+    columns: [
+      int("id", "Número da ligação"),
+      text("data", "AAAA-MM-DD"),
+      text("hora", "HH:MM"),
+      text("de_numero", "Quem ligou", "telefones.numero"),
+      text("para_numero", "Quem recebeu", "telefones.numero"),
+      int("minutos", "0 quando ninguém atendeu"),
+    ],
+  },
+  {
+    name: "veiculos",
+    description: "Placas registradas na cidade.",
+    chapter: 6,
+    columns: [
+      text("placa", "Placa do carro"),
+      text("modelo", "Marca e modelo"),
+      text("cor", "Cor do carro"),
+      text("dono", "Em nome de quem está"),
+    ],
+  },
+  {
+    name: "pedagio",
+    description: "Passagens pela Ponte do Cais.",
+    chapter: 6,
+    dated: "data",
+    columns: [
+      int("id", "Número da passagem"),
+      text("data", "AAAA-MM-DD"),
+      text("hora", "HH:MM"),
+      text("placa", "Carro que passou", "veiculos.placa"),
+      text("sentido", "Centro ou Cais"),
+    ],
+  },
+  {
+    name: "navios",
+    description: "Navios atracados no porto.",
+    chapter: 6,
+    columns: [
+      int("id", "Número do navio"),
+      text("nome", "Nome do navio"),
+      text("bandeira", "País de registro"),
+      int("doca", "Onde está atracado"),
+      text("partida", "AAAA-MM-DD HH:MM"),
+    ],
+  },
+  {
+    name: "cargas",
+    description: "Volumes guardados nas docas.",
+    chapter: 6,
+    dated: "entrada_em",
+    columns: [
+      int("id", "Número do registro"),
+      int("doca", "Doca onde está"),
+      int("volume", "Numerado por doca, do 201 em diante"),
+      text("conteudo", "O que foi declarado"),
+      text("remetente", "Quem enviou"),
+      text("destinatario", "Para quem vai"),
+      int("navio_id", "Navio em que embarca", "navios.id"),
+      text("entrada_em", "AAAA-MM-DD"),
+    ],
+  },
+  {
+    name: "copias_carbono",
+    description: "Segunda via de tudo o que Dona Íris datilografou.",
+    chapter: 7,
+    dated: "data",
+    columns: [
+      int("codigo", "Número da ficha original", "ocorrencias.codigo"),
+      text("data", "AAAA-MM-DD"),
+      text("resumo", "Texto da ficha"),
+    ],
+  },
+  {
+    name: "remocoes",
+    description: "Fichas retiradas da Matilde, com a chave usada.",
+    chapter: 7,
+    dated: "data",
+    columns: [
+      int("id", "Número da remoção"),
+      int("codigo", "Ficha retirada", "copias_carbono.codigo"),
+      text("data", "AAAA-MM-DD"),
+      text("hora", "HH:MM"),
+      text("chave", "Dono da chave usada"),
+    ],
+  },
+  {
+    name: "plantoes",
+    description: "Escala de plantão da 4ª Delegacia.",
+    chapter: 7,
+    dated: "data",
+    columns: [
+      int("id", "Número da escala"),
+      text("data", "AAAA-MM-DD"),
+      text("turno", "dia ou noite"),
+      int("agente_id", "Quem estava de plantão", "pessoas.id"),
+    ],
+  },
+  {
+    name: "extratos",
+    description: "Extratos dos funcionários da Prefeitura, por ordem do juiz.",
+    chapter: 8,
+    dated: "data",
+    columns: [
+      int("id", "Número do lançamento"),
+      text("titular", "Dono da conta"),
+      text("data", "AAAA-MM-DD"),
+      text("tipo", "entrada ou saida"),
+      int("valor", "Em cruzeiros"),
+      text("descricao", "Motivo declarado"),
+    ],
+  },
+] as const satisfies readonly TableMeta[];
+
+export type TableName = (typeof TABLES)[number]["name"];
+
+export function tablesUpTo(chapter: number): TableMeta[] {
+  return TABLES.filter((t) => t.chapter <= chapter);
+}

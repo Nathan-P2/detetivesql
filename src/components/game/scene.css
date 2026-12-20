@@ -1,0 +1,295 @@
+/* The screen of a dialogue: set, cast and the box where the lines are typed. */
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  height: 100dvh;
+  min-height: 600px;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: #07090b;
+}
+.stage-set {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  animation: stage-cut 900ms ease-out backwards;
+}
+.stage-set > .scene {
+  inset: -3%;
+  transform: translateX(calc(var(--pan, 0) * 1.2%));
+  transition: transform 1600ms var(--ease-smooth-out);
+}
+.stage-cast {
+  position: relative;
+  z-index: -1;
+  flex: 1;
+  min-height: 0;
+  margin-bottom: -28px;
+}
+.stage-place {
+  position: absolute;
+  top: 84px;
+  left: clamp(16px, 4vw, 40px);
+  border-left: 3px solid var(--amber);
+  padding-left: 12px;
+  font-family: var(--face-courier), monospace;
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  text-shadow: 0 1px 8px #000;
+}
+
+.actor {
+  position: absolute;
+  bottom: 0;
+  height: min(100%, 118vw);
+  max-height: 560px;
+  aspect-ratio: 400 / 520;
+  transform-origin: 50% 100%;
+  transition:
+    transform var(--duration-very-slow) var(--ease-smooth-out),
+    filter var(--duration-medium);
+}
+.actor[data-side="left"] {
+  left: -17vw;
+}
+.actor[data-side="right"] {
+  right: -17vw;
+}
+.actor[data-on="true"] {
+  z-index: 1;
+}
+.actor[data-on="false"] {
+  filter: brightness(0.5) saturate(0.85);
+  transform: scale(0.95);
+}
+.actor[data-on="false"] .rig-breathe {
+  animation-play-state: paused;
+}
+.actor-in {
+  height: 100%;
+  animation: actor-in var(--duration-very-slow) var(--ease-smooth-out) backwards;
+}
+.actor[data-side="left"] .actor-in {
+  --from: -48px;
+}
+.actor[data-side="right"] .actor-in {
+  --from: 48px;
+}
+
+.phone-panel {
+  position: absolute;
+  top: 120px;
+  left: 50%;
+  z-index: 2;
+  width: clamp(190px, 24vh, 280px);
+  translate: -50% 0;
+  rotate: -2deg;
+  animation: phone-in var(--duration-very-slow) var(--ease-bounce) backwards;
+}
+.phone-panel > div {
+  height: clamp(190px, 26vh, 290px);
+  overflow: hidden;
+  border: 3px solid var(--luz);
+  border-radius: 10px;
+  background: #24383c;
+}
+.phone-panel .rig {
+  height: 128%;
+}
+.phone-panel figcaption {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  margin: -18px auto 0;
+  position: relative;
+  border-radius: 6px;
+  background: var(--luz);
+  padding: 6px 12px;
+  color: #14110b;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+.talk {
+  position: relative;
+  width: min(920px, 100% - 24px);
+  margin: 0 auto 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgb(13 15 18 / 0.94);
+  padding: 30px 18px 10px;
+}
+.talk-name {
+  position: absolute;
+  top: -22px;
+  left: 16px;
+  display: flex;
+  max-width: calc(100% - 32px);
+  align-items: baseline;
+  gap: 10px;
+  border-radius: 6px;
+  background: var(--amber);
+  padding: 8px 14px;
+  color: #17120a;
+  line-height: 1.5rem;
+  animation: rise var(--duration-fast) var(--ease-smooth-out) backwards;
+}
+.talk-name strong {
+  font-size: 1.125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.talk-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.talk-text {
+  min-height: 84px;
+  font-size: 1.1875rem;
+  line-height: 1.75rem;
+  text-wrap: pretty;
+}
+.talk-narration {
+  color: #d5cbb6;
+  font-family: var(--face-courier), monospace;
+}
+.talk-note {
+  border-color: transparent;
+  rotate: -0.6deg;
+}
+.talk-note .talk-text {
+  font-size: 1.375rem;
+  line-height: 2rem;
+}
+.talk-note .talk-name {
+  background: var(--paper-ink);
+  color: var(--paper);
+  font-family: var(--face-archivo), sans-serif;
+}
+.talk-note .btn-quiet {
+  color: #5d513d;
+}
+.talk-note .btn-quiet:hover:not(:disabled) {
+  background: rgb(35 29 20 / 0.1);
+  color: var(--paper-ink);
+}
+.talk-option {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+  transition:
+    background-color var(--duration-quick),
+    border-color var(--duration-quick),
+    transform var(--duration-quick) var(--ease-smooth-out);
+}
+.talk-option:hover,
+.talk-option:focus-visible {
+  border-color: var(--amber);
+  background: var(--panel-2);
+  transform: translateX(4px);
+}
+.talk-option small {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  color: var(--amber);
+  font-size: 0.9375rem;
+}
+.talk-gain {
+  position: absolute;
+  top: -22px;
+  right: 20px;
+  border-radius: 6px;
+  background: var(--panel-2);
+  padding: 8px 14px;
+  color: var(--amber);
+  font-weight: 600;
+  line-height: 1.5rem;
+  animation: talk-gain 2400ms var(--ease-smooth-out) forwards;
+}
+.talk-next {
+  animation: talk-next 1100ms ease-in-out infinite;
+}
+
+@media (min-width: 900px) {
+  .stage-cast {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+  .actor {
+    height: 80%;
+    max-height: 820px;
+  }
+  .actor[data-side="left"] {
+    left: max(-60px, calc(50% - 760px));
+  }
+  .actor[data-side="right"] {
+    right: max(-60px, calc(50% - 760px));
+  }
+  .talk {
+    margin-bottom: 28px;
+    padding: 36px 32px 16px;
+  }
+  .talk-name {
+    left: 28px;
+  }
+  .talk-text {
+    min-height: 102px;
+    font-size: 1.375rem;
+    line-height: 2.125rem;
+  }
+}
+
+@keyframes stage-cut {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes actor-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+@keyframes phone-in {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) rotate(5deg) scale(0.9);
+  }
+}
+@keyframes talk-next {
+  50% {
+    transform: translateX(5px);
+  }
+}
+@keyframes talk-gain {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  12%,
+  75% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}

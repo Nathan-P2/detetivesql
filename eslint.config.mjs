@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The home's design kit, copied as it ships.
+    "public/assets/**",
   ]),
 ]);
 

@@ -1,86 +1,121 @@
 "use client";
 
-import React from "react";
-import CodeMirror from "@uiw/react-codemirror";
-import { sql, SQLite } from "@codemirror/lang-sql";
-import { oneDark } from "@codemirror/theme-one-dark";
-import { Play, Trash2, Terminal } from "lucide-react";
+import { useImperativeHandle, useMemo, useRef, type Ref } from "react";
+import CodeMirror, { EditorView, type ReactCodeMirrorRef } from "@uiw/react-codemirror";
+import { sql, SQLDialect } from "@codemirror/lang-sql";
+import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
+import { tags } from "@lezer/highlight";
+import type { TableMeta } from "@/lib/sql/schema";
 
-interface SqlEditorProps {
-  value: string;
-  onChange: (value: string) => void;
-  onRun: () => void;
-  disabled?: boolean;
+// The stock dialect paints `data`, `local` and `tipo` as keywords; here they are names of columns.
+const dialect = SQLDialect.define({
+  keywords:
+    "select distinct from where and or not in is null like glob between exists order by asc desc limit offset group having " +
+    "join inner left right full outer cross natural on using as union all intersect except case when then else end " +
+    "with recursive over partition cast collate insert into values update set delete create drop alter",
+  builtin: "count sum avg min max round abs length upper lower trim substr replace coalesce strftime date time row_number rank lag lead",
+  operatorChars: "*+-%<>!=&|/~",
+  identifierQuotes: '"`',
+});
+
+const theme = [
+  EditorView.theme(
+    {
+      "&": { backgroundColor: "#0f1215", color: "#efe7d6", fontSize: "16px", height: "100%" },
+      ".cm-content": { fontFamily: "var(--font-mono)", lineHeight: "26px", padding: "12px 0", caretColor: "#e8a94b" },
+      ".cm-cursor": { borderLeftColor: "#e8a94b", borderLeftWidth: "2px" },
+      ".cm-gutters": { backgroundColor: "#0f1215", color: "#5d6570", border: "none", fontFamily: "var(--font-mono)" },
+      ".cm-activeLine, .cm-activeLineGutter": { backgroundColor: "rgb(239 231 214 / 0.05)" },
+      "&.cm-focused .cm-selectionBackground, .cm-selectionBackground": { backgroundColor: "rgb(232 169 75 / 0.28) !important" },
+      ".cm-placeholder": { color: "#8c877c" },
+      ".cm-tooltip": { backgroundColor: "#16191e", border: "1px solid #333a44", borderRadius: "6px", color: "#efe7d6" },
+      ".cm-tooltip-autocomplete > ul > li": { padding: "6px 10px", fontFamily: "var(--font-mono)" },
+      ".cm-tooltip-autocomplete > ul > li[aria-selected]": { backgroundColor: "#e8a94b", color: "#17120a" },
+    },
+    { dark: true }
+  ),
+  syntaxHighlighting(
+    HighlightStyle.define([
+      { tag: tags.keyword, color: "#e8a94b", fontWeight: "600" },
+      { tag: [tags.string, tags.special(tags.string)], color: "#9bd0b4" },
+      { tag: [tags.number, tags.bool, tags.null], color: "#ff9f8a" },
+      { tag: [tags.operator, tags.punctuation, tags.paren], color: "#b3aa99" },
+      { tag: tags.comment, color: "#8c877c", fontStyle: "italic" },
+      { tag: [tags.typeName, tags.standard(tags.name)], color: "#8fc7cf" },
+    ])
+  ),
+];
+
+export interface SqlEditorHandle {
+  insert: (text: string) => void;
 }
 
 export function SqlEditor({
   value,
+  tables,
   onChange,
   onRun,
-  disabled = false,
-}: SqlEditorProps) {
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
-      e.preventDefault();
-      if (!disabled) {
-        onRun();
-      }
-    }
-  };
+  ref,
+}: {
+  value: string;
+  tables: TableMeta[];
+  onChange: (value: string) => void;
+  /** Receives the selected text, or everything when nothing is selected. */
+  onRun: (sql: string) => void;
+  ref?: Ref<SqlEditorHandle>;
+}) {
+  const editor = useRef<ReactCodeMirrorRef>(null);
+  useImperativeHandle(ref, () => ({
+    insert(text) {
+      const view = editor.current?.view;
+      if (!view) return;
+      const { from } = view.state.selection.main;
+      const before = view.state.sliceDoc(Math.max(0, from - 1), from);
+      const gap = before && !/[\s(.]/.test(before) ? " " : "";
+      view.dispatch(view.state.replaceSelection(gap + text));
+      // On a phone, focus would open the keyboard at every touch.
+      if (matchMedia("(hover: hover)").matches) view.focus();
+    },
+  }));
+
+  const extensions = useMemo(
+    () => [
+      theme,
+      EditorView.lineWrapping,
+      EditorView.contentAttributes.of({ "aria-label": "Pergunta em SQL" }),
+      sql({
+        dialect,
+        upperCaseKeywords: true,
+        schema: Object.fromEntries(tables.map((t) => [t.name, t.columns.map((c) => c.name)])),
+      }),
+    ],
+    [tables]
+  );
 
   return (
     <div
-      onKeyDown={handleKeyDown}
-      className="flex flex-col overflow-hidden rounded-lg border border-noir-border bg-noir-surface shadow-lg"
+      className="h-full"
+      // Before the editor sees it: there, Mod-Enter opens a blank line.
+      onKeyDownCapture={(event) => {
+        const state = editor.current?.view?.state;
+        if (!state || event.key !== "Enter" || !(event.metaKey || event.ctrlKey)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const { from, to } = state.selection.main;
+        onRun(from === to ? state.doc.toString() : state.sliceDoc(from, to));
+      }}
     >
-      <div className="flex items-center justify-between border-b border-noir-border bg-noir-dossier px-3.5 py-2">
-        <div className="flex items-center gap-2">
-          <Terminal className="h-4 w-4 text-noir-amber" />
-          <span className="font-mono text-xs uppercase tracking-wider text-noir-ink">
-            Terminal SQL
-          </span>
-          <span className="hidden font-mono text-[11px] text-noir-muted sm:inline">
-            (Ctrl/Cmd + Enter para executar)
-          </span>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => onChange("")}
-            className="inline-flex items-center gap-1 rounded border border-noir-border px-2.5 py-1 font-mono text-[11px] text-noir-muted transition hover:border-noir-muted hover:text-noir-ink"
-          >
-            <Trash2 className="h-3 w-3" />
-            Limpar
-          </button>
-          <button
-            type="button"
-            onClick={onRun}
-            disabled={disabled}
-            className="inline-flex items-center gap-1.5 rounded bg-noir-amber px-3 py-1 font-mono text-xs font-semibold text-noir-bg transition hover:bg-amber-400 disabled:opacity-50"
-          >
-            <Play className="h-3.5 w-3.5 fill-current" />
-            Executar
-          </button>
-        </div>
-      </div>
-
-      <div className="text-sm">
-        <CodeMirror
-          value={value}
-          height="180px"
-          theme={oneDark}
-          placeholder="Escreva sua consulta SQL aqui... (Ctrl/Cmd + Enter para executar)"
-          extensions={[sql({ dialect: SQLite })]}
-          onChange={(val) => onChange(val)}
-          basicSetup={{
-            lineNumbers: true,
-            highlightActiveLineGutter: true,
-            foldGutter: false,
-            autocompletion: true,
-          }}
-        />
-      </div>
+      <CodeMirror
+        ref={editor}
+        value={value}
+        height="100%"
+        className="h-full"
+        theme="none"
+        placeholder="Escreva a pergunta aqui"
+        extensions={extensions}
+        onChange={onChange}
+        basicSetup={{ foldGutter: false, searchKeymap: false }}
+      />
     </div>
   );
 }

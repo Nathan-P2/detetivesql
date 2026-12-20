@@ -1,0 +1,35 @@
+.report {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100dvh;
+  align-content: center;
+  justify-items: center;
+  gap: 32px;
+  overflow: hidden;
+  padding: 88px 16px 40px;
+}
+.report > .scene {
+  z-index: -2;
+}
+.report-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(8 10 12 / 0.72);
+}
+.report-side {
+  width: min(620px, 100%);
+}
+@media (min-width: 1040px) {
+  .report {
+    grid-template-columns: minmax(0, 600px) minmax(0, 520px);
+    align-items: center;
+    justify-content: center;
+    gap: 64px;
+    padding-inline: 40px;
+  }
+  .report > .gazette {
+    rotate: -2deg;
+  }
+}
