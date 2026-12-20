@@ -5,12 +5,12 @@ export const chapter1: Chapter = {
   number: 1,
   title: "O porão",
   when: "Domingo, 14 de novembro de 1954, onze da noite",
-  teaser: "Uma transferência, uma goteira e um telefone que nunca toca. Até esta noite.",
+  teaser: "Uma transferência de castigo, uma goteira antiga e um telefone que não toca há meses. Até esta noite.",
   place: "porao",
   headline: {
     title: "Diamante some no escuro",
-    deck: "Doze minutos sem luz na Galeria Lumière. Cem convidados e nenhuma testemunha sóbria.",
-    briefs: ["Chuva completa nove dias", "Prefeito promete gerador novo", "Cine Eldorado segue sem projetor"],
+    deck: "Doze minutos sem luz na Galeria Lumière. Cem convidados de fraque e nenhuma testemunha sóbria.",
+    briefs: ["Chuva completa nove dias seguidos", "Prefeito promete gerador novo até o verão", "Cine Eldorado segue sem projetor"],
   },
   steps: [
     {
@@ -18,29 +18,35 @@ export const chapter1: Chapter = {
       id: "1.a",
       script: `
         @gabinete
-        narra: Domingo, 14 de novembro de 1954. Chove há nove dias em Cidade Cinzenta. Você chega à 4ª Delegacia com uma mala, uma carta de transferência e os sapatos encharcados.
-        rangel (feliz): Onze da noite e já quer trabalhar? Gostei. Augusto Rangel, comissário. Senta. Nessa não, essa quebra.
-        rangel: A capital pediu uma vaga na Homicídios para {nome}. Eu tenho uma vaga no porão.
+        narra: Domingo, 14 de novembro de 1954. Nove dias de chuva em Cidade Cinzenta. Você entra na 4ª Delegacia com uma mala, uma transferência e água nos sapatos.
+        rangel (feliz): Onze da noite e já quer serviço? Gostei. Augusto Rangel, comissário. Senta. Nessa não, essa quebra.
+        rangel: A capital pediu uma vaga na Homicídios para {nome}. Eu tenho uma vaga no porão. E um sorriso largo para quem aceita sem reclamar.
         * [ironia] O porão tem janela?
-        > rangel (feliz): Tem goteira. Fica bem ao lado da lâmpada.
-        * [razao] O que o porão faz?
-        > rangel: Guarda papel. Quando alguém aqui em cima precisa de um, o porão acha. Às vezes.
-        * [empatia] Quem trabalha lá embaixo?
-        > rangel (triste): Uma arquivista. Até agosto eram duas pessoas. O Silva saiu para comprar cigarro e não voltou. A gente não comenta.
+        > rangel (feliz): Tem goteira, sangue novo. Fica bem ao lado da lâmpada.
+        > rangel: Serve para lembrar que lá fora ainda chove.
+        * [razao] O que exatamente o porão faz?
+        > rangel: Guarda papel. Quando alguém aqui em cima precisa de um número, o porão acha.
+        > rangel (desconfiado): O prefeito adora um número. E eu adoro dormir tranquilo.
+        * [empatia] Quem divide a sala lá embaixo?
+        > rangel (triste): Uma arquivista. Até agosto eram duas pessoas.
+        > rangel: O Silva saiu para comprar cigarro e não voltou. A gente não comenta.
         rangel: Seção de Queixas e Laudos. Na plaquinha está S.Q.L. Segunda porta, descendo. Cuidado com o terceiro degrau, sangue novo.
         voce (desconfiado): O que tem o terceiro degrau?
         rangel (feliz): Nada. Não tem nada lá. Esse é o problema.
         @porao
-        narra: Um estrondo, uma mala aberta, um par de meias na escada.
+        narra: Um estrondo seco, uma mala aberta no cimento, um par de meias na escada. Cheiro de papel úmido e válvula quente.
         iris: Você pisou no terceiro degrau.
-        iris (feliz): Íris Fontoura, arquivo. Trinta e quatro anos neste porão. O café está na garrafa, a toalha está no gancho e ninguém molha as minhas fichas.
+        iris (feliz): Íris Fontoura, arquivo. Trinta e quatro anos neste porão. O café está na garrafa, a toalha no gancho e ninguém molha as minhas fichas.
         iris: A senhora barulhenta na parede é a Matilde. Mil e oitocentas válvulas e memória melhor que a de qualquer delegado.
-        * [razao] Como eu falo com ela?
+        * [razao] Como eu converso com ela?
         > iris: Na língua dela, que é curta. Primeiro o que você quer ver, depois em que gaveta está.
-        * [empatia] Ela faz companhia?
+        > iris: Sem floreio, meu bem. Ela detesta quem fala demais.
+        * [empatia] Ela faz companhia de madrugada?
         > iris (feliz): Faz calor. No inverno dá no mesmo.
+        > iris (triste): Pelo menos a Matilde responde quando a gente chama.
         * [ironia] Ela morde?
-        > iris: Engasga. Leia o que ela reclama. Quase sempre é uma vírgula.
+        > iris: Engasga. Leia o que ela reclama antes de apertar de novo.
+        > iris: Quase sempre falta uma vírgula. Ou paciência.
         iris (triste): Esta cadeira era do Tomás Silva. O caderno dele ficou na gaveta. Se empacar, abra. Ele anotava tudo, até o que não devia.
         iris: Vamos ver essa letra. Comece por uma pergunta que não tem como dar errado.
       `,
@@ -72,8 +78,8 @@ export const chapter1: Chapter = {
       id: "1.b",
       script: `
         iris (feliz): Cine Eldorado, primeiro de março. Levaram o projetor na véspera da estreia. O filme era sobre um roubo.
-        iris: Repare nos códigos. Mil e um, mil e dois, mil e três. A Matilde numera tudo em sequência. Ela nunca pula.
-        narra: O telefone preto da parede toca. Íris olha para ele como quem ouve um gato falar.
+        iris: Repare nos códigos, meu bem. Mil e um, mil e dois, mil e três. A Matilde numera tudo em sequência. Ela nunca pula.
+        narra: O telefone preto da parede toca. Íris olha para ele como quem ouve uma gaveta bater sozinha.
         iris (surpreso): Ninguém liga para cá.
         tel rangel (bravo): Sangue novo! Roubaram o Diamante Escarlate da Galeria Lumière. Apagão, cofre aberto, cem pessoas de fraque e ninguém viu nada!
         tel rangel: A ronda já bateu a ficha. Ache o número dela para mim. O prefeito adora um número.
@@ -106,7 +112,7 @@ export const chapter1: Chapter = {
       script: `
         iris: Três fichas na mesma galeria em seis meses. Uma pedra na vidraça, um alarme que disparou sozinho e agora isto.
         iris (desconfiado): Cofre não leva susto. Alguém assustou o cofre.
-        voce: A ficha fala em apagão. Doze minutos.
+        voce: A ficha fala em apagão. Doze minutos inteiros.
         iris: No escuro ninguém vê. Mas gente elegante reclama de tudo, e a ronda anota. Procure nos depoimentos.
       `,
     },
@@ -135,19 +141,22 @@ export const chapter1: Chapter = {
       kind: "scene",
       id: "1.d",
       script: `
-        narra: Passos na escada. Um tropeço no terceiro degrau. Um palavrão que a Gazeta não publicaria.
+        narra: Passos apressados na escada. Um tropeço no terceiro degrau. Um palavrão que a Gazeta não publicaria.
         clara (bravo): Quem fez essa escada devia estar na gaveta de homicídios.
-        clara (feliz): Clara Salles, Gazeta Cinzenta. Soube que o porão estava me procurando. É a primeira vez que a polícia me acha antes de a edição fechar.
+        clara (feliz): Clara Salles, Gazeta Cinzenta. É a primeira vez que a polícia me acha antes de a edição fechar às quatro.
         * [razao] O que você viu na escada de serviço?
         > clara (desconfiado): Direto ao ponto. Gostei.
-        * [empatia] Você se machucou?
+        > clara: Nada de rodeio de delegacia.
+        * [empatia] Você se machucou na queda?
         > clara: Só o orgulho. E o salto esquerdo.
-        * [ironia] E a foto do vulto, saiu?
+        > clara (feliz): Se eu cobrir o resto do caso manca, a culpa é desse degrau.
+        * [ironia] E a foto do vulto, saiu nítida?
         > clara (triste): Saiu. Um belo retrato da escuridão.
+        > clara (desconfiado): Meu editor quase chorou em cima do negativo.
         clara: Eu subia atrás de um bom ângulo e a luz caiu. Alguém de vermelho passou por mim sem fazer barulho. Cheirava a terebintina.
         iris (desconfiado): Solvente de pintor.
         clara: Ou de quem conserta pintura. Se o porão achar alguma coisa, a Gazeta paga o café.
-        tel rangel (feliz): Boa notícia, sangue novo. A porta do cofre grava quem entra, e o crachá é do Sombra, o chefe da segurança. Já cumpriu pena. Amanhã você passa na galeria, confirma e a gente almoça.
+        tel rangel (feliz): Boa notícia, sangue novo. A porta do cofre grava quem entra, e o crachá é do Sombra, o chefe da segurança. Já cumpriu pena. Amanhã você confirma e a gente almoça.
         narra: Íris apaga a lâmpada grande e vai embora. Você fica com a pequena e com o caderno do Silva. Na última página escrita, há uma frase só.
         nota silva: A Matilde nunca pula. Então por que ela pulou?
       `,

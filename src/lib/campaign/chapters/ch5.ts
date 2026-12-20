@@ -5,12 +5,12 @@ export const chapter5: Chapter = {
   number: 5,
   title: "A pedra errada",
   when: "Quarta-feira, 17 de novembro de 1954, onze da noite",
-  teaser: "O diamante recuperado tem duas letras riscadas na base. E alguém liga para uma oficina sem dizer nada.",
+  teaser: "Duas letras riscadas na base do diamante. E uma linha telefônica que respira chuva do outro lado.",
   place: "beco",
   headline: {
     title: "Relojoeiro é encontrado morto",
-    deck: "Vitor Kael, 38, caiu ao lado da própria vitrine. A polícia fala em latrocínio.",
-    briefs: ["Relógio de pulso parou às 02:17", "Comissário pede calma ao Cais", "Oficina não abre hoje"],
+    deck: "Vitor Kael, 38, caiu ao lado da própria vitrine. A delegacia crava latrocínio antes da perícia.",
+    briefs: ["Relógio de pulso parou às 02:17", "Comissário pede calma ao Cais", "Oficina fecha sem aviso"],
   },
   steps: [
     {
@@ -18,21 +18,23 @@ export const chapter5: Chapter = {
       id: "5.a",
       script: `
         @gabinete
-        narra: O gabinete do comissário está vazio. O Diamante Escarlate dorme na gaveta de provas, com uma etiqueta e um barbante.
-        iris: Temos cinco minutos e uma chave emprestada. Não pergunte de quem.
+        narra: O gabinete do comissário está no escuro. Na gaveta de provas, o Diamante Escarlate dorme preso num barbante barato.
+        iris: Cinco minutos, meu bem, e uma chave emprestada. Não pergunte de quem.
         voce (surpreso): Tem duas letras riscadas na base. H.V.
-        iris (surpreso): Helena Vasconcelos assina tudo o que faz.
+        iris (surpreso): Helena Vasconcelos. Aquela mulher assina até a poeira que limpa.
         @interrogatorio
-        helena (feliz): Até que enfim alguém usou uma lupa! Vidro de chumbo, lapidação minha. Três semanas de trabalho.
-        helena: Em agosto entrei no cofre para limpar a vitrine e dei de cara com a minha réplica, etiquetada como verdadeira.
+        helena (feliz): Até que enfim alguém trouxe uma lupa. Vidro de chumbo, lapidação minha. Três semanas de bancada.
+        helena: Em agosto entrei no cofre para tirar o verniz velho da vitrine. Dei de cara com a minha réplica, etiquetada como ouro.
         * [razao] E você contou ao Vance.
-        > helena (bravo): Contei. Fui para a rua antes do almoço.
+        > helena (bravo): Contei. Fui para a rua antes de o café esfriar.
+        > helena (neutro): Ele nem olhou a pedra. Olhou só o meu crachá.
         * [empatia] Ninguém acreditou em você.
-        > helena (triste): Acreditaram. Foi esse o problema.
+        > helena (triste): Acreditaram, detetive. Foi esse o problema.
+        > helena (neutro): Verdade que dá prejuízo não ganha recibo nesta cidade.
         * [ironia] Você roubou a sua própria obra.
-        > helena (feliz): Recuperei. O termo técnico é recuperei.
-        helena: O perito do seguro vem no dia 20. Até lá a pedra falsa precisava sumir. Eu só cheguei primeiro.
-        helena: Quem encomendou a réplica está no meu livro. Não quero que acredite em mim. Quero que leia.
+        > helena (feliz): Recuperei. Na restauração, quando tiram a camada podre, o termo é recuperar.
+        helena: O perito do seguro chega no dia 20. Até lá, essa pedra falsa precisava sumir do veludo. Eu só cheguei antes.
+        helena: Quem encomendou a réplica está no meu livro. Não peça minha palavra. Leia a tinta.
       `,
     },
     {
@@ -61,10 +63,10 @@ export const chapter5: Chapter = {
       id: "5.b",
       script: `
         @porao
-        clara: O homem do alarme encomenda a pedra falsa em julho, visita o cofre no domingo e some na segunda.
-        iris (desconfiado): Relojoeiro não compra pedra por conta própria. Alguém mandou.
-        clara: O Vance jura que mal conhece o sujeito.
-        iris (feliz): Que bom que a central telefônica anota tudo.
+        clara: Fecha a manchete. O técnico do alarme encomenda o vidro falso em julho, visita o cofre no domingo e some na segunda.
+        iris (desconfiado): Relojoeiro não paga vidro de chumbo por capricho, meu bem. Alguém deu a corda.
+        clara: O Vance jura de pé junto que mal sabe o nome do sujeito.
+        iris (feliz): Sorte a nossa. A central telefônica nunca esquece um fio cruzado.
       `,
     },
     {
@@ -91,20 +93,20 @@ export const chapter5: Chapter = {
       kind: "scene",
       id: "5.c",
       script: `
-        narra: Você disca ${WORKSHOP}. Chama nove vezes.
+        narra: Você disca ${WORKSHOP}. Chama nove vezes, cortando a estática da linha molhada.
         tel vitor (medo): Quem fala?
         voce: S.Q.L., 4ª Delegacia. Aqui é {nome}, do porão.
-        tel vitor (surpreso): Do porão? Ainda existe gente no porão?
+        tel vitor (surpreso): Do porão? Ainda existe gente viva nesse porão?
         * [empatia] Vitor, você está em perigo?
-        > tel vitor (triste): Eu conserto relógio. Sei quando uma coisa está no fim da corda.
+        > tel vitor (triste): Eu conserto relógio, detetive. Sei pelo ruído quando uma mola está no fim da corda.
         * [razao] Quem mandou você encomendar a réplica?
-        > tel vitor (medo): Por telefone, não. O telefone desta cidade tem mais de um dono.
+        > tel vitor (medo): Por telefone, não. Nesta cidade, cada fio tem mais de um ouvido.
         * [ironia] Existe, com goteira e tudo.
-        > tel vitor (feliz): Goteira é o relógio de quem não tem dinheiro.
-        tel vitor: Amanhã às oito eu vou aí e conto tudo. Se eu me atrasar, confie na hora que eu deixar.
-        voce (desconfiado): Que hora?
-        tel vitor (medo): Alguém liga para cá e não diz nada. Acabou de ligar. Eu ouço a chuva dele e ouço a minha. É a mesma chuva.
-        narra: A linha cai.
+        > tel vitor (feliz): Goteira é o relógio de quem não tem dinheiro. Bate o tempo inteiro.
+        tel vitor: Amanhã às oito eu subo aí e conto tudo. Se eu me atrasar, confie na hora que eu deixar.
+        voce (desconfiado): Que hora, Vitor?
+        tel vitor (medo): Alguém liga para cá e não diz nada. Acabou de ligar. Eu ouço a chuva dele e a minha. É a mesma chuva.
+        narra: Um estalo seco. A linha cai.
       `,
     },
     {
@@ -130,19 +132,19 @@ export const chapter5: Chapter = {
       kind: "scene",
       id: "5.d",
       script: `
-        clara (medo): Beco da Oficina, esquina. Ele está na porta!
-        iris (bravo): O carro da reportagem corre mais que a viatura. Vão!
+        clara (medo): Beco da Oficina, na esquina! Ele está a um quarteirão da porta!
+        iris (bravo): O carro do jornal corre mais que a viatura. Vão, agora!
         @beco
-        narra: Onze e vinte. Na cabine da esquina, o fone balança no fio. A oficina está aberta e vazia. O café no balcão ainda solta vapor.
-        clara (desconfiado): Saiu correndo ou saiu com pressa. Não é a mesma coisa.
+        narra: Onze e vinte. Na cabine da esquina, o fone balança no fio. A oficina está aberta. O café no balcão ainda solta vapor.
+        clara (desconfiado): Quem sai assim não fugiu. Saiu achando que voltava.
         voce: Vou deixar um bilhete. "Ligue para o porão, ${BASEMENT}, a qualquer hora."
-        narra: Vocês esperam até uma da manhã. O comissário passa um rádio e manda todo mundo para casa.
-        narra: Às quatro, batem à sua porta.
+        narra: Vocês esperam até uma da manhã. O rádio do comissário manda todo mundo para casa.
+        narra: Às quatro, batem na sua porta com a mão pesada.
         clara (triste): Beco da Oficina. Não precisa correr.
-        narra: Vitor Kael está caído ao lado da própria vitrine. Na parede, quarenta relógios, cada um com a sua opinião. O do pulso parou às 02:17.
-        rangel (triste): Latrocínio. Eu estava na minha sala quando o rádio chamou, vim direto. O Cais é assim, sangue novo. Leva os bons.
-        voce (triste): Tem um papel na mão dele.
-        narra: Meia etiqueta de carga, rasgada. "Doca 3, vol. 21". O último algarismo ficou no chão de outro lugar.
+        narra: Vitor Kael caiu ao lado da própria vitrine. Na parede, quarenta relógios discutem o tempo. O do pulso parou às 02:17.
+        rangel (triste): Latrocínio. Eu estava na sala quando o rádio chamou, vim direto. O Cais é assim, sangue novo. Leva os bons.
+        voce (triste): Ele não soltou a mão. Tem um papel dobrado entre os dedos.
+        narra: Meia etiqueta de carga, rasgada na pressa. "Doca 3, vol. 21". O último algarismo ficou no chão de outro lugar.
       `,
     },
   ],

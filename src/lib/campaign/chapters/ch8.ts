@@ -9,8 +9,8 @@ export const chapter8: Chapter = {
   place: "doca",
   headline: {
     title: "O relógio estava certo",
-    deck: "Um volume sem navio, uma conta sem nome e uma lancha que o salário não paga.",
-    briefs: ["Santa Aurélia zarpa sem passageiro", "Homenagem no pátio é cancelada", "Para de chover por onze minutos"],
+    deck: "Um volume sem navio, uma conta sem nome e uma lancha que salário de polícia não paga.",
+    briefs: ["Santa Aurélia zarpa sem passageiro", "Homenagem no pátio é cancelada", "Chuva dá trégua de onze minutos"],
   },
   steps: [
     {
@@ -18,16 +18,16 @@ export const chapter8: Chapter = {
       id: "8.a",
       script: `
         @porao
-        narra: O navio zarpa em cinco horas e meia. Clara desce correndo e pula o terceiro degrau. Já é da casa.
-        clara (feliz): Extratos de todos os funcionários da Prefeitura, com assinatura de juiz! Ele me devia uma manchete que eu não publiquei.
-        iris: Sabemos quem. Falta o que um promotor não consiga amassar.
+        narra: Faltam cinco horas e meia para o apito do navio. Clara desce correndo e pula o terceiro degrau sem nem olhar. Já é da casa.
+        clara (feliz): Extratos de todos os funcionários da Prefeitura, com assinatura de juiz! Ele me devia uma manchete que eu engavetei.
+        iris: Já sabemos quem, meu bem. Falta o papel que nenhum promotor consiga amassar.
         clara (desconfiado): E falta entender o Vitor. "Confie na hora que eu deixar." Ele deixou 02:17.
         * [razao] O laudo diz que o relógio quebrou na queda.
-        > clara (bravo): O laudo do Rangel.
-        * [empatia] Ele estava tentando falar com a gente.
-        > iris (triste): Estava. E eu quero ouvir.
-        * [ironia] Quarenta relógios, e o único que fala é o parado.
-        > clara (feliz): Essa eu publico.
+        > clara (bravo): O laudo assinado pelo Rangel. Papel dele não marca hora certa.
+        * [empatia] Ele estava tentando avisar a gente antes do fim.
+        > iris (triste): Estava. E nós vamos ouvir o que ele deixou, nem que seja a última coisa.
+        * [ironia] Quarenta relógios na oficina, e o único que fala é o parado.
+        > clara (feliz): Essa eu guardo para o rodapé da primeira página.
         iris: Ponha a madrugada dele em ordem. Telefone e ponte, tudo numa fita só.
       `,
     },
@@ -55,12 +55,12 @@ export const chapter8: Chapter = {
       kind: "scene",
       id: "8.b",
       script: `
-        voce (triste): 02:22. Ninguém atendeu.
-        iris (triste): O comissário tinha mandado todo mundo para casa.
-        clara (surpreso): Espera. Se ele ligou às 02:22, estava vivo às 02:17!
-        narra: Os três olham para o relógio de pulso, no saquinho de provas.
-        voce: Ele não quebrou na queda. Vitor parou os ponteiros com a própria mão.
-        iris (surpreso): Um relojoeiro não erra a hora. Dois, um, sete.
+        voce (triste): 02:22. O telefone tocou aqui no porão. Ninguém atendeu.
+        iris (triste): O comissário tinha mandado todo mundo para casa mais cedo. Eu passei a chave e fui embora.
+        clara (surpreso): Espera. Se ele ligou às 02:22, então estava vivo às 02:17!
+        narra: Os três param em volta do relógio de pulso, dentro do saquinho de provas.
+        voce: Não quebrou na queda. O Vitor parou os ponteiros com a própria mão antes de perder a corda.
+        iris (surpreso): Um relojoeiro não erra o minuto. Dois, um, sete.
         clara (surpreso): "Doca 3, vol. 21"... Sete. Volume 217!
       `,
     },
@@ -89,18 +89,18 @@ export const chapter8: Chapter = {
       id: "8.c",
       script: `
         @doca
-        narra: Doca 3, oito da noite. Bruno Marchetti espera ao lado de um pé de cabra.
+        narra: Doca 3, oito da noite. Bruno Marchetti espera sob a chuva fina, pé de cabra encostado na perna.
         bruno: Eu disse que pagava.
-        narra: A caixa range. Dentro, um relógio de pêndulo da altura de uma criança, parado. No lugar do pêndulo, embrulhada em flanela, uma pedra vermelha.
-        clara (surpreso): Esta não tem H.V. na base.
-        bruno: Tem um bilhete.
+        narra: A tampa de madeira range e cede. Dentro, um relógio de pêndulo da altura de uma criança, em silêncio. No lugar do peso, embrulhada em flanela, uma pedra vermelha.
+        clara (surpreso): Esta não tem H.V. na base. É a de verdade.
+        bruno: Tem um bilhete dobrado atrás do mostrador.
         nota vitor: Para o porão. Eu fiz a fechadura do estojo deles e troquei o recheio. O violoncelo vai viajar com um pedaço de vidro. Desculpem o atraso. V.K.
-        * [empatia] Ele não se atrasou. Nós é que chegamos tarde.
-        > bruno (triste): Chegou alguém. Já é mais do que a maioria consegue.
-        * [razao] Então o Barão ainda acha que está com a pedra.
-        > bruno (feliz): E vem buscar.
+        * [empatia] Ele não se atrasou. Nós é que chegamos cinco minutos tarde.
+        > bruno (triste): Chegou alguém. Já é mais do que a maioria consegue nesta cidade.
+        * [razao] Então o Barão ainda acha que está levando a pedra.
+        > bruno (feliz): E vem buscar na doca, achando que ganhou o jogo.
         * [ironia] O melhor relojoeiro da cidade.
-        > clara (triste): Por cinco minutos de diferença.
+        > clara (triste): E a vida dele acabou por cinco minutos de diferença.
         tel iris: Falta o dinheiro, meu bem. Nenhum juiz prende um comissário por causa de um relógio. Volte e some a vida dele.
         @porao
       `,
@@ -131,7 +131,7 @@ export const chapter8: Chapter = {
       id: "8.y",
       intro: `
         iris (surpreso): Cento e oitenta e sete mil e quatrocentos. É o total da Conta 1138, até o último centavo.
-        tel clara: O promotor está na linha. Ele quer um nome e três provas que fiquem em pé sozinhas.
+        tel clara: O promotor está na linha comigo. Ele quer um nome e três provas que fiquem de pé sozinhas.
       `,
       suspects: ["rangel", "iris", "vance", "otavio", "bruno", "helena"],
       culprit: "rangel",
@@ -141,8 +141,8 @@ export const chapter8: Chapter = {
         { label: "As fichas apagadas", question: "O que liga essa pessoa às sete noites?", proofs: ["7.3"] },
       ],
       outro: `
-        tel clara (feliz): Ele assinou! Está mandando gente para o cais. Chegam às onze e vinte, se a ponte deixar.
-        iris (bravo): O navio sai às onze e meia. Alguém precisa segurar o Augusto dez minutos.
+        tel clara (feliz): Ele assinou! Os carros já saíram para o cais. Chegam às onze e vinte, se a ponte não travar.
+        iris (bravo): O navio sai às onze e meia. Alguém precisa segurar o Augusto dez minutos lá na doca.
         voce: Eu converso com ele.
       `,
     },
@@ -153,7 +153,7 @@ export const chapter8: Chapter = {
       place: "doca",
       intro: `
         @doca
-        narra: Onze e dez da noite. O Santa Aurélia solta vapor. Rangel atravessa o cais com um estojo de violoncelo e o passo de quem já foi embora.
+        narra: Onze e dez da noite. O Santa Aurélia solta vapor grosso no cais escuro. Rangel atravessa a doca com um estojo de violoncelo e o passo de quem já foi embora.
         rangel (feliz): Veio se despedir, sangue novo? Que gentileza. Não sabia que o porão saía na chuva.
         voce: Vim fechar a ficha.
       `,
@@ -162,40 +162,40 @@ export const chapter8: Chapter = {
           mood: "neutro",
           text: "Na madrugada do dia 18 eu não saí da minha sala. Pergunta para quem quiser.",
           proofs: ["8.1", "6.1"],
-          deflect: "Isso aí não diz onde eu estava. Diz que você precisa dormir.",
+          deflect: "Isso aí não diz onde eu estava. Só diz que você anda dormindo pouco.",
           broken: `
-            rangel (surpreso): Um carro da frota. Qualquer um pega aquela chave.
-            voce: O 404 voltou às 02:31. Treze minutos depois, alguém ligou da Rua do Farol para o plantão. O senhor queria saber se a noite estava calma.
+            rangel (surpreso): Um carro da frota. Qualquer um pega aquela chave no quadro.
+            voce: O 404 voltou às 02:31. Treze minutos depois, ligaram da Rua do Farol para o plantão. O senhor queria saber se a noite estava calma.
           `,
         },
         {
           mood: "bravo",
           text: "Trinta anos de salário de polícia. Não devo um centavo a ninguém!",
           proofs: ["8.3"],
-          deflect: "Papel. Você e os seus papéis. Isso não é dinheiro meu.",
+          deflect: "Papel. Sempre você e os seus papéis. Isso aí não é dinheiro meu.",
           broken: `
-            rangel (bravo): Quem te deu isso?
-            voce: Um juiz. E a sua lancha, em nove parcelas.
+            rangel (bravo): Quem te deu essa porcaria?
+            voce: Um juiz. E a sua lancha nova, em nove parcelas.
           `,
         },
         {
           mood: "desconfiado",
-          text: "Quem apagou aquelas fichas foi a Íris. A chave é dela. Está escrito.",
+          text: "Quem apagou aquelas fichas foi a Íris. A chave é dela. Está escrito na fita.",
           proofs: ["7.3"],
           deflect: "Você está protegendo uma criminosa, sangue novo. Que coisa feia.",
           broken: `
-            rangel (medo): Escala de plantão. Você leu escala de plantão.
+            rangel (medo): Escala de plantão. Você foi ler escala de plantão.
             narra: Uma figura de guarda-chuva sai de trás dos caixotes.
             iris (bravo): Eu apaguei, Augusto. E guardei cópia de tudo.
           `,
         },
       ],
       outro: `
-        narra: O estojo cai. O fecho, obra de um relojoeiro, abre sozinho. Um pedaço de vidro comum rola até a água.
+        narra: O estojo escorrega e bate no concreto. O fecho, obra de um relojoeiro, abre sozinho. Um pedaço de vidro comum rola até a água escura.
         rangel (surpreso): Cadê?
         voce: Está com quem o Vitor mandou entregar.
         bruno (feliz): Boa viagem, comissário.
-        narra: Faróis na ponte. Em algum lugar da doca, um relógio de pêndulo bate onze e meia. O Santa Aurélia zarpa sem passageiro.
+        narra: Faróis cortam a ponte. Em algum lugar da doca, um relógio de pêndulo bate onze e meia. O Santa Aurélia zarpa sem passageiro.
       `,
     },
     {
@@ -244,21 +244,21 @@ export const chapter8: Chapter = {
       ],
       epilogue: `
         @hotel
-        narra: Semanas depois. Debaixo do letreiro do hotel, alguém de sobretudo espera com uma mala em cada mão.
+        narra: Semanas depois. Debaixo do letreiro gasto do hotel, alguém de sobretudo espera com uma mala em cada mão.
         silva (feliz): Você senta torto na minha cadeira. A Íris me contou.
         voce (surpreso): Tomás Silva.
-        clara (feliz): Primeiro o quarto 302 do Meridiano, depois a casa da minha tia. Repórter também guarda arquivo.
+        clara (feliz): Primeiro o quarto 302 do Meridiano, depois a casa da minha tia. Repórter também sabe guardar arquivo.
         silva: Desci pela escada de serviço com as malas na mão. Devo onze diárias até hoje.
-        * [razao] Você sabia que a Matilde tinha pulado.
-        > silva: Sabia o que faltava. Não sabia quem. Faltou alguém que perguntasse direito.
+        * [razao] Você já sabia que a Matilde tinha pulado.
+        > silva: Sabia o que faltava. Não sabia quem. Faltou alguém que perguntasse do jeito certo.
         * [empatia] Você fez falta lá embaixo.
         > silva (triste): E o porão me fez falta. Nunca pensei que fosse dizer isso de uma goteira.
         * [ironia] O seu caderno tem mancha de café em todas as páginas.
-        > silva (feliz): É o sistema. Quanto mais mancha, mais importante.
+        > silva (feliz): É o método. Quanto mais mancha, mais importante a nota.
         silva: Vim buscar o meu caderno. A cadeira é sua.
         @porao
-        iris (feliz): Chefe {nome}. Fica bonito na porta. Mandei consertar o terceiro degrau, aliás.
-        narra: Um estrondo na escada. Um palavrão que a Gazeta não publicaria.
+        iris (feliz): Chefe {nome}. Fica bonito na porta, meu bem. Mandei consertar o terceiro degrau, aliás.
+        narra: Um estrondo na escada. Um palavrão que a Gazeta jamais publicaria.
         iris: Agora todo mundo tropeça nele.
       `,
     },

@@ -5,12 +5,12 @@ export const chapter6: Chapter = {
   number: 6,
   title: "O relojoeiro",
   when: "Quinta-feira, 18 de novembro de 1954, nove da manhã",
-  teaser: "Um relógio parado, meia etiqueta e um carro preto na única ponte que sai do Cais.",
+  teaser: "Um relógio parado às 02:17, meia etiqueta e um carro preto na única ponte que sai do Cais.",
   place: "interrogatorio",
   headline: {
     title: "Curador confessa fraude",
-    deck: "Vance vendeu o diamante em junho e encomendou o próprio roubo. O comprador continua sem rosto.",
-    briefs: ["Seguradora cancela perícia e champanhe", "Galeria abre com entrada gratuita", "Relojoeiro é enterrado na hora certa"],
+    deck: "Vance vendeu o diamante em junho e encomendou o próprio roubo. O comprador segue sem rosto.",
+    briefs: ["Seguradora cancela perícia e champanhe", "Galeria reabre com entrada gratuita", "Relojoeiro é enterrado na hora certa"],
   },
   steps: [
     {
@@ -18,16 +18,16 @@ export const chapter6: Chapter = {
       id: "6.a",
       script: `
         @porao
-        narra: Ninguém dormiu. Íris pôs uma xícara a mais na mesa, para as oito horas. Já são nove.
+        narra: Ninguém dormiu. Íris pôs uma xícara a mais na mesa, para as oito horas. Já passam das nove.
         iris (triste): Ele disse que vinha.
-        * [empatia] Eu devia ter ficado lá.
-        > iris: Devia nada. Foi o comissário que mandou todo mundo para casa.
-        * [razao] Ele deixou uma hora e um pedaço de etiqueta. Vamos usar os dois.
-        > iris: É assim que se respeita um morto.
+        * [empatia] Eu devia ter ficado naquela esquina.
+        > iris (neutro): Devia nada, meu bem. Foi o comissário quem mandou o porão dormir.
+        * [razao] Ele deixou uma hora e meia etiqueta. Vamos usar as duas.
+        > iris (neutro): É assim que se respeita quem morre com papel na mão.
         * [ironia] Ele avisou que podia se atrasar.
-        > clara (triste): Não tem graça. Tem um pouco. Não tem.
-        clara: Relógio parado às 02:17. Uma vizinha ouviu o barulho e viu um carro preto sair em direção à ponte.
-        iris: Chegaram quatro gavetas novas. Carros, pedágio, navios e cargas. Só existe uma ponte para sair do Cais, e ela cobra.
+        > clara (triste): Não tem graça. Tem um pouco. Não, não tem.
+        clara: Relógio parado às 02:17. Uma vizinha ouviu o baque e viu um carro preto rasgar a chuva rumo à ponte.
+        iris: Chegaram quatro gavetas novas. Carros, pedágio, navios e cargas. Só existe uma ponte para sair do Cais, e ela anota tudo.
       `,
     },
     {
@@ -53,13 +53,13 @@ export const chapter6: Chapter = {
       kind: "scene",
       id: "6.b",
       script: `
-        narra: Silêncio. Até a Matilde parece prender a respiração.
-        clara (surpreso): "4ª Delegacia." É aqui. É em cima da gente.
-        iris (medo): O 404 dorme no nosso pátio. A chave fica lá em cima.
-        voce: Quem leva o carro assina alguma coisa?
-        iris: Uma folha de saída. Ela só desce para o arquivo no fim do dia.
+        narra: Silêncio no porão. Até a Matilde parece prender as válvulas.
+        clara (surpreso): "4ª Delegacia." Não é do Cais. É em cima da nossa cabeça.
+        iris (medo): O 404 dorme no nosso pátio, meu bem. A chave fica lá em cima.
+        voce: Quem tira o carro assina alguma folha?
+        iris: Uma folha de saída. Só desce para o arquivo quando o dia acaba.
         clara (desconfiado): Alguém da casa dirigiu até lá. Com que cara a gente sobe essa escada agora?
-        iris: Com a de sempre. E vamos à etiqueta.
+        iris: Com a cara de sempre. E de olhos na etiqueta.
       `,
     },
     {
@@ -86,11 +86,11 @@ export const chapter6: Chapter = {
       kind: "scene",
       id: "6.c",
       script: `
-        clara (desconfiado): Um estojo de violoncelo. Quem manda música para as Bahamas?
-        iris: Quem não quer que abram.
-        clara: Sábado, onze e meia da noite. Depois disso a pedra verdadeira vira história de pescador.
-        voce: O Vance recebeu o dinheiro. Falta saber com quem ele falava.
-        iris (desconfiado): No domingo a luz voltou às 22:50 e ele só chamou a polícia às 23:02. Doze minutos é bastante coisa. Dá para uma ligação.
+        clara (desconfiado): Um estojo de violoncelo. Quem despacha música para as Bahamas?
+        iris: Quem não quer que abram a tampa.
+        clara: Sábado, onze e meia da noite. Depois disso, o diamante verdadeiro vira conversa de bar.
+        voce: O Vance engoliu o dinheiro. Falta saber com quem ele combinava o passo.
+        iris (desconfiado): No domingo a luz voltou às 22:50. Ele só chamou a polícia às 23:02. Doze minutos compram muita conversa.
       `,
     },
     {
@@ -119,7 +119,7 @@ export const chapter6: Chapter = {
       who: "vance",
       place: "interrogatorio",
       intro: `
-        narra: Arthur Vance ajeita a gravata-borboleta no reflexo do vidro escuro.
+        narra: Arthur Vance ajeita a gravata-borboleta no reflexo do vidro escuro. Os dedos tremem um milímetro.
         vance: Espero que seja breve. Tenho uma inauguração para reinaugurar.
       `,
       lies: [
@@ -127,9 +127,9 @@ export const chapter6: Chapter = {
           mood: "neutro",
           text: "Companhia Nassau? Nunca ouvi esse nome na minha vida.",
           proofs: ["4.2", "6.3"],
-          deflect: "Não vejo o nome de companhia nenhuma nesse papel. Alguém vê?",
+          deflect: "Não vejo nome de companhia nenhuma nesse papel. Alguém mais vê?",
           broken: `
-            vance (surpreso): Isso foi a venda de um imóvel.
+            vance (surpreso): Isso foi apenas a venda discreta de um imóvel.
             voce: De quarenta e dois quilates.
           `,
         },
@@ -137,35 +137,35 @@ export const chapter6: Chapter = {
           mood: "desconfiado",
           text: "O Kael fazia um serviço técnico. Mal sei o sobrenome dele.",
           proofs: ["5.2"],
-          deflect: "Isso é sobre ele, não sobre mim. Meus pêsames à família.",
+          deflect: "Isso fala dele, não de mim. Meus pêsames à viúva.",
           broken: `
             vance (medo): Quatorze? Eu sou um homem pontual. Meu relógio atrasa.
           `,
         },
         {
           mood: "bravo",
-          text: "Quando a luz voltou, a primeira coisa que eu fiz foi chamar a polícia!",
+          text: "Quando a luz voltou, a primeira coisa que fiz foi chamar a polícia!",
           proofs: ["6.3"],
           deflect: "Às 23:02, está registrado. Onde está o crime em chamar a polícia?",
           broken: `
-            vance (triste): Liguei para dizer que deu errado. Que tinham levado antes da hora.
+            vance (triste): Liguei para dizer que deu errado. Que levaram antes da hora.
           `,
         },
       ],
       outro: `
-        vance (triste): Vendi em junho. A galeria estava falida e a pedra era a única coisa viva lá dentro.
-        vance: O vidro ficaria no lugar até a véspera da perícia. No domingo o Kael apagaria a luz, tiraria a réplica e jogaria no mar. O seguro pagaria por um roubo perfeito.
+        vance (triste): Vendi em junho. A galeria estava morta e a pedra era a única coisa viva lá dentro.
+        vance: O vidro ficaria no cofre até a perícia. No domingo o Kael apagaria a luz e jogaria a réplica no mar. O seguro pagaria um roubo perfeito.
         voce: Só que ele entregou a cópia do crachá para a Helena.
         vance (bravo): Ele teve um ataque de consciência. Um relojoeiro!
         * [razao] Quem sabia que ele ia falar?
-        > vance (medo): Eu não matei ninguém.
+        > vance (medo): Eu não matei ninguém. Juro.
         * [empatia] Você não queria que ele morresse.
         > vance (triste): Queria que ele se calasse. Achei que eram coisas diferentes.
-        * [ironia] Cuidado, consciência pega.
-        > vance (triste): Poupe-me.
-        vance (medo): Só contei a uma pessoa que o Kael ia abrir a boca. À polícia. Está no meu depoimento, do dia 16.
+        * [ironia] Cuidado, doutor. Consciência pega.
+        > vance (triste): Poupe-me do seu sarcasmo barato.
+        vance (medo): Só contei a uma pessoa que o Kael ia abrir a boca. À polícia. Está no meu depoimento do dia 16.
         voce (desconfiado): A quem, na polícia?
-        narra: A porta se abre. No corredor estão o comissário, dois guardas e Íris, com a bandeja de café. Vance olha para lá, e a cor foge do rosto dele.
+        narra: A porta se abre. No corredor estão o comissário, dois guardas e Íris, com a bandeja de café. Vance olha para lá e perde a cor.
         vance (medo): Eu não tenho mais nada a declarar.
         rangel (feliz): Que maldade deixar o doutor nessa sala fria! Daqui eu assumo, sangue novo.
         @porao

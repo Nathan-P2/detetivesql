@@ -5,12 +5,12 @@ export const chapter2: Chapter = {
   number: 2,
   title: "Doze minutos de escuro",
   when: "Segunda-feira, 15 de novembro de 1954, nove da manhã",
-  teaser: "A fita das portas acusa o chefe da segurança. Ele diz que a fita está certa, e que não foi ele.",
+  teaser: "A fita das portas acusa o chefe da segurança. Ele diz que a fita está certa, e que o ladrão não é ele.",
   place: "galeria",
   headline: {
     title: "Crachá estava em dois lugares",
-    deck: "A fita das portas inocenta o chefe da segurança. Alguém fez uma cópia.",
-    briefs: ["Curador pede desculpas em público", "Fábrica de velas festeja apagão", "Chuva entra no décimo dia"],
+    deck: "A fita das portas desmonta a acusação contra o segurança. Alguém copiou o acesso.",
+    briefs: ["Curador pede desculpas em público", "Fábrica de velas festeja o apagão", "Chuva entra no décimo dia"],
   },
   steps: [
     {
@@ -18,15 +18,18 @@ export const chapter2: Chapter = {
       id: "2.a",
       script: `
         @galeria
-        narra: A Galeria Lumière amanhece com cheiro de cera e champanhe velho. A porta do cofre está aberta. Lá dentro, uma almofada de veludo guarda a marca da pedra.
+        narra: A Galeria Lumière amanhece com cheiro de cera e champanhe velho. A porta do cofre está aberta. No veludo, só a marca funda da pedra.
         vance (triste): Quarenta e dois quilates. Atravessou dois oceanos para sumir entre a sobremesa e o café.
         vance: Arthur Vance, diretor e curador. Avisaram que viria alguém do porão. Eu esperava mais poeira.
         * [ironia] Bati os sapatos no seu tapete antes de entrar.
         > vance (bravo): É um Aubusson do século dezoito!
-        * [razao] Quem consegue abrir o cofre?
+        > vance (desconfiado): Um pouco de respeito com o que ainda não roubaram.
+        * [razao] Quem consegue abrir este cofre?
         > vance: Só quem tem crachá autorizado. Quatro pessoas em toda a casa.
+        > vance: E nenhuma delas sai por aí com um pé de cabra.
         * [empatia] Deve ser duro perder uma peça dessas.
-        > vance (surpreso): É gentil da sua parte. Ninguém tinha perguntado por mim.
+        > vance (surpreso): É gentil da sua parte.
+        > vance (triste): Ninguém tinha perguntado por mim desde ontem.
         vance: Cada porta desta casa grava uma fita. Crachá, sala, entrada, saída. O comissário já sabe o que ela diz.
         bruno: Diz que fui eu.
         vance (desconfiado): Bruno Marchetti, chefe de segurança. Por mais alguns minutos.
@@ -95,10 +98,13 @@ export const chapter2: Chapter = {
         vance (surpreso): Isso é impossível.
         * [ironia] Um homem em dois lugares é impossível. Um papelão em dois lugares é só papelaria.
         > bruno (feliz): Gostei dessa.
+        > bruno: Simples e direto.
         * [razao] Quem sabe copiar um crachá desta casa?
         > vance (medo): Ninguém! Quer dizer, só quem cuida das fechaduras.
+        > vance (desconfiado): Eu não acompanho esses detalhes técnicos.
         * [empatia] Bruno, você não precisa provar mais nada.
         > bruno: Preciso. Sempre preciso.
+        > bruno: Quem já pagou cadeia aprende a guardar recibo.
         bruno (desconfiado): Quem usou a cópia sabia a hora da luz. E alguém preparou o cofre antes.
       `,
     },

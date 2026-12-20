@@ -4,12 +4,16 @@ export const chapter4: Chapter = {
   number: 4,
   title: "Siga o dinheiro",
   when: "Terça-feira, 16 de novembro de 1954, oito da noite",
-  teaser: "Uma firma das Bahamas paga de restauradora a estivador. Um dos nomes na folha não é nome.",
+  teaser: "Uma firma das Bahamas paga de restauradora a estivador. Um dos nomes na folha não é gente.",
   place: "clube",
   headline: {
     title: "Quem é a Conta 1138?",
-    deck: "Firma das Bahamas paga de curador a estivador. O Banco do Cais não comenta.",
-    briefs: ["Colecionador deixa clube sem pagar", "Pianista erra nota e pede demissão", "Décimo primeiro dia de chuva"],
+    deck: "Firma das Bahamas paga de curador a estivador. O Banco do Cais tranca os livros e cala.",
+    briefs: [
+      "Colecionador deixa o Clube Veludo sem pagar a dose",
+      "Pianista erra o compasso e pede demissão",
+      "Décimo primeiro dia de chuva sobre o cais",
+    ],
   },
   steps: [
     {
@@ -17,19 +21,23 @@ export const chapter4: Chapter = {
       id: "4.a",
       script: `
         @interrogatorio
-        narra: Sala de interrogatório da 4ª. Uma lâmpada, duas cadeiras, um cinzeiro cheio. Helena pediu para falar só com o porão.
-        helena: Temos dez minutos, enquanto o comissário sorri para os fotógrafos.
-        helena: Trabalhei para um cliente que nunca vi. Companhia Nassau. Molduras, caixas e um estojo forrado, sob medida para uma pedra de quarenta e dois quilates.
-        * [razao] A Nassau encomendou o estojo do diamante?
-        > helena (desconfiado): Em junho. Cinco meses antes do roubo. Faça a conta.
-        * [empatia] Eles ameaçaram você?
-        > helena (triste): Não foi preciso. Eu era barata e calada.
-        * [ironia] E você não achou estranho?
-        > helena (feliz): Estranhar eu cobro à parte.
-        helena: O banco anota tudo. Comece por mim, para saber se eu minto. Depois veja quem mais eles pagam.
+        narra: Sala de interrogatório da 4ª. Uma lâmpada nua, duas cadeiras de ferro, um cinzeiro transbordando. Helena pediu só o pessoal do porão.
+        helena: Temos dez minutos enquanto o comissário ajeita a gravata para os fotógrafos lá fora.
+        helena (neutro): Fiz serviços para um cliente que nunca vi. Companhia Nassau. Molduras, caixas e um estojo forrado sob medida para quarenta e dois quilates.
+        * [razao] A Nassau encomendou o estojo antes do roubo?
+        > helena (desconfiado): Em junho. Cinco meses antes da festa.
+        > helena: A conta não fecha com o jornal da manhã.
+        * [empatia] Eles ameaçaram você, Helena?
+        > helena (triste): Não precisaram levantar a voz. Eu era barata, boa de pincel e não fazia pergunta.
+        > helena: Até fazer a primeira.
+        * [ironia] E você não achou o pedido esquisito?
+        > helena (feliz): Estranhar cliente é luxo. Eu cobro por hora e por verniz.
+        > voce: E agora está pagando em cadeia.
+        helena (desconfiado): O banco anota tudo. Comece pelo meu nome para ver se eu minto. Depois siga o resto da folha.
         @porao
-        iris: O livro do Banco do Cais. Quase seiscentos lançamentos. Ninguém lê isso linha por linha, nem eu.
-        iris (feliz): A Matilde soma. SUM junta o valor de todas as linhas em um número só.
+        narra: De volta ao porão, as válvulas da Matilde estalam no silêncio.
+        iris: Livro-caixa do Banco do Cais. Quase seiscentos lançamentos. Nem os meus óculos aguentam isso linha por linha.
+        iris (feliz): A senhora barulhenta soma por nós. SUM junta todas as linhas da coluna em um único número.
       `,
     },
     {
@@ -57,10 +65,10 @@ export const chapter4: Chapter = {
       kind: "scene",
       id: "4.b",
       script: `
-        iris: Sessenta e cinco mil. Ela falou a verdade.
-        iris (desconfiado): Dá para comprar uma restauradora calada. Não dá para comprar uma cidade. Veja o resto da folha.
+        iris: Sessenta e cinco mil, meu bem. Nisso a restauradora não mentiu.
+        iris (desconfiado): Esse dinheiro compra uma artesã calada. Não compra o silêncio da cidade inteira. Abra o resto da folha.
         voce: Um nome de cada vez?
-        iris (feliz): GROUP BY, meu bem. Uma pilha para cada nome, uma soma para cada pilha.
+        iris (feliz): GROUP BY. Uma pilha para cada nome, uma soma para cada pilha. Igual organizar gaveta.
       `,
     },
     {
@@ -88,11 +96,11 @@ export const chapter4: Chapter = {
       kind: "scene",
       id: "4.c",
       script: `
-        clara (surpreso): Quatrocentos e oitenta mil para o diretor da galeria? Em junho?
-        iris: E noventa mil de comissão para o doutor Otávio Mendes. Colecionador, benemérito e péssimo pagador de multas.
-        clara (desconfiado): Espera. Tem um nome aí que não é nome. Conta 1138.
-        iris (surpreso): Eu não tinha visto.
-        narra: Ela tinha. A xícara parou no meio do caminho.
+        clara (surpreso): Quatrocentos e oitenta mil para o diretor da galeria? Em junho? Que manchete!
+        iris: E noventa mil de comissão para o doutor Otávio Mendes. Colecionador de salão, benemérito e caloteiro de multa.
+        clara (desconfiado): Espera aí. Tem um nome nessa folha que não é gente. Conta 1138.
+        iris (surpreso): Eu não tinha reparado nessa linha.
+        narra: Tinha. A xícara de Íris parou no ar, a um palmo da boca, e voltou devagar para o pires.
       `,
     },
     {
@@ -120,8 +128,8 @@ export const chapter4: Chapter = {
       kind: "scene",
       id: "4.d",
       script: `
-        iris: O banco não diz de quem é a conta. Banco só fala com juiz.
-        clara (feliz): Então vamos falar com quem fala demais. O doutor Otávio joga paciência no Clube Veludo toda noite. Sempre perde.
+        iris: O Banco do Cais não entrega titular. Banco só fala quando vê carimbo de juiz.
+        clara (feliz): Então a gente fala com quem nunca soube calar. O doutor Otávio joga paciência no Clube Veludo toda noite. E perde sempre.
       `,
     },
     {
@@ -130,44 +138,47 @@ export const chapter4: Chapter = {
       who: "otavio",
       place: "clube",
       intro: `
-        narra: Clube Veludo, onze da noite. Um piano cansado e fumaça na altura dos olhos. O doutor Otávio Mendes joga paciência e perde.
-        otavio (feliz): O porão subiu na vida! Sente-se. O uísque é por sua conta, o conselho é por minha.
+        narra: Clube Veludo, onze da noite. Um piano cansado mastiga a mesma valsa, fumaça parada na altura dos olhos. Otávio Mendes vira cartas sem pressa.
+        otavio (feliz): Ora, o porão subiu na vida! Sentem-se. O uísque vai por sua conta, o conselho é por minha.
       `,
       lies: [
         {
           mood: "feliz",
-          text: "Nassau? Conheço a ilha, é linda. De companhia nenhuma eu recebi um centavo.",
+          text: "Nassau? Conheço a ilha, ótima brisa. De companhia nenhuma eu recebi um único cruzeiro.",
           proofs: ["4.2"],
-          deflect: "Que anedota curiosa. Outra dose?",
+          deflect: "Que anedota charmosa. Outra dose para o jovem?",
           broken: `
-            otavio (surpreso): Ah, isso. Comissão. Eu apresento pessoas, é um ofício antigo e mal compreendido.
+            otavio (surpreso): Ah, isso. Comissão de salão. Eu apresento pessoas, é um ofício antigo e mal compreendido.
           `,
         },
         {
           mood: "desconfiado",
-          text: "Foi um negócio avulso e já passou. Essa firma não sustenta ninguém nesta cidade.",
+          text: "Foi um negócio avulso e água passada. Essa firma não sustenta ninguém nesta cidade.",
           proofs: ["4.3"],
-          deflect: "Guarde isso. Está molhando o baralho.",
+          deflect: "Guarde esse papel. Está pingando chuva no meu baralho.",
           broken: `
-            otavio (medo): Fale baixo. Essa conta tem ouvidos.
+            otavio (medo): Baixe a voz. Essas paredes têm ouvido comprido.
             otavio (medo): A 1138 é do Barão. O Barão do Cais.
           `,
         },
       ],
       outro: `
         clara (surpreso): O Barão do Cais é lenda de estivador.
-        otavio (desconfiado): Lenda não manda carro preto buscar recibo. Nunca vi o rosto dele. Quem viu não conta.
+        otavio (desconfiado): Lenda não manda carro preto recolher recibo na chuva. Nunca vi o rosto dele. Quem viu não conta.
         * [razao] O que o senhor apresentou ao Barão em junho?
-        > otavio: Um homem que queria vender. O Barão queria comprar. Simples assim.
-        * [empatia] O senhor está com medo.
-        > otavio (triste): Tenho sessenta e três anos e uma coleção que ninguém visita. Medo é a minha única companhia.
-        * [ironia] E o recibo, o senhor guardou?
-        > otavio (feliz): Na lareira. Arquivo morto, como dizem no seu porão.
-        otavio: Levei a minha comissão e não perguntei o que havia na caixa.
+        > otavio (neutro): Um homem desesperado por vender. Um comprador que nunca perde leilão.
+        > otavio: Eu apresento pessoas. Não abro a caixa.
+        * [empatia] O senhor está com medo, doutor.
+        > otavio (triste): Tenho sessenta e três anos e um salão onde ninguém mais entra.
+        > otavio (medo): O medo é a única visita que ainda bate à minha porta.
+        * [ironia] E o recibo, guardou no cofre?
+        > otavio (feliz): Na lareira, meu caro. Virou cinza antes do primeiro café.
+        > clara (desconfiado): Que pena. A polícia adora cinza quente.
+        otavio (neutro): Levei a minha comissão e fechei os olhos para a pedra.
         voce: Quanto vale o Diamante Escarlate?
         otavio: No último leilão? Quatrocentos e oitenta mil.
-        narra: O pianista erra uma nota. Ninguém repara.
-        clara (surpreso): Se o Vance vendeu o diamante em junho, o que foi que roubaram no domingo?
+        narra: O pianista erra uma nota grave. Ninguém na sala levanta o rosto.
+        clara (surpreso): Espera. Se o Vance vendeu o diamante em junho, o que foi que roubaram no domingo?
       `,
     },
   ],

@@ -9,8 +9,8 @@ export const chapter7: Chapter = {
   place: "porao",
   headline: {
     title: "Comissário Rangel se aposenta hoje",
-    deck: "Trinta anos de serviços à cidade. A homenagem é às 20h, no pátio da 4ª Delegacia.",
-    briefs: ["Santa Aurélia zarpa às 23:30", "Colegas compram vara de pescar", "Previsão: chuva"],
+    deck: "Trinta anos de serviços à cidade. Homenagem às 20h, no pátio da 4ª Delegacia, com faixa e banda.",
+    briefs: ["Santa Aurélia zarpa às 23:30", "Colegas compram vara de pescar", "Chuva entra no décimo dia"],
   },
   steps: [
     {
@@ -18,16 +18,18 @@ export const chapter7: Chapter = {
       id: "7.a",
       script: `
         @porao
-        narra: Íris trancou a porta por dentro e baixou a lâmpada. Sobre a mesa, três caixas de papel-carbono amarradas com barbante.
-        iris: Até hoje você perguntou pelo que existe. Isso qualquer um aprende. Hoje vou ensinar a perguntar pelo que falta.
-        * [razao] As fichas que o Silva contou.
-        > iris (surpreso): Ele contou? Então chegou mais perto do que eu pensava.
-        * [empatia] Você está tremendo, Íris.
-        > iris: É a válvula doze. Quando ela esquenta, treme tudo.
-        * [ironia] O que falta aqui é café.
-        > iris (feliz): Falta sempre. Mas não é dele que eu falo.
-        iris: Tudo o que eu datilografo sai em duas vias. O original vai para a Matilde. A cópia de carbono fica comigo. Ninguém nunca perguntou por ela.
-        iris: JOIN só mostra quem tem par. LEFT JOIN mostra a gaveta da esquerda inteira. Onde não há par, ela imprime vazio.
+        narra: Íris tranca a porta por dentro e baixa a lâmpada até a mesa. Três caixas de papel-carbono, amarradas com barbante fino. Cheiram a pó de arquivo e medo velho.
+        iris: Até hoje você perguntou pelo que existe. Isso qualquer um aprende. Hoje eu te ensino a perguntar pelo que falta, meu bem.
+        * [razao] As fichas que o Silva contou no caderno.
+        > iris (surpreso): Ele contou? Então você chegou mais perto do fundo do que eu pensava.
+        > iris: Ele também parou de dormir nessa semana.
+        * [empatia] Suas mãos estão tremendo, Íris.
+        > iris (triste): É a válvula doze. Quando ela esquenta, treme o porão inteiro.
+        > iris: Senta. Não repara nisso agora.
+        * [ironia] O que falta aqui é um café decente.
+        > iris (feliz): Falta sempre. Mas hoje não é de café que eu falo.
+        iris: Tudo que eu datilografo sai em duas vias. O original vai para a Matilde. A cópia de carbono fica na minha gaveta. Ninguém nunca perguntou por ela.
+        iris: JOIN só mostra quem tem par. LEFT JOIN traz a gaveta da esquerda inteira. Onde alguém apagou a outra metade, ela imprime vazio.
       `,
     },
     {
@@ -55,11 +57,11 @@ export const chapter7: Chapter = {
       kind: "scene",
       id: "7.b",
       script: `
-        voce: Treze fichas apagadas. Seis são duplicatas. As outras sete...
-        iris: Leia em voz alta.
+        voce (desconfiado): Treze fichas apagadas. Seis são duplicatas. As outras sete...
+        iris: Leia em voz alta. Eu já sei de cor, mas preciso ouvir sair da boca de outra pessoa.
         voce: Nassau. Nassau. O Barão do Cais. O Silva.
         iris (triste): A Matilde nunca pula. Fizeram ela pular.
-        iris: Para tirar uma ficha é preciso uma chave. E a Matilde anota a chave, porque ninguém se lembrou de mandar ela esquecer.
+        iris: Para arrancar uma ficha do arquivo é preciso uma chave. E a senhora barulhenta anota a chave, porque ninguém lembrou de mandar ela esquecer.
       `,
     },
     {
@@ -87,18 +89,20 @@ export const chapter7: Chapter = {
       kind: "scene",
       id: "7.c",
       script: `
-        narra: A Matilde imprime o nome devagar, letra por letra. Íris não olha para o papel.
+        narra: A Matilde imprime o nome devagar, letra por letra. A sala inteira escuta o martelo bater. Íris não olha para o papel.
         iris (triste): Demorou menos do que eu pensava. O Silva levou dois meses.
         * [empatia] Quem obrigou você?
-        > iris (surpreso): Obrigada por não perguntar "por quê".
-        * [razao] Você me ensinou a pergunta que pega você.
+        > iris (surpreso): Obrigada por não perguntar por quê.
+        > iris (triste): A maioria pergunta por quê primeiro, como se o medo fosse escolha.
+        * [razao] Você me ensinou a pergunta que te entrega.
         > iris (feliz): Fui boa professora, pelo menos.
-        * [ironia] E eu elogiando o seu café.
-        > iris (triste): O café sempre foi de verdade.
+        > iris: Chega um dia em que a gaveta pesa mais do que a gente.
+        * [ironia] E eu aqui elogiando o seu café.
+        > iris (triste): O café sempre foi de verdade. Foi a única coisa que eu não apaguei.
         iris: Meu filho, Davi. Preso em maio por uma briga que não começou. Toda vez que uma ficha precisava sumir, alguém descia essa escada e me perguntava se ele tinha dormido bem.
         voce (bravo): Quem?
         iris (medo): Se eu disser o nome, o Davi não chega ao café da manhã. Não posso dizer e não posso escrever.
-        iris: Mas guardei as cópias e ensinei você a perguntar. A Matilde não tem filho. Ela pode responder.
+        iris: Mas eu guardei as cópias. E ensinei você a perguntar. A Matilde não tem filho, meu bem. Ela pode responder.
       `,
     },
     {
@@ -125,20 +129,23 @@ export const chapter7: Chapter = {
       kind: "scene",
       id: "7.d",
       script: `
-        narra: Augusto Rangel. O nome fica no papel, secando.
-        narra: Passos na escada. Alguém desce no escuro. O pé vai do segundo degrau direto para o quarto.
+        narra: Augusto Rangel. O nome fica na fita, secando sob a lâmpada fraca.
+        narra: Passos na escada. Alguém desce no escuro. O sapato sai do segundo degrau direto para o quarto.
         iris (medo): Só quem é da casa pula o terceiro.
-        rangel (feliz): Trabalhando numa sexta à noite! O porão me enche de orgulho.
+        rangel (feliz): Trabalhando numa sexta à noite! O porão me enche de orgulho, sangue novo.
         rangel: Íris, minha flor. O Davi mandou lembranças.
         * [ironia] Inventário, chefe. Estamos contando goteiras.
-        > rangel (feliz): Quando chegar a cem, me avisa que eu mando pintar.
+        > rangel (feliz): Quando chegar a cem, me avisa que eu mando pintar a parede.
+        > rangel (desconfiado): Só não perde tempo contando o que já secou.
         * [razao] Estou fechando a ficha do Vitor Kael.
         > rangel: Latrocínio. Dez letras. Não precisa de mais papel que isso.
+        > rangel (feliz): O prefeito adora um número redondo e um caso fechado.
         * [empatia] A Íris está cansada. Já vamos fechar.
         > rangel (desconfiado): Cuida bem dela. Eu cuido.
+        > rangel: Ela sabe como eu sou atencioso com a família dos meus.
         rangel: Amanhã é o meu último dia, sabia? Trinta anos de casa. À noite tem um barco me esperando, ar do mar, essas coisas de velho.
         rangel (desconfiado): Fecha esse caso até lá. Seria uma pena passar a pasta para alguém que não entende de papel.
-        narra: Ele sobe sem acender a luz. O pé pula o terceiro degrau sem procurar.
+        narra: Ele sobe sem acender a luz. O pé pula o terceiro degrau sem procurar, como quem já fez isso mil vezes.
         iris (medo): O Santa Aurélia sai amanhã, às onze e meia da noite.
         voce (bravo): Então temos até as onze e meia.
       `,

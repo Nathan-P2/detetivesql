@@ -5,12 +5,16 @@ export const chapter3: Chapter = {
   number: 3,
   title: "A dama de vermelho",
   when: "Terça-feira, 16 de novembro de 1954, oito da manhã",
-  teaser: "Cem convidados entraram na festa. Um vestido não saiu.",
+  teaser: "Cem convidados cruzaram o saguão na chuva. Um vestido vermelho nunca saiu.",
   place: "atelie",
   headline: {
     title: "Presa a dama de vermelho",
-    deck: "Comissário Rangel recupera o Diamante Escarlate e posa para doze fotografias.",
-    briefs: ["Seguradora marca perícia para o dia 20", "Curador chora de alívio", "Sobe o preço da seda vermelha"],
+    deck: "Comissário Rangel recupera o Diamante Escarlate no sótão da Ladeira e posa para doze flashes.",
+    briefs: [
+      "Seguradora marca perícia oficial para o dia 20",
+      "Curador enxuga o rosto diante dos repórteres",
+      "Sobe o preço da seda vermelha no centro",
+    ],
   },
   steps: [
     {
@@ -18,18 +22,20 @@ export const chapter3: Chapter = {
       id: "3.a",
       script: `
         @porao
-        narra: Íris passa café. Clara estende fotografias molhadas num varal de barbante, presas com grampos de cabelo.
-        clara: A portaria anotou quem chegou e quem foi embora. Eu fotografei os dois lados. Um dos dois mente, e não é a minha câmera.
-        iris: Quando a portaria não sabe, ela deixa em branco. Para a Matilde, em branco se chama NULL.
-        clara (triste): Que nome triste.
-        iris: NULL não é zero nem é espaço. É uma resposta que ninguém deu. Por isso não se pergunta se é igual. Pergunta-se IS NULL.
-        * [ironia] Já namorei alguém assim.
-        > clara (feliz): Todo mundo já.
-        * [empatia] Você não dormiu, Clara.
-        > clara: Durmo quando a edição fecha. Fecha às quatro e abre às cinco.
-        * [razao] Quem faltou à festa também fica em branco.
-        > iris (feliz): Muito bem. Então cuidado para não prender quem ficou em casa.
-        clara: Ache o meu vestido. Chegou, posou e não saiu.
+        narra: Cheiro de fixador ácido e café frio. Clara prende as fotos da rua no varal de barbante, ainda pingando no ladrilho.
+        clara: A portaria anotou quem entrou e quem saiu. Eu fotografei os dois lados da calçada. Um dos dois mente, e a minha lente não dorme.
+        iris: Quando a portaria não sabe, meu bem, ela deixa o quadrado em branco. Para a Matilde, esse branco se chama NULL.
+        clara (triste): Nome de gaveta vazia.
+        iris: NULL não é zero nem espaço. É uma pergunta que ficou sem resposta. Não se pergunta se é igual. Pergunta-se IS NULL.
+        * [ironia] Conheci gente assim na capital.
+        > clara (feliz): Na redação também. A gente chama de diretor de vendas.
+        > voce: Pelo menos o diretor não trava a consulta.
+        * [empatia] Você virou a noite no escuro, Clara.
+        > clara (neutro): Revelo de madrugada, imprimo às quatro, tomo café às cinco.
+        > clara (feliz): Dormir é vício de quem não tem furo na mesa.
+        * [razao] Quem faltou à festa também deixa os dois lados em branco.
+        > iris (feliz): Olho vivo. Filtre a entrada primeiro, ou vai prender metade do bairro no pijama.
+        clara (desconfiado): Ache o meu vestido vermelho. Entrou na festa, virou negativo, e não existe na saída.
       `,
     },
     {
@@ -57,10 +63,10 @@ export const chapter3: Chapter = {
       kind: "scene",
       id: "3.b",
       script: `
-        clara (feliz): Viúva Valmont! Olha aqui, foto dezessete. Véu, luvas, vestido vermelho.
-        iris (desconfiado): Não existe Valmont nesta cidade. Procurei no cadastro, na lista telefônica e no cemitério.
-        voce: Então ela inventou um marido só para enterrar.
-        iris: E saiu por onde ninguém anota. A perícia varreu a casa inteira. Veja o que ela deixou pelo caminho.
+        clara (feliz): Viúva Valmont! Olha a foto dezessete. Véu preto, luva comprida e o vestido vermelho inteirinho.
+        iris (desconfiado): Não há Valmont na lista telefônica, no arquivo da prefeitura nem no cemitério. Nem viúva, nem finado.
+        voce: Então ela inventou um marido só para ter um motivo de usar véu.
+        iris: Entrou às 21:34 e evaporou sem passar na portaria. A perícia varreu os dois caminhos. Veja o que ficou pelo chão.
       `,
     },
     {
@@ -87,10 +93,10 @@ export const chapter3: Chapter = {
       kind: "scene",
       id: "3.c",
       script: `
-        iris (surpreso): Carmim de restauro. Isso não se compra em loja de tecido.
-        clara: Terebintina na escada, tinta de restauro no vestido. A nossa viúva mexe com quadro.
-        iris: A galeria tem oficina própria, e quem sai de lá costuma sair brigado.
-        iris (desconfiado): Crachá de quem sai volta para a gaveta. Se não voltou, alguém ficou com a chave da casa.
+        iris (surpreso): Carmim de restauro. Isso não se compra em armarinho de esquina, meu bem.
+        clara: Terebintina na escada, carmim no tecido. A nossa viúva entende mais de verniz do que de luto.
+        iris: A Lumière mantém oficina própria. Gente que limpa tela antiga e raramente sai de lá sorrindo.
+        iris (desconfiado): Quando alguém sai, o crachá volta para a gaveta. Se não voltou, alguém guardou a chave da casa.
       `,
     },
     {
@@ -118,8 +124,8 @@ export const chapter3: Chapter = {
       kind: "scene",
       id: "3.d",
       script: `
-        iris (triste): Helena Vasconcelos. Ela limpou o retrato do meu pai. Devolveu a ele um olho que a umidade tinha comido.
-        clara: Ateliê na Ladeira do Farol. Eu dirijo.
+        iris (triste): Helena Vasconcelos. Ela salvou o retrato do meu pai, anos atrás. Devolveu o olhar que a umidade tinha roído.
+        clara (neutro): Ateliê na Ladeira do Farol. Já estou com a chave do carro no bolso.
       `,
     },
     {
@@ -128,48 +134,53 @@ export const chapter3: Chapter = {
       who: "helena",
       place: "atelie",
       intro: `
-        narra: Um sótão na Ladeira do Farol, seis andares sem elevador. Helena Vasconcelos limpa um santo de madeira e não levanta os olhos.
-        helena: Cuidado com o santo, ele ainda está molhado.
-        helena (desconfiado): A polícia sobe seis andares por um quadro torto ou por um crime. Qual dos dois?
+        narra: Sótão na Ladeira do Farol, seis andares sem elevador. O ar cheira a terebintina e madeira velha. Helena limpa um santo com algodão firme, sem olhar para a porta.
+        helena: Não encoste no manto. A camada de verniz ainda respira.
+        helena (desconfiado): A polícia sobe seis lances por um quadro torto ou por um erro alheio. Qual dos dois?
       `,
       lies: [
         {
           mood: "neutro",
-          text: "Saí da Lumière em agosto e devolvi tudo. Avental, chave, crachá. Até a xícara.",
+          text: "Saí da Lumière em agosto e devolvi tudo. Avental, chave, crachá. Até a xícara rachada.",
           proofs: ["3.3"],
-          deflect: "Bonito papel. Mas está limpando o quadro errado.",
+          deflect: "Papel aceita qualquer carimbo. O senhor está limpando a camada errada.",
           broken: `
-            helena (surpreso): O 152. Ele não abre mais porta nenhuma.
-            helena: Há quem guarde cartas. Eu guardei um crachá.
+            helena (surpreso): O 152. Ele já não abre porta nenhuma sem ajuda.
+            helena (triste): Há quem guarde cartas de amor. Eu guardei um crachá.
           `,
         },
         {
           mood: "feliz",
           text: "No domingo eu estava no Teatro Municipal, primeira fila. Nem cheguei perto daquela escada.",
           proofs: ["3.2"],
-          deflect: "E o que isso prova? Que alguém foi a uma festa sem mim.",
+          deflect: "E isso prova o quê? Que alguém comprou seda da mesma cor?",
           broken: `
-            helena (triste): Carmim de restauro. Eu mesma tingi.
-            helena: Que amadorismo.
+            helena (triste): Carmim de restauro. Eu mesma tingi o forro na pia.
+            helena (neutro): Que amadorismo o meu deixar um fio na dobradiça.
           `,
         },
       ],
       outro: `
-        helena: Está bem. A viúva era eu. Ninguém encara uma viúva por muito tempo.
-        helena (desconfiado): Só que falta a pergunta principal. O que foi que eu tirei daquele cofre?
-        * [razao] O Diamante Escarlate.
-        > helena: É o que está escrito na ficha.
+        helena: Está bem. A viúva era eu. Ninguém olha duas vezes para quem veste luto.
+        helena (desconfiado): Só que o senhor ainda não fez a pergunta que importa. O que foi que eu tirei daquele cofre?
+        * [razao] O Diamante Escarlate. Está na ocorrência.
+        > helena (neutro): Está escrito na ficha. A ficha quase nunca é a tela inteira.
+        > helena (desconfiado): Alguém pintou por cima antes de eu chegar.
         * [empatia] Por que você voltou lá, Helena?
-        > helena (triste): Porque em agosto eu vi uma coisa e ninguém quis ouvir.
-        * [ironia] Se foi a xícara, eu finjo que não vi.
-        > helena (feliz): Antes fosse.
-        helena (bravo): Quem me deu a cópia do crachá sabia de tudo. Pergunte a ele quem mandou...
-        narra: A porta bate na parede. Rangel ocupa o vão inteiro.
-        rangel (feliz): Belo trabalho, sangue novo! Seis andares, hein? Algemas nela. E olha a pedra ali, embaixo do abajur, feito enfeite.
+        > helena (triste): Porque em agosto eu vi uma sujeira por baixo do verniz e ninguém quis olhar.
+        > helena: Eu não sou ladra. Eu sou restauradora. Assino até o que dá errado.
+        * [ironia] Se foi só a xícara, eu rasgo o boletim.
+        > helena (feliz): Quem me dera fosse porcelana.
+        > helena (neutro): Daria menos trabalho para a polícia limpar a própria bagunça.
+        helena (bravo): Quem me passou a cópia do crachá sabia a hora exata. Pergunte a ele quem pagou...
+        narra: A porta bate no batente com força. Rangel ocupa o vão inteiro, chapéu de feltro pingando no assoalho.
+        rangel (feliz): Belo faro, sangue novo! Seis andares de escada e já trouxe o peixe. Algemas nela.
+        rangel (feliz): Olha a pedra ali, embaixo do abajur, feito bibelô de sala.
         helena (bravo): Siga o dinheiro! Não a pedra!
-        rangel: Caso encerrado. O prefeito vai querer foto.
+        rangel (neutro): Caso encerrado, doutor. O prefeito adora um número redondo e um retrato na capa.
         @porao
-        iris (desconfiado): Dúvida de velha, meu bem. Quem rouba a pedra mais famosa da cidade deixa ela em cima da mesa, embaixo de um abajur?
+        narra: No porão, o rádio comemora a prisão. Íris não toca no café.
+        iris (desconfiado): Dúvida de velha, meu bem. Quem rouba a pedra mais cara da cidade deixa ela em cima da mesa, debaixo de um abajur?
       `,
     },
   ],
