@@ -4,6 +4,7 @@ import { CAST, NARRATOR_VOICE } from "@/lib/campaign/cast";
 import { MOODS } from "@/lib/campaign/types";
 import { escapeXml, normalizeSpeechText } from "./normalize";
 import { PROSODY_BOUNDS, parseMood, resolveProsody } from "./prosody";
+import { ELEVENLABS_CAST, resolveElevenLabsConfig } from "./elevenlabs-cast";
 import { GEMINI_CAST, buildGeminiPrompt, pcmToWav, type SpeakerId } from "./gemini-cast";
 
 test("normalizeSpeechText handles abbreviations and ordinals", () => {
@@ -148,4 +149,18 @@ test("pcmToWav wraps raw 24kHz mono 16-bit PCM with a valid RIFF/WAVE header", (
   assert.equal(wav.subarray(8, 12).toString("ascii"), "WAVE");
   assert.equal(wav.readUInt32LE(24), 24000);
   assert.equal(wav.readUInt32LE(40), pcm.length);
+});
+
+test("ELEVENLABS_CAST assigns 11 unique voices and clamps mood settings", () => {
+  const speakers: SpeakerId[] = ["narra", ...(Object.keys(CAST) as (keyof typeof CAST)[])];
+  const ids = new Set<string>();
+  for (const s of speakers) {
+    const cfg = resolveElevenLabsConfig(s, "bravo");
+    assert.ok(cfg.voiceId.length > 5, `missing ElevenLabs voiceId for ${s}`);
+    assert.ok(cfg.settings.stability >= 0.2 && cfg.settings.stability <= 0.85);
+    assert.ok(cfg.settings.speed >= 0.8 && cfg.settings.speed <= 1.15);
+    ids.add(ELEVENLABS_CAST[s].voiceId);
+  }
+  assert.equal(ids.size, speakers.length, "every speaker should have a distinct ElevenLabs voice");
+  assert.equal(resolveElevenLabsConfig("silva", "neutro", "nota").v3Tag, "[whispers]");
 });

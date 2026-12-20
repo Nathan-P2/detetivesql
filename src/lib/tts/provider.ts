@@ -1,9 +1,10 @@
 import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
 import type { Line, Mood } from "@/lib/campaign/types";
+import { resolveElevenLabsConfig } from "./elevenlabs-cast";
 import { buildGeminiPrompt, geminiProfileFor, pcmToWav, type SpeakerId } from "./gemini-cast";
 import { escapeXml } from "./normalize";
 
-export type TtsProviderName = "gemini" | "openai" | "azure" | "edge";
+export type TtsProviderName = "elevenlabs" | "gemini" | "openai" | "azure" | "edge";
 
 export interface SynthesizeRequest {
   who?: SpeakerId;
@@ -39,9 +40,16 @@ const MOOD_INSTRUCTIONS: Record<Mood, string> = {
 
 export function activeProviderName(): TtsProviderName {
   const forced = process.env.TTS_PROVIDER?.trim().toLowerCase();
-  if (forced === "gemini" || forced === "openai" || forced === "azure" || forced === "edge") {
+  if (
+    forced === "elevenlabs" ||
+    forced === "gemini" ||
+    forced === "openai" ||
+    forced === "azure" ||
+    forced === "edge"
+  ) {
     return forced;
   }
+  if (process.env.ELEVENLABS_API_KEY?.trim()) return "elevenlabs";
   if (process.env.GEMINI_API_KEY?.trim()) return "gemini";
   if (process.env.OPENAI_API_KEY?.trim()) return "openai";
   if (process.env.AZURE_SPEECH_KEY?.trim() && process.env.AZURE_SPEECH_REGION?.trim()) return "azure";
@@ -247,8 +255,81 @@ async function synthesizeWithEdge(req: SynthesizeRequest): Promise<SynthesizeRes
   throw lastError instanceof Error ? lastError : new Error("Falha ao gerar a voz.");
 }
 
+export async function synthesizeWithElevenLabs(req: {
+  who?: SpeakerId;
+  text: string;
+  mood?: Mood;
+  via?: Line["via"];
+  apiKey?: string;
+  model?: string;
+}): Promise<SynthesizeResult> {
+  const apiKey = (req.apiKey ?? process.env.ELEVENLABS_API_KEY)?.trim();
+  if (!apiKey) throw new Error("ELEVENLABS_API_KEY não configurada.");
+
+  const modelId = (req.model ?? process.env.TTS_ELEVENLABS_MODEL)?.trim() || "eleven_v4";
+  const cfg = resolveElevenLabsConfig(req.who, req.mood ?? "neutro", req.via);
+  const supportsTags = modelId.startsWith("eleven_v3") || modelId.startsWith("eleven_v4");
+  const spokenText = supportsTags && cfg.v3Tag ? `${cfg.v3Tag} ${req.text}` : req.text;
+
+  // eleven_v3 uses discrete stability buckets (0.0, 0.5, 1.0); other models accept continuous 0..1.
+  const voiceSettings = modelId.startsWith("eleven_v3")
+    ? {
+        stability: cfg.settings.stability < 0.42 ? 0.0 : 0.5,
+        similarity_boost: cfg.settings.similarity_boost,
+        use_speaker_boost: true,
+      }
+    : cfg.settings;
+
+  const response = await fetch(
+    `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(cfg.voiceId)}?output_format=mp3_44100_128`,
+    {
+      method: "POST",
+      headers: {
+        "xi-api-key": apiKey,
+        "Content-Type": "application/json",
+        Accept: "audio/mpeg",
+      },
+      body: JSON.stringify({
+        text: spokenText,
+        model_id: modelId,
+        language_code: "pt",
+        voice_settings: voiceSettings,
+      }),
+      signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
+    }
+  );
+
+  if (!response.ok) {
+    const detail = await response.text().catch(() => "");
+    throw new Error(`ElevenLabs TTS falhou (${response.status})${detail ? `: ${detail.slice(0, 180)}` : ""}`);
+  }
+
+  const buffer = Buffer.from(await response.arrayBuffer());
+  if (buffer.length === 0) throw new Error("ElevenLabs TTS retornou áudio vazio.");
+  return { buffer, contentType: "audio/mpeg", provider: "elevenlabs" };
+}
+
 export async function synthesizeSpeech(req: SynthesizeRequest): Promise<SynthesizeResult> {
   const provider = activeProviderName();
+  if (provider === "elevenlabs") {
+    try {
+      return await synthesizeWithElevenLabs({
+        who: req.who,
+        text: req.text,
+        mood: req.mood,
+        via: req.via,
+      });
+    } catch {
+      if (process.env.GEMINI_API_KEY?.trim()) {
+        try {
+          return await synthesizeWithGemini(req);
+        } catch {
+          return synthesizeWithEdge(req);
+        }
+      }
+      return synthesizeWithEdge(req);
+    }
+  }
   if (provider === "gemini") {
     try {
       return await synthesizeWithGemini(req);

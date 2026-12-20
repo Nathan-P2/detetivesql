@@ -6,7 +6,7 @@ import { CHAPTERS } from "../src/lib/campaign/chapters/index";
 import { readScript } from "../src/lib/campaign/screenplay";
 import type { Beat, Line, Mood } from "../src/lib/campaign/types";
 import { normalizeSpeechText } from "../src/lib/tts/normalize";
-import { synthesizeGeminiRaw } from "../src/lib/tts/provider";
+import { synthesizeGeminiRaw, synthesizeWithElevenLabs } from "../src/lib/tts/provider";
 import type { SpeakerId } from "../src/lib/tts/gemini-cast";
 
 const ROOT = process.cwd();
@@ -134,10 +134,19 @@ function encodePcmToMp3(pcm: Buffer, sampleRate: number, outFile: string) {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function generateWithRetry(target: TargetLine, maxAttempts = 5) {
+async function generateWithRetry(target: TargetLine, provider: "elevenlabs" | "gemini", maxAttempts = 5) {
   const normalized = normalizeSpeechText(target.text);
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
+      if (provider === "elevenlabs") {
+        const res = await synthesizeWithElevenLabs({
+          who: target.who,
+          text: normalized,
+          mood: target.mood,
+          via: target.via,
+        });
+        return { data: res.buffer, mimeType: res.contentType, sampleRate: 44100 };
+      }
       return await synthesizeGeminiRaw({
         who: target.who,
         text: normalized,
@@ -156,18 +165,59 @@ async function generateWithRetry(target: TargetLine, maxAttempts = 5) {
   throw new Error("Falha inesperada ao gerar áudio.");
 }
 
+async function listElevenLabsVoices() {
+  const apiKey = process.env.ELEVENLABS_API_KEY?.trim();
+  if (!apiKey) {
+    console.error("Erro: defina ELEVENLABS_API_KEY no arquivo .env.");
+    process.exit(1);
+  }
+  const res = await fetch("https://api.elevenlabs.io/v1/voices", {
+    headers: { "xi-api-key": apiKey },
+  });
+  if (!res.ok) throw new Error(`ElevenLabs /v1/voices falhou (${res.status})`);
+  const data = (await res.json()) as {
+    voices?: Array<{ voice_id: string; name: string; labels?: Record<string, string> }>;
+  };
+  for (const v of data.voices ?? []) {
+    const labels = v.labels ? Object.entries(v.labels).map(([k, val]) => `${k}=${val}`).join(", ") : "";
+    console.log(`${v.voice_id}  ${v.name.padEnd(20)}  ${labels}`);
+  }
+}
+
 async function main() {
   loadEnvFile();
-  if (!process.env.GEMINI_API_KEY?.trim()) {
-    console.error("Erro: defina GEMINI_API_KEY no arquivo .env antes de rodar este script.");
+  const args = new Set(process.argv.slice(2));
+  if (args.has("--list-voices")) {
+    await listElevenLabsVoices();
+    return;
+  }
+
+  const providerArg = process.argv.find((a) => a.startsWith("--provider="))?.split("=")[1];
+  const provider: "elevenlabs" | "gemini" =
+    providerArg === "elevenlabs" || providerArg === "gemini"
+      ? providerArg
+      : process.env.ELEVENLABS_API_KEY?.trim()
+        ? "elevenlabs"
+        : "gemini";
+
+  if (provider === "elevenlabs" && !process.env.ELEVENLABS_API_KEY?.trim()) {
+    console.error("Erro: defina ELEVENLABS_API_KEY no arquivo .env antes de rodar com ElevenLabs.");
+    process.exit(1);
+  }
+  if (provider === "gemini" && !process.env.GEMINI_API_KEY?.trim()) {
+    console.error("Erro: defina GEMINI_API_KEY no arquivo .env antes de rodar com Gemini.");
     process.exit(1);
   }
 
-  const args = new Set(process.argv.slice(2));
   const isSample = args.has("--sample");
   const force = args.has("--force");
   const delayArg = process.argv.find((a) => a.startsWith("--delay="));
-  const delayMs = delayArg ? Number.parseInt(delayArg.split("=")[1], 10) : 2500;
+  const delayMs = delayArg ? Number.parseInt(delayArg.split("=")[1], 10) : provider === "elevenlabs" ? 150 : 2500;
+  const concArg = process.argv.find((a) => a.startsWith("--concurrency="));
+  const concurrency = Math.max(
+    1,
+    concArg ? Number.parseInt(concArg.split("=")[1], 10) : provider === "elevenlabs" ? 3 : 1
+  );
 
   mkdirSync(OUT_DIR, { recursive: true });
   const manifest: Record<string, string> = existsSync(MANIFEST_PATH)
@@ -177,43 +227,66 @@ async function main() {
   const all = collectAllStaticLines();
   const targets = isSample ? pickSample(all) : all;
 
+  const modelLabel =
+    provider === "elevenlabs"
+      ? process.env.TTS_ELEVENLABS_MODEL || "eleven_v4"
+      : process.env.TTS_GEMINI_MODEL || "gemini-2.5-flash-preview-tts";
+
   console.log(
-    `[tts] modo=${isSample ? "sample" : "full"} | alvo=${targets.length} falas (total estático=${all.length}) | modelo=${process.env.TTS_GEMINI_MODEL || "gemini-2.5-flash-preview-tts"}`
+    `[tts] provider=${provider} | modo=${isSample ? "sample" : "full"} | alvo=${targets.length} falas (total estático=${all.length}) | modelo=${modelLabel} | concurrency=${concurrency}`
   );
 
   let generated = 0;
   let skipped = 0;
+  let quotaReached = false;
+  let nextIdx = 0;
 
-  for (let i = 0; i < targets.length; i++) {
-    const t = targets[i];
-    const relUrl = `/audio/lines/${t.id}.mp3`;
-    const outFile = path.join(OUT_DIR, `${t.id}.mp3`);
+  async function worker() {
+    while (!quotaReached) {
+      const i = nextIdx++;
+      if (i >= targets.length) return;
+      const t = targets[i];
+      const relUrl = `/audio/lines/${t.id}.mp3`;
+      const outFile = path.join(OUT_DIR, `${t.id}.mp3`);
 
-    if (!force && existsSync(outFile) && manifest[t.key] === relUrl) {
-      skipped++;
-      continue;
-    }
+      if (!force && existsSync(outFile) && manifest[t.key] === relUrl) {
+        skipped++;
+        continue;
+      }
 
-    process.stdout.write(`[${i + 1}/${targets.length}] ${t.who} (${t.mood}) -> ${t.id}.mp3 ... `);
-    const raw = await generateWithRetry(t);
+      let raw: Awaited<ReturnType<typeof generateWithRetry>>;
+      try {
+        raw = await generateWithRetry(t, provider);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        if (msg.includes("quota_exceeded") || msg.includes("exceeds your quota")) {
+          quotaReached = true;
+          console.log(`[tts] cota atingida em "${t.id}": interrompendo com segurança.`);
+          return;
+        }
+        throw err;
+      }
 
-    if (raw.mimeType.toLowerCase().includes("mpeg") || raw.mimeType.toLowerCase().includes("mp3")) {
-      writeFileSync(outFile, raw.data);
-    } else {
-      encodePcmToMp3(raw.data, raw.sampleRate, outFile);
-    }
+      if (raw.mimeType.toLowerCase().includes("mpeg") || raw.mimeType.toLowerCase().includes("mp3")) {
+        writeFileSync(outFile, raw.data);
+      } else {
+        encodePcmToMp3(raw.data, raw.sampleRate, outFile);
+      }
 
-    manifest[t.key] = relUrl;
-    writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
-    generated++;
-    console.log(`ok (${raw.sampleRate}Hz)`);
+      manifest[t.key] = relUrl;
+      writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
+      generated++;
+      console.log(`[${generated + skipped}/${targets.length}] ${t.who} (${t.mood}) -> ${t.id}.mp3 ok (${raw.sampleRate}Hz)`);
 
-    if (i < targets.length - 1 && delayMs > 0) {
-      await sleep(delayMs);
+      if (delayMs > 0) await sleep(delayMs);
     }
   }
 
-  console.log(`[tts] concluído: ${generated} gerados, ${skipped} já existentes, ${Object.keys(manifest).length} no manifesto.`);
+  await Promise.all(Array.from({ length: concurrency }, () => worker()));
+
+  console.log(
+    `[tts] concluído: ${generated} gerados, ${skipped} já existentes, ${Object.keys(manifest).length}/${all.length} no manifesto${quotaReached ? " (pausado por limite de cota — rode novamente após recarregar)" : ""}.`
+  );
 }
 
 main().catch((err) => {
