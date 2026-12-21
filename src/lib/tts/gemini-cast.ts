@@ -14,7 +14,7 @@ export const GEMINI_CAST: Record<SpeakerId, GeminiVoiceProfile> = {
   narra: {
     voiceName: "Charon",
     direction:
-      "Atue como narrador de filme noir brasileiro dos anos 50: voz masculina grave, pausada, envolvente e cinematográfica, com pausas naturais na pontuação.",
+      "Atue como narrador brasileiro de filme policial clássico: voz masculina grave, fluida e natural, falando de forma corrida e envolvente, sem pausas artificiais.",
   },
   voce: {
     voiceName: "Kore",
@@ -29,7 +29,7 @@ export const GEMINI_CAST: Record<SpeakerId, GeminiVoiceProfile> = {
   rangel: {
     voiceName: "Algenib",
     direction:
-      "Atue como o Comissário Augusto Rangel, um senhor idoso de 65 anos prestes a se aposentar após trinta anos de delegacia: voz masculina muito grave, grossa, rouca, envelhecida e pesada, com timbre de homem mais velho, pausas marcadas e jeito ranzinza mas experiente.",
+      "Atue como o Comissário Augusto Rangel, um veterano de 56 anos prestes a se aposentar após trinta anos de delegacia: voz masculina grave, rouca e firme, falando de jeito folgado e corrido como um chefe experiente do dia a dia.",
   },
   clara: {
     voiceName: "Leda",
@@ -54,7 +54,7 @@ export const GEMINI_CAST: Record<SpeakerId, GeminiVoiceProfile> = {
   otavio: {
     voiceName: "Orus",
     direction:
-      "Atue como Otávio Mendes, colecionador de arte misterioso: voz masculina macia, pausada, persuasiva e enigmática.",
+      "Atue como Otávio Mendes, colecionador de arte conversador e malandro: voz masculina macia, fluida e persuasiva, falando com naturalidade.",
   },
   vitor: {
     voiceName: "Puck",

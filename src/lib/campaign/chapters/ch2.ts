@@ -5,12 +5,12 @@ export const chapter2: Chapter = {
   number: 2,
   title: "Doze minutos de escuro",
   when: "Segunda-feira, 15 de novembro de 1954, nove da manhã",
-  teaser: "A fita das portas acusa o chefe da segurança. Ele diz que a fita está certa, e que o ladrão não é ele.",
+  teaser: "A fita das portas acusa o chefe de segurança da galeria, mas ele jura que não saiu da sala de monitoramento durante o apagão.",
   place: "galeria",
   headline: {
-    title: "Crachá estava em dois lugares",
-    deck: "A fita das portas desmonta a acusação contra o segurança. Alguém copiou o acesso.",
-    briefs: ["Curador pede desculpas em público", "Fábrica de velas festeja o apagão", "Chuva entra no décimo dia"],
+    title: "Crachá apareceu em dois lugares",
+    deck: "O registro das portas derruba a acusação contra o segurança e indica que alguém fez uma cópia do crachá.",
+    briefs: ["Curador pede desculpas em público", "Fábrica de velas comemora vendas após apagão", "Chuva entra no décimo dia seguido"],
   },
   steps: [
     {
@@ -18,23 +18,20 @@ export const chapter2: Chapter = {
       id: "2.a",
       script: `
         @galeria
-        narra: A Galeria Lumière amanhece com cheiro de cera e champanhe velho. A porta do cofre está aberta. No veludo, só a marca funda da pedra.
-        vance (triste): Quarenta e dois quilates. Atravessou dois oceanos para sumir entre a sobremesa e o café.
-        vance: Arthur Vance, diretor e curador. Avisaram que viria alguém do porão. Eu esperava mais poeira.
-        * [ironia] Bati os sapatos no seu tapete antes de entrar.
-        > vance (bravo): É um Aubusson do século dezoito!
-        > vance (desconfiado): Um pouco de respeito com o que ainda não roubaram.
-        * [razao] Quem consegue abrir este cofre?
-        > vance: Só quem tem crachá autorizado. Quatro pessoas em toda a casa.
-        > vance: E nenhuma delas sai por aí com um pé de cabra.
-        * [empatia] Deve ser duro perder uma peça dessas.
-        > vance (surpreso): É gentil da sua parte.
-        > vance (triste): Ninguém tinha perguntado por mim desde ontem.
-        vance: Cada porta desta casa grava uma fita. Crachá, sala, entrada, saída. O comissário já sabe o que ela diz.
-        bruno: Diz que fui eu.
-        vance (desconfiado): Bruno Marchetti, chefe de segurança. Por mais alguns minutos.
-        bruno: Passei o apagão na monitoria. Religuei o gerador na mão.
-        bruno (bravo): Lê a fita. Não lê a cara dele.
+        narra: A Galeria Lumière amanhece silenciosa, ainda com cheiro de cera e restos da festa da noite anterior. A porta do cofre está escancarada e no veludo vermelho só ficou a marca da pedra.
+        vance (triste): Quarenta e dois quilates que atravessaram o oceano para desaparecer bem no meio da minha inauguração, entre a sobremesa e o café.
+        vance: Sou Arthur Vance, o diretor e curador da galeria. O comissário avisou que mandaria alguém do arquivo, mas confesso que não esperava alguém tão jovem.
+        * [ironia] Relaxa que eu limpei bem o sapato antes de pisar no seu tapete.
+        > vance (bravo): Isso é um Aubusson do século dezoito, detetive, tenha pelo menos um pouco de cuidado com o que ainda sobrou aqui dentro.
+        * [razao] Quem aqui na galeria tem acesso à porta desse cofre?
+        > vance: Apenas quem tem crachá autorizado, e são só quatro pessoas na casa inteira, nenhuma delas do tipo que anda por aí arrombando porta.
+        * [empatia] Imagino o tamanho da dor de cabeça de perder uma peça assim.
+        > vance (surpreso): Olha, agradeço pela consideração, porque desde ontem à noite ninguém aqui se preocupou em perguntar como eu estou lidando com isso.
+        vance: Cada porta da galeria grava uma fita com o número do crachá, a sala e o horário de entrada e saída, e o comissário já viu o que está escrito lá.
+        bruno: Está escrito que fui eu.
+        vance (desconfiado): Esse é o Bruno Marchetti, nosso chefe de segurança, pelo menos até resolvermos essa situação.
+        bruno: Eu passei o apagão inteiro na sala de monitoramento tentando religar o gerador na mão.
+        bruno (bravo): Então faz um favor e confere a fita direito antes de ir na conversa dele.
       `,
     },
     {
@@ -62,10 +59,10 @@ export const chapter2: Chapter = {
       kind: "scene",
       id: "2.b",
       script: `
-        bruno: Quatrocentos e dezessete. É o meu.
-        vance: Vou ligar para o comissário.
-        bruno (bravo): Ele nunca saiu do meu pescoço.
-        tel iris: Meu bem, uma pessoa só ocupa um lugar de cada vez. Um crachá também. Pergunte à fita por onde mais o 417 andou.
+        bruno: Quatrocentos e dezessete, é o número do meu crachá mesmo.
+        vance: Está vendo? Vou ligar agora mesmo para o comissário encerrar isso.
+        bruno (bravo): Só que esse crachá não saiu do meu pescoço um segundo sequer ontem à noite.
+        tel iris: Olha, uma pessoa não consegue estar em dois lugares ao mesmo tempo, e um crachá também não. Confere na fita por onde mais o 417 passou durante a noite.
       `,
     },
     {
@@ -93,19 +90,16 @@ export const chapter2: Chapter = {
       kind: "scene",
       id: "2.c",
       script: `
-        voce: O 417 entrou na monitoria às 22:05 e só saiu às 23:55. Às 22:42 ele também estava no cofre.
-        bruno (surpreso): Dois crachás.
-        vance (surpreso): Isso é impossível.
-        * [ironia] Um homem em dois lugares é impossível. Um papelão em dois lugares é só papelaria.
-        > bruno (feliz): Gostei dessa.
-        > bruno: Simples e direto.
-        * [razao] Quem sabe copiar um crachá desta casa?
-        > vance (medo): Ninguém! Quer dizer, só quem cuida das fechaduras.
-        > vance (desconfiado): Eu não acompanho esses detalhes técnicos.
-        * [empatia] Bruno, você não precisa provar mais nada.
-        > bruno: Preciso. Sempre preciso.
-        > bruno: Quem já pagou cadeia aprende a guardar recibo.
-        bruno (desconfiado): Quem usou a cópia sabia a hora da luz. E alguém preparou o cofre antes.
+        voce: Segundo a fita, o crachá 417 entrou na sala de monitoramento às 22:05 e só saiu às 23:55, mas às 22:42 ele também abriu o cofre.
+        bruno (surpreso): Então tinham dois crachás com o meu número rodando pela galeria.
+        vance (surpreso): Como assim? Isso não faz o menor sentido.
+        * [ironia] Gente em dois lugares ao mesmo tempo não existe, mas crachá copiado é fácil de explicar.
+        > bruno (feliz): Pois é, finalmente alguém aqui usando a cabeça.
+        * [razao] Quem aqui dentro teria condição de copiar um crachá desses?
+        > vance (medo): Ninguém! Quer dizer, só o pessoal técnico que mexe nas fechaduras, mas eu não acompanho essa parte operacional.
+        * [empatia] Pelo registro você está limpo, Bruno, não precisa mais ficar na defensiva.
+        > bruno: Quem já cumpriu pena aprende rápido a guardar prova de tudo, porque a suspeita sempre cai primeiro em cima de mim.
+        bruno (desconfiado): Se alguém usou uma cópia do meu crachá bem na hora do apagão, essa pessoa sabia exatamente quando a luz ia cair e alguém mexeu no cofre antes.
       `,
     },
     {
@@ -135,40 +129,40 @@ export const chapter2: Chapter = {
       who: "vance",
       place: "galeria",
       intro: `
-        vance: Já terminou? O seguro precisa de um carimbo seu até amanhã.
-        voce (desconfiado): Só mais uma conversa. Desta vez eu trouxe a fita.
+        vance: Já terminou por aqui? A seguradora precisa do relatório policial assinado até amanhã cedo.
+        voce (desconfiado): Calma que ainda falta esclarecer umas coisas, porque eu acabei de puxar a fita completa das portas.
       `,
       lies: [
         {
           mood: "neutro",
-          text: "Fechei o cofre às 18:35 com a minha própria mão. Daí até o apagão, ninguém entrou.",
+          text: "Eu mesmo tranquei aquele cofre às 18:35, e garanto que dali até a hora do apagão não entrou absolutamente ninguém lá dentro.",
           proofs: ["2.3"],
-          deflect: "Muito interessante. E o que isso tem a ver com a hora em que eu fechei o cofre?",
+          deflect: "Muito bonito esse papel, mas não tem nada a ver com o horário em que eu tranquei o cofre.",
           broken: `
-            vance (surpreso): Às 21:52? Ah. O Kael. O técnico do alarme. Uma revisão de rotina, tinha me escapado.
-            bruno (desconfiado): Revisão de dezessete minutos. No meio da festa.
+            vance (surpreso): Às 21:52? Ah, deve ter sido o Kael, o técnico do alarme, que passou lá para fazer uma checagem rápida e eu acabei esquecendo.
+            bruno (desconfiado): Uma checagem de dezessete minutos bem no meio da festa e você esqueceu?
           `,
         },
         {
           mood: "desconfiado",
-          text: "De todo modo, foi o crachá do Marchetti que abriu aquela porta. Só pode ter sido ele.",
+          text: "De qualquer jeito, foi o crachá do Marchetti que abriu a porta do cofre durante o apagão, então só pode ter sido ele.",
           proofs: ["2.2"],
-          deflect: "Isso não muda o número que está na fita. Quatrocentos e dezessete.",
+          deflect: "Isso não muda o fato de que o número gravado na fita do cofre é o 417.",
           broken: `
-            vance (medo): Uma cópia. Na minha galeria.
-            bruno (bravo): Pede desculpa.
-            vance (triste): Peço. Está pedida.
+            vance (medo): Uma cópia de crachá funcionando dentro da minha galeria... isso é um absurdo.
+            bruno (bravo): Acho que você está me devendo um pedido de desculpas na frente do pessoal, Vance.
+            vance (triste): Está bem, Marchetti, me desculpe, eu me precipitei.
           `,
         },
       ],
       outro: `
-        bruno: Fico devendo uma ao porão. Eu pago.
-        bruno: Toma. Estava no corrimão da escada de serviço, ontem. Dei para a perícia, mas pedi recibo.
-        narra: No recibo, uma linha só. Um fio de seda vermelha.
-        vance (desconfiado): O Kael é um gênio com relógios e um desastre com horários. Boa sorte para encontrar.
+        bruno: Vocês me tiraram de uma enrascada grande, então pode anotar aí que eu fico devendo um favor para o porão.
+        bruno: E pega isso aqui. Ontem encontrei um negócio preso no corrimão da escada de serviço, entreguei para a perícia e fiz questão de ficar com o recibo.
+        narra: No recibo da perícia tem apenas uma linha anotada: um fio de seda vermelha.
+        vance (desconfiado): Quanto ao Vitor Kael, ele é ótimo com alarmes, mas vive sumindo da oficina, então boa sorte se quiserem achar o rapaz.
         @rua
-        clara (feliz): Demorou, hein? Fotografei todo mundo que entrou na festa e todo mundo que saiu. Passei a noite revelando.
-        clara (desconfiado): Está faltando um vestido. Vermelho.
+        clara (feliz): Até que enfim você saiu! Passei a madrugada inteira revelando as fotos de todo mundo que entrou e saiu da festa ontem.
+        clara (desconfiado): E adivinha só: tem uma mulher de vestido vermelho que entrou pela frente e simplesmente não aparece em nenhuma foto da saída.
       `,
     },
   ],

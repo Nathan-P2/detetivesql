@@ -33,7 +33,7 @@ function Typed({ text, complete, rate, onDone }: { text: string; complete: boole
   useEffect(() => {
     if (complete) return;
     const before = text[shown - 1] ?? "";
-    const pause = text[shown] === " " && /[.!?…]/.test(before) ? 260 : /[,;:]/.test(before) ? 120 : 20;
+    const pause = text[shown] === " " && /[.!?…]/.test(before) ? 130 : /[,;:]/.test(before) ? 55 : 18;
     const timer = setTimeout(() => {
       setShown(shown + 1);
       if (shown + 1 >= text.length) done();

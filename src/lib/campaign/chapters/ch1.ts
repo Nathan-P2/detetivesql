@@ -5,12 +5,12 @@ export const chapter1: Chapter = {
   number: 1,
   title: "O porão",
   when: "Domingo, 14 de novembro de 1954, onze da noite",
-  teaser: "Uma transferência de castigo, uma goteira antiga e um telefone que não toca há meses. Até esta noite.",
+  teaser: "Uma transferência que ninguém queria, uma goteira bem perto da mesa e um telefone que quase nunca toca, até esta noite.",
   place: "porao",
   headline: {
     title: "Diamante some no escuro",
-    deck: "Doze minutos sem luz na Galeria Lumière. Cem convidados de fraque e nenhuma testemunha sóbria.",
-    briefs: ["Chuva completa nove dias seguidos", "Prefeito promete gerador novo até o verão", "Cine Eldorado segue sem projetor"],
+    deck: "Doze minutos sem luz na Galeria Lumière foram suficientes para o Diamante Escarlate sumir na frente de cem convidados.",
+    briefs: ["Chuva chega ao nono dia seguido", "Prefeito promete gerador novo até o verão", "Cine Eldorado segue sem projetor"],
   },
   steps: [
     {
@@ -18,37 +18,28 @@ export const chapter1: Chapter = {
       id: "1.a",
       script: `
         @gabinete
-        narra: Domingo, 14 de novembro de 1954. Nove dias de chuva em Cidade Cinzenta. Você entra na 4ª Delegacia com uma mala, uma transferência e água nos sapatos.
-        rangel (feliz): Onze da noite e já quer serviço? Gostei. Augusto Rangel, comissário. Senta. Nessa não, essa quebra.
-        rangel: A capital pediu uma vaga na Homicídios para {nome}. Eu tenho uma vaga no porão. E um sorriso largo para quem aceita sem reclamar.
-        * [ironia] O porão tem janela?
-        > rangel (feliz): Tem goteira, sangue novo. Fica bem ao lado da lâmpada.
-        > rangel: Serve para lembrar que lá fora ainda chove.
-        * [razao] O que exatamente o porão faz?
-        > rangel: Guarda papel. Quando alguém aqui em cima precisa de um número, o porão acha.
-        > rangel (desconfiado): O prefeito adora um número. E eu adoro dormir tranquilo.
-        * [empatia] Quem divide a sala lá embaixo?
-        > rangel (triste): Uma arquivista. Até agosto eram duas pessoas.
-        > rangel: O Silva saiu para comprar cigarro e não voltou. A gente não comenta.
-        rangel: Seção de Queixas e Laudos. Na plaquinha está S.Q.L. Segunda porta, descendo. Cuidado com o terceiro degrau, sangue novo.
-        voce (desconfiado): O que tem o terceiro degrau?
-        rangel (feliz): Nada. Não tem nada lá. Esse é o problema.
+        narra: Domingo, 14 de novembro de 1954, depois de nove dias seguidos de chuva em Cidade Cinzenta. Você chega à 4ª Delegacia com a mala encharcada e a carta de transferência no bolso.
+        rangel (feliz): Onze da noite e já aparecendo para trabalhar? Sou Augusto Rangel, o comissário daqui, pode sentar nessa aí porque a outra do canto está com o pé solto.
+        rangel: O pessoal da capital pediu vaga na Homicídios para {nome}, mas lá em cima já está cheio, então o que eu tenho para você hoje é o arquivo no porão.
+        * [ironia] Pelo menos tem janela lá embaixo?
+        > rangel (feliz): Janela não tem, mas tem uma goteira bem perto da lâmpada que já avisa quando a chuva engrossa lá fora.
+        * [razao] E qual é exatamente o serviço do porão?
+        > rangel: Organizar as ocorrências e puxar qualquer dado que o pessoal daqui de cima precisar, porque a prefeitura vive cobrando relatório e ninguém aqui tem paciência para revirar papel.
+        * [empatia] Quem trabalha lá embaixo comigo?
+        > rangel (triste): Só a arquivista, a Íris. Até agosto tinha o Tomás Silva também, mas ele sumiu sem dar explicação e o pessoal aqui prefere nem ficar comentando.
+        rangel: O setor se chama Seção de Queixas e Laudos, mas na plaquinha da porta está só S.Q.L. É só descer a escada no fim do corredor, segunda porta à esquerda.
         @porao
-        narra: Um estrondo seco, uma mala aberta no cimento, um par de meias na escada. Cheiro de papel úmido e válvula quente.
-        iris: Você pisou no terceiro degrau.
-        iris (feliz): Íris Fontoura, arquivo. Trinta e quatro anos neste porão. O café está na garrafa, a toalha no gancho e ninguém molha as minhas fichas.
-        iris: A senhora barulhenta na parede é a Matilde. Mil e oitocentas válvulas e memória melhor que a de qualquer delegado.
-        * [razao] Como eu converso com ela?
-        > iris: Na língua dela, que é curta. Primeiro o que você quer ver, depois em que gaveta está.
-        > iris: Sem floreio, meu bem. Ela detesta quem fala demais.
-        * [empatia] Ela faz companhia de madrugada?
-        > iris (feliz): Faz calor. No inverno dá no mesmo.
-        > iris (triste): Pelo menos a Matilde responde quando a gente chama.
-        * [ironia] Ela morde?
-        > iris: Engasga. Leia o que ela reclama antes de apertar de novo.
-        > iris: Quase sempre falta uma vírgula. Ou paciência.
-        iris (triste): Esta cadeira era do Tomás Silva. O caderno dele ficou na gaveta. Se empacar, abra. Ele anotava tudo, até o que não devia.
-        iris: Vamos ver essa letra. Comece por uma pergunta que não tem como dar errado.
+        narra: A escada de madeira range até o porão, onde o ar tem cheiro forte de papel velho e café requentado. Uma máquina enorme cheia de válvulas zumbe encostada na parede.
+        iris: Você deve ser quem mandaram da capital, né? Sou Íris Fontoura, cuido desse arquivo faz trinta e quatro anos, então fica à vontade com o café e só não deixa copo em cima das fichas.
+        iris: E aquela máquina barulhenta na parede é a Matilde, que guarda tudo o que entra na delegacia e tem memória bem melhor que a de qualquer delegado lá de cima.
+        * [razao] E como é que eu faço para consultar alguma coisa nela?
+        > iris: É bem direto, basta dizer primeiro quais colunas você quer ver e depois de qual gaveta ela deve puxar, sem rodeio porque a máquina só entende comando certinho.
+        * [empatia] Deve ser pesado passar a madrugada inteira aqui embaixo com esse barulho.
+        > iris (feliz): No inverno até ajuda, porque essas válvulas esquentam a sala inteira, e pelo menos a Matilde responde quando eu chamo.
+        * [ironia] Ela costuma travar muito ou eu posso confiar?
+        > iris: Travar não trava, mas reclama na hora se faltar uma vírgula ou se o nome da gaveta estiver errado, então vale ler o aviso antes de tentar de novo.
+        iris (triste): Essa mesa aí era do Tomás Silva, e o caderno dele continuou na gaveta. Se você empacar em alguma consulta, pode abrir sem cerimônia porque ele costumava anotar tudo.
+        iris: Mas antes de qualquer coisa, vamos testar para ver se você pega o jeito com uma pergunta simples que não tem erro.
       `,
     },
     {
@@ -77,12 +68,12 @@ export const chapter1: Chapter = {
       kind: "scene",
       id: "1.b",
       script: `
-        iris (feliz): Cine Eldorado, primeiro de março. Levaram o projetor na véspera da estreia. O filme era sobre um roubo.
-        iris: Repare nos códigos, meu bem. Mil e um, mil e dois, mil e três. A Matilde numera tudo em sequência. Ela nunca pula.
-        narra: O telefone preto da parede toca. Íris olha para ele como quem ouve uma gaveta bater sozinha.
-        iris (surpreso): Ninguém liga para cá.
-        tel rangel (bravo): Sangue novo! Roubaram o Diamante Escarlate da Galeria Lumière. Apagão, cofre aberto, cem pessoas de fraque e ninguém viu nada!
-        tel rangel: A ronda já bateu a ficha. Ache o número dela para mim. O prefeito adora um número.
+        iris (feliz): Cine Eldorado, primeiro de março, quando levaram o projetor bem na véspera da estreia de um filme policial.
+        iris: E repara bem na numeração dos códigos, mil e um, mil e dois, mil e três, porque a Matilde registra tudo em sequência e nunca pula um número.
+        narra: De repente, o telefone preto preso na parede começa a tocar. Íris olha para o aparelho surpresa antes de apontar para você atender.
+        iris (surpreso): Caramba, faz meses que ninguém liga nesse ramal.
+        tel rangel (bravo): Escuta aqui, acabou de sumir o Diamante Escarlate da Galeria Lumière! Deu um apagão no meio da festa, abriram o cofre com cem convidados na sala e ninguém viu nada!
+        tel rangel: A viatura da ronda já registrou a ocorrência, então acha o número dessa ficha para mim logo porque o prefeito já está me ligando para cobrar resposta.
       `,
     },
     {
@@ -110,10 +101,10 @@ export const chapter1: Chapter = {
       kind: "scene",
       id: "1.c",
       script: `
-        iris: Três fichas na mesma galeria em seis meses. Uma pedra na vidraça, um alarme que disparou sozinho e agora isto.
-        iris (desconfiado): Cofre não leva susto. Alguém assustou o cofre.
-        voce: A ficha fala em apagão. Doze minutos inteiros.
-        iris: No escuro ninguém vê. Mas gente elegante reclama de tudo, e a ronda anota. Procure nos depoimentos.
+        iris: Olha só, três ocorrências na mesma galeria em seis meses. Primeiro quebraram uma vidraça, depois um alarme disparou no meio da madrugada, e agora somem com o diamante.
+        iris (desconfiado): Alarme de cofre não dispara à toa desse jeito, alguém estava testando essa porta faz tempo.
+        voce: Pelo resumo da ficha, o apagão durou doze minutos inteiros.
+        iris: No escuro mesmo ninguém ia enxergar muita coisa, mas esse pessoal da festa costuma reclamar de tudo para a ronda, então vale dar uma olhada nos depoimentos.
       `,
     },
     {
@@ -141,24 +132,20 @@ export const chapter1: Chapter = {
       kind: "scene",
       id: "1.d",
       script: `
-        narra: Passos apressados na escada. Um tropeço no terceiro degrau. Um palavrão que a Gazeta não publicaria.
-        clara (bravo): Quem fez essa escada devia estar na gaveta de homicídios.
-        clara (feliz): Clara Salles, Gazeta Cinzenta. É a primeira vez que a polícia me acha antes de a edição fechar às quatro.
-        * [razao] O que você viu na escada de serviço?
-        > clara (desconfiado): Direto ao ponto. Gostei.
-        > clara: Nada de rodeio de delegacia.
-        * [empatia] Você se machucou na queda?
-        > clara: Só o orgulho. E o salto esquerdo.
-        > clara (feliz): Se eu cobrir o resto do caso manca, a culpa é desse degrau.
-        * [ironia] E a foto do vulto, saiu nítida?
-        > clara (triste): Saiu. Um belo retrato da escuridão.
-        > clara (desconfiado): Meu editor quase chorou em cima do negativo.
-        clara: Eu subia atrás de um bom ângulo e a luz caiu. Alguém de vermelho passou por mim sem fazer barulho. Cheirava a terebintina.
-        iris (desconfiado): Solvente de pintor.
-        clara: Ou de quem conserta pintura. Se o porão achar alguma coisa, a Gazeta paga o café.
-        tel rangel (feliz): Boa notícia, sangue novo. A porta do cofre grava quem entra, e o crachá é do Sombra, o chefe da segurança. Já cumpriu pena. Amanhã você confirma e a gente almoça.
-        narra: Íris apaga a lâmpada grande e vai embora. Você fica com a pequena e com o caderno do Silva. Na última página escrita, há uma frase só.
-        nota silva: A Matilde nunca pula. Então por que ela pulou?
+        narra: Alguém desce a escada correndo e bate de leve na porta aberta antes de entrar com uma câmera pendurada no pescoço e o cabelo molhado de chuva.
+        clara (feliz): Oi, sou Clara Salles, da Gazeta Cinzenta. Confesso que estranhei, porque é a primeira vez que a polícia me chama antes de o jornal fechar às quatro da manhã.
+        * [razao] O que exatamente você viu na escada de serviço da galeria?
+        > clara (desconfiado): Assim que é bom, sem enrolação, porque lá em cima eles me fizeram repetir a mesma coisa três vezes.
+        * [empatia] Você veio andando nesse temporal todo? Toma um café antes.
+        > clara (feliz): Pior que eu aceito mesmo, passei a última hora correndo debaixo de chuva para não perder o fechamento da edição.
+        * [ironia] E você conseguiu fotografar quem passou na escada?
+        > clara (triste): Até tentei, mas com tudo apagado só saiu um borrão escuro que quase fez meu editor arrancar os cabelos.
+        clara: Eu estava subindo para pegar um ângulo melhor do salão quando a luz caiu, e aí passou alguém de vestido vermelho correndo por mim na escada, com um cheiro muito forte de terebintina.
+        iris (desconfiado): Terebintina é solvente de pintor.
+        clara: Pois é, ou de quem trabalha restaurando quadro. Se vocês descobrirem alguma coisa aqui embaixo, me avisam que eu pago o café da semana inteira.
+        tel rangel (feliz): Ei, ótima notícia! A fita da porta do cofre pegou o crachá do Bruno Marchetti, o chefe de segurança que já tem passagem pela polícia, então amanhã cedo você passa lá só para confirmar.
+        narra: Íris apaga a luz principal, pega o guarda-chuva e vai embora. Você fica mais um pouco na mesa, abre o caderno que Tomás Silva deixou na gaveta e encontra uma única anotação na última página.
+        nota silva: A Matilde nunca pula um código. Então por que tem número faltando no arquivo?
       `,
     },
   ],

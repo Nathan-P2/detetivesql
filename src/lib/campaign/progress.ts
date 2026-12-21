@@ -144,7 +144,7 @@ const fullChapters = (save: Save) =>
   }).length;
 
 export const MEDALS: { id: string; name: string; text: string; secret?: boolean; won: (save: Save) => boolean }[] = [
-  { id: "degrau", name: "Terceiro degrau", text: "Sobreviver à primeira noite no porão.", won: (s) => s.chapter > 1 },
+  { id: "degrau", name: "Primeiro plantão", text: "Sobreviver à primeira noite no porão.", won: (s) => s.chapter > 1 },
   { id: "estrelas", name: "Sem borrão", text: "Três estrelas em todas as missões de um capítulo.", won: (s) => fullChapters(s) >= 1 },
   { id: "mesa", name: "Sem piscar", text: "Vencer um confronto sem errar nenhuma prova.", won: (s) => cleanConfronts(s) >= 1 },
   { id: "rato", name: "Rato de arquivo", text: "Fazer cem perguntas à Matilde.", won: (s) => s.queries >= 100 },

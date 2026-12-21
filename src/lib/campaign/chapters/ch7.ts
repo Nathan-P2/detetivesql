@@ -5,12 +5,12 @@ export const chapter7: Chapter = {
   number: 7,
   title: "O que falta",
   when: "Sexta-feira, 19 de novembro de 1954, nove da noite",
-  teaser: "Íris tranca a porta por dentro e ensina a última lição: perguntar pelo que não está lá.",
+  teaser: "Íris tranca a porta do porão por dentro e puxa três caixas esquecidas do armário para mostrar o que sumiu do arquivo.",
   place: "porao",
   headline: {
     title: "Comissário Rangel se aposenta hoje",
-    deck: "Trinta anos de serviços à cidade. Homenagem às 20h, no pátio da 4ª Delegacia, com faixa e banda.",
-    briefs: ["Santa Aurélia zarpa às 23:30", "Colegas compram vara de pescar", "Chuva entra no décimo dia"],
+    deck: "Depois de trinta anos na polícia, o comissário recebe homenagem às 20h no pátio da 4ª Delegacia.",
+    briefs: ["Navio Santa Aurélia parte às 23:30", "Colegas organizam festa de despedida", "Chuva entra no décimo quarto dia"],
   },
   steps: [
     {
@@ -18,18 +18,16 @@ export const chapter7: Chapter = {
       id: "7.a",
       script: `
         @porao
-        narra: Íris tranca a porta por dentro e baixa a lâmpada até a mesa. Três caixas de papel-carbono, amarradas com barbante fino. Cheiram a pó de arquivo e medo velho.
-        iris: Até hoje você perguntou pelo que existe. Isso qualquer um aprende. Hoje eu te ensino a perguntar pelo que falta, meu bem.
-        * [razao] As fichas que o Silva contou no caderno.
-        > iris (surpreso): Ele contou? Então você chegou mais perto do fundo do que eu pensava.
-        > iris: Ele também parou de dormir nessa semana.
-        * [empatia] Suas mãos estão tremendo, Íris.
-        > iris (triste): É a válvula doze. Quando ela esquenta, treme o porão inteiro.
-        > iris: Senta. Não repara nisso agora.
-        * [ironia] O que falta aqui é um café decente.
-        > iris (feliz): Falta sempre. Mas hoje não é de café que eu falo.
-        iris: Tudo que eu datilografo sai em duas vias. O original vai para a Matilde. A cópia de carbono fica na minha gaveta. Ninguém nunca perguntou por ela.
-        iris: JOIN só mostra quem tem par. LEFT JOIN traz a gaveta da esquerda inteira. Onde alguém apagou a outra metade, ela imprime vazio.
+        narra: Íris gira a chave na porta por dentro, abaixa a luminária em cima da mesa e coloca ali três caixas antigas cheias de papel-carbono amarradas com barbante.
+        iris: Até hoje você só perguntou à Matilde pelo que existe nas gavetas, mas agora eu vou te mostrar como descobrir o que alguém apagou de lá.
+        * [razao] São as ocorrências que o Tomás Silva anotou no caderno que estavam faltando.
+        > iris (surpreso): Então você achou aquelas anotações dele... foi nessa mesma semana que ele parou de dormir direito aqui embaixo.
+        * [empatia] Íris, você está com a mão tremendo, o que aconteceu?
+        > iris (triste): Não liga para isso agora, senta aqui comigo porque a gente não tem muito tempo antes de alguém descer.
+        * [ironia] Se o que está faltando aqui embaixo for um café decente, eu já descobri faz tempo.
+        > iris (feliz): Pois é, café bom nunca sobrou por aqui, mas hoje o assunto é bem mais sério.
+        iris: Tudo o que eu datilografo há anos sai em duas vias: o original entra na Matilde e a cópia de carbono eu guardo nessas caixas, só que ninguém lá de cima nunca perguntou por elas.
+        iris: O JOIN comum só traz o que tem par nos dois lados, mas com o LEFT JOIN você puxa todas as cópias e descobre exatamente onde ficou um buraco vazio na outra gaveta.
       `,
     },
     {
@@ -57,11 +55,11 @@ export const chapter7: Chapter = {
       kind: "scene",
       id: "7.b",
       script: `
-        voce (desconfiado): Treze fichas apagadas. Seis são duplicatas. As outras sete...
-        iris: Leia em voz alta. Eu já sei de cor, mas preciso ouvir sair da boca de outra pessoa.
-        voce: Nassau. Nassau. O Barão do Cais. O Silva.
-        iris (triste): A Matilde nunca pula. Fizeram ela pular.
-        iris: Para arrancar uma ficha do arquivo é preciso uma chave. E a senhora barulhenta anota a chave, porque ninguém lembrou de mandar ela esquecer.
+        voce (desconfiado): São treze fichas apagadas no total. Seis eram só duplicatas, mas as outras sete...
+        iris: Lê em voz alta para mim, porque eu já sei de cor o que está escrito aí, mas preciso ouvir de outra pessoa.
+        voce: Contrabando da Nassau, denúncias sobre o Barão do Cais, o desaparecimento do Tomás Silva e a saída do carro 404 na madrugada de ontem.
+        iris (triste): A Matilde nunca pula um código por conta própria, alguém apagou essas sete fichas de propósito.
+        iris: Só que para apagar qualquer registro da máquina precisa usar uma chave, e a Matilde anota automaticamente de quem era a chave usada.
       `,
     },
     {
@@ -89,20 +87,18 @@ export const chapter7: Chapter = {
       kind: "scene",
       id: "7.c",
       script: `
-        narra: A Matilde imprime o nome devagar, letra por letra. A sala inteira escuta o martelo bater. Íris não olha para o papel.
-        iris (triste): Demorou menos do que eu pensava. O Silva levou dois meses.
-        * [empatia] Quem obrigou você?
-        > iris (surpreso): Obrigada por não perguntar por quê.
-        > iris (triste): A maioria pergunta por quê primeiro, como se o medo fosse escolha.
-        * [razao] Você me ensinou a pergunta que te entrega.
-        > iris (feliz): Fui boa professora, pelo menos.
-        > iris: Chega um dia em que a gaveta pesa mais do que a gente.
-        * [ironia] E eu aqui elogiando o seu café.
-        > iris (triste): O café sempre foi de verdade. Foi a única coisa que eu não apaguei.
-        iris: Meu filho, Davi. Preso em maio por uma briga que não começou. Toda vez que uma ficha precisava sumir, alguém descia essa escada e me perguntava se ele tinha dormido bem.
-        voce (bravo): Quem?
-        iris (medo): Se eu disser o nome, o Davi não chega ao café da manhã. Não posso dizer e não posso escrever.
-        iris: Mas eu guardei as cópias. E ensinei você a perguntar. A Matilde não tem filho, meu bem. Ela pode responder.
+        narra: A Matilde imprime o nome devagar na fita de papel e o silêncio pesa na sala enquanto Íris evita olhar para a impressora.
+        iris (triste): Você chegou até aqui muito mais rápido do que eu imaginava. O Tomás levou dois meses para descobrir.
+        * [empatia] Quem foi que te obrigou a fazer isso, Íris?
+        > iris (surpreso): Obrigada por perguntar quem, em vez de me julgar antes de saber o que aconteceu.
+        * [razao] Você mesma me deu as cópias e me ensinou a consulta que entrega o seu nome.
+        > iris (triste): Eu não aguentava mais carregar isso sozinha, precisava que alguém tirasse essas fichas da gaveta de uma vez.
+        * [ironia] E eu achando que você só tinha segredo sobre a receita daquele café.
+        > iris (triste): Olha, pelo menos o café daqui sempre foi honesto, foi o que sobrou.
+        iris: O meu filho, o Davi, foi preso em maio por uma briga de bar que ele nem começou. Desde então, toda vez que precisavam sumir com uma ficha, alguém descia aqui e perguntava se o meu filho estava seguro na cela.
+        voce (bravo): Quem estava fazendo isso com você?
+        iris (medo): Se eu falar ou escrever o nome dele, o Davi não passa desta noite. Eu simplesmente não posso dizer.
+        iris: Mas eu guardei todas as cópias e te ensinei como usar a Matilde, porque ela não tem filho para proteger e pode te dar essa resposta.
       `,
     },
     {
@@ -129,25 +125,22 @@ export const chapter7: Chapter = {
       kind: "scene",
       id: "7.d",
       script: `
-        narra: Augusto Rangel. O nome fica na fita, secando sob a lâmpada fraca.
-        narra: Passos na escada. Alguém desce no escuro. O sapato sai do segundo degrau direto para o quarto.
-        iris (medo): Só quem é da casa pula o terceiro.
-        rangel (feliz): Trabalhando numa sexta à noite! O porão me enche de orgulho, sangue novo.
-        rangel: Íris, minha flor. O Davi mandou lembranças.
-        * [ironia] Inventário, chefe. Estamos contando goteiras.
-        > rangel (feliz): Quando chegar a cem, me avisa que eu mando pintar a parede.
-        > rangel (desconfiado): Só não perde tempo contando o que já secou.
-        * [razao] Estou fechando a ficha do Vitor Kael.
-        > rangel: Latrocínio. Dez letras. Não precisa de mais papel que isso.
-        > rangel (feliz): O prefeito adora um número redondo e um caso fechado.
-        * [empatia] A Íris está cansada. Já vamos fechar.
-        > rangel (desconfiado): Cuida bem dela. Eu cuido.
-        > rangel: Ela sabe como eu sou atencioso com a família dos meus.
-        rangel: Amanhã é o meu último dia, sabia? Trinta anos de casa. À noite tem um barco me esperando, ar do mar, essas coisas de velho.
-        rangel (desconfiado): Fecha esse caso até lá. Seria uma pena passar a pasta para alguém que não entende de papel.
-        narra: Ele sobe sem acender a luz. O pé pula o terceiro degrau sem procurar, como quem já fez isso mil vezes.
-        iris (medo): O Santa Aurélia sai amanhã, às onze e meia da noite.
-        voce (bravo): Então temos até as onze e meia.
+        narra: O nome de Augusto Rangel aparece no topo da fita impressa sob a luz amarela da mesa.
+        narra: No mesmo instante, passos pesados descem a escada do corredor e a maçaneta gira devagar. Íris puxa a fita da impressora e esconde no bolso do avental.
+        iris (medo): É ele, disfarça e guarda o caderno.
+        rangel (feliz): Olha só, trabalhando até tarde numa sexta-feira à noite! Assim que eu gosto de ver esse porão funcionando.
+        rangel: E aí, Íris, tudo tranquilo? Passei lá na carceragem hoje cedo, o Davi mandou lembranças para você.
+        * [ironia] Só conferindo o inventário, comissário, já que não temos nada melhor para fazer numa sexta.
+        > rangel (feliz): Isso aí, continua organizando papelada que é ótimo para passar o tempo, só não fica mexendo em coisa velha que já está resolvida.
+        * [razao] Estou fechando os últimos detalhes do caso do Vitor Kael.
+        > rangel: Isso já está fechado como latrocínio, não tem por que gastar papel à toa com o que já está resolvido para a prefeitura.
+        * [empatia] A Íris está exausta, comissário, a gente já estava fechando tudo para ir embora.
+        > rangel (desconfiado): Faz muito bem em cuidar dela, eu mesmo sempre fiz questão de olhar de perto pela família do pessoal daqui.
+        rangel: Amanhã é o meu último dia na delegacia, sabia? Trinta anos de serviço, e à noite já tenho viagem marcada de navio para descansar um pouco.
+        rangel (desconfiado): Então vê se encerra essas pendências logo, porque seria muito chato ter que passar o arquivo para outra pessoa na semana que vem.
+        narra: Ele dá um tapinha no batente da porta, sobe a escada assobiando baixo e some no corredor.
+        iris (medo): O navio Santa Aurélia parte amanhã às onze e meia da noite. Ele vai embora naquele navio.
+        voce (bravo): Então a gente tem até as onze e meia de amanhã para impedir isso.
       `,
     },
   ],

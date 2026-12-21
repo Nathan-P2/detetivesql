@@ -5,12 +5,12 @@ export const chapter6: Chapter = {
   number: 6,
   title: "O relojoeiro",
   when: "Quinta-feira, 18 de novembro de 1954, nove da manhã",
-  teaser: "Um relógio parado às 02:17, meia etiqueta e um carro preto na única ponte que sai do Cais.",
+  teaser: "Um relógio parado às 02:17, meia etiqueta rasgada e um carro preto cruzando a única ponte que sai do Cais.",
   place: "interrogatorio",
   headline: {
-    title: "Curador confessa fraude",
-    deck: "Vance vendeu o diamante em junho e encomendou o próprio roubo. O comprador segue sem rosto.",
-    briefs: ["Seguradora cancela perícia e champanhe", "Galeria reabre com entrada gratuita", "Relojoeiro é enterrado na hora certa"],
+    title: "Curador confessa fraude do seguro",
+    deck: "Arthur Vance admite que vendeu o diamante em junho e armou o próprio roubo, mas o comprador segue sem rosto.",
+    briefs: ["Seguradora cancela perícia oficial", "Galeria reabre com entrada gratuita", "Vizinhos prestam homenagem a Vitor Kael"],
   },
   steps: [
     {
@@ -18,16 +18,16 @@ export const chapter6: Chapter = {
       id: "6.a",
       script: `
         @porao
-        narra: Ninguém dormiu. Íris pôs uma xícara a mais na mesa, para as oito horas. Já passam das nove.
-        iris (triste): Ele disse que vinha.
-        * [empatia] Eu devia ter ficado naquela esquina.
-        > iris (neutro): Devia nada, meu bem. Foi o comissário quem mandou o porão dormir.
-        * [razao] Ele deixou uma hora e meia etiqueta. Vamos usar as duas.
-        > iris (neutro): É assim que se respeita quem morre com papel na mão.
-        * [ironia] Ele avisou que podia se atrasar.
-        > clara (triste): Não tem graça. Tem um pouco. Não, não tem.
-        clara: Relógio parado às 02:17. Uma vizinha ouviu o baque e viu um carro preto rasgar a chuva rumo à ponte.
-        iris: Chegaram quatro gavetas novas. Carros, pedágio, navios e cargas. Só existe uma ponte para sair do Cais, e ela anota tudo.
+        narra: Ninguém conseguiu dormir direito. Íris deixou uma xícara extra separada em cima da mesa para as oito da manhã, mas já passam das nove.
+        iris (triste): Ele tinha dado a palavra que vinha conversar com a gente hoje.
+        * [empatia] Eu devia ter ficado esperando naquela esquina em vez de ir embora.
+        > iris (neutro): Não fica se culpando à toa, quem mandou encerrar o plantão e ir para casa foi o comissário.
+        * [razao] Ele conseguiu deixar um horário e meia etiqueta na mão, vamos começar puxando essas duas pistas.
+        > iris (neutro): Você tem razão, o melhor que a gente faz pelo Vitor agora é descobrir quem fez isso.
+        * [ironia] Ele bem que avisou no telefone que podia se atrasar.
+        > clara (triste): Olha, eu até gosto do seu humor, mas hoje realmente não dá.
+        clara: O relógio dele parou às 02:17, e uma vizinha ouviu o barulho na rua e viu um carro preto saindo em disparada pela chuva em direção à ponte.
+        iris: Acabaram de chegar quatro gavetas novas para o arquivo: veículos, pedágio, navios e cargas. Como só existe uma ponte para sair do Cais, esse carro teve que passar por ela.
       `,
     },
     {
@@ -53,13 +53,13 @@ export const chapter6: Chapter = {
       kind: "scene",
       id: "6.b",
       script: `
-        narra: Silêncio no porão. Até a Matilde parece prender as válvulas.
-        clara (surpreso): "4ª Delegacia." Não é do Cais. É em cima da nossa cabeça.
-        iris (medo): O 404 dorme no nosso pátio, meu bem. A chave fica lá em cima.
-        voce: Quem tira o carro assina alguma folha?
-        iris: Uma folha de saída. Só desce para o arquivo quando o dia acaba.
-        clara (desconfiado): Alguém da casa dirigiu até lá. Com que cara a gente sobe essa escada agora?
-        iris: Com a cara de sempre. E de olhos na etiqueta.
+        narra: O silêncio toma conta do porão quando o nome sai impresso na folha da Matilde.
+        clara (surpreso): Quarta Delegacia?! Esse carro não veio do Cais, ele saiu daqui mesmo!
+        iris (medo): O 404 fica estacionado no nosso pátio, e a chave dele fica pendurada no quadro lá em cima.
+        voce: Quem pega carro da frota precisa assinar algum controle de saída?
+        iris: Precisa assinar uma folha de saída no plantão, mas essas folhas só descem para o arquivo no fim do expediente.
+        clara (desconfiado): Então alguém da própria delegacia dirigiu até o beco ontem de madrugada... como é que a gente vai encarar o pessoal lá em cima agora?
+        iris: Agindo normalmente, sem dar bandeira, enquanto a gente termina de puxar aquela etiqueta de carga que o Vitor deixou.
       `,
     },
     {
@@ -86,11 +86,11 @@ export const chapter6: Chapter = {
       kind: "scene",
       id: "6.c",
       script: `
-        clara (desconfiado): Um estojo de violoncelo. Quem despacha música para as Bahamas?
-        iris: Quem não quer que abram a tampa.
-        clara: Sábado, onze e meia da noite. Depois disso, o diamante verdadeiro vira conversa de bar.
-        voce: O Vance engoliu o dinheiro. Falta saber com quem ele combinava o passo.
-        iris (desconfiado): No domingo a luz voltou às 22:50. Ele só chamou a polícia às 23:02. Doze minutos compram muita conversa.
+        clara (desconfiado): Um estojo de violoncelo despachado para as Bahamas? Quem é que manda instrumento musical nesse esquema?
+        iris: Alguém que não quer chamar atenção da alfândega nem ver ninguém abrindo o estojo.
+        clara: E o navio sai sábado às onze e meia da noite, depois disso o diamante verdadeiro some no mar e acabou.
+        voce: Já sabemos que o Vance recebeu o dinheiro da venda, agora falta descobrir com quem ele estava falando na noite do roubo.
+        iris (desconfiado): Repara numa coisa: no domingo a luz voltou às 22:50, mas o Vance só ligou para a delegacia às 23:02. Dá para conversar bastante em doze minutos.
       `,
     },
     {
@@ -119,58 +119,58 @@ export const chapter6: Chapter = {
       who: "vance",
       place: "interrogatorio",
       intro: `
-        narra: Arthur Vance ajeita a gravata-borboleta no reflexo do vidro escuro. Os dedos tremem um milímetro.
-        vance: Espero que seja breve. Tenho uma inauguração para reinaugurar.
+        narra: Na sala de interrogatório, Arthur Vance ajeita a gravata-borboleta olhando o reflexo no vidro escuro, tentando disfarçar que a mão está tremendo.
+        vance: Espero que isso não demore muito, porque ainda tenho mil coisas para resolver na galeria hoje.
       `,
       lies: [
         {
           mood: "neutro",
-          text: "Companhia Nassau? Nunca ouvi esse nome na minha vida.",
+          text: "Companhia Nassau? Nunca ouvi falar dessa empresa na minha vida, não faço ideia do que você está falando.",
           proofs: ["4.2", "6.3"],
-          deflect: "Não vejo nome de companhia nenhuma nesse papel. Alguém mais vê?",
+          deflect: "Eu não estou vendo nome de empresa nenhuma nesse papel, você está tentando me confundir?",
           broken: `
-            vance (surpreso): Isso foi apenas a venda discreta de um imóvel.
-            voce: De quarenta e dois quilates.
+            vance (surpreso): Tudo bem, isso foi só uma venda particular e discreta de um bem meu, nada ilegal.
+            voce: Um bem particular de quarenta e dois quilates.
           `,
         },
         {
           mood: "desconfiado",
-          text: "O Kael fazia um serviço técnico. Mal sei o sobrenome dele.",
+          text: "O Vitor Kael era apenas um técnico de fora que revisava o alarme, eu mal sei o nome dele direito.",
           proofs: ["5.2"],
-          deflect: "Isso fala dele, não de mim. Meus pêsames à viúva.",
+          deflect: "Esse papel fala sobre o técnico, não tem nada que me ligue a ele.",
           broken: `
-            vance (medo): Quatorze? Eu sou um homem pontual. Meu relógio atrasa.
+            vance (medo): Quatorze ligações? Eu sou um homem muito exigente com o horário das manutenções, só isso.
           `,
         },
         {
           mood: "bravo",
-          text: "Quando a luz voltou, a primeira coisa que fiz foi chamar a polícia!",
+          text: "Assim que a luz voltou no domingo, a primeira coisa que eu fiz foi pegar o telefone e chamar a polícia!",
           proofs: ["6.3"],
-          deflect: "Às 23:02, está registrado. Onde está o crime em chamar a polícia?",
+          deflect: "Minha ligação para a delegacia às 23:02 está registrada aí, qual é o problema?",
           broken: `
-            vance (triste): Liguei para dizer que deu errado. Que levaram antes da hora.
+            vance (triste): Está bem, eu liguei para avisar que tinha dado tudo errado e que alguém tinha levado a pedra antes da hora.
           `,
         },
       ],
       outro: `
-        vance (triste): Vendi em junho. A galeria estava morta e a pedra era a única coisa viva lá dentro.
-        vance: O vidro ficaria no cofre até a perícia. No domingo o Kael apagaria a luz e jogaria a réplica no mar. O seguro pagaria um roubo perfeito.
-        voce: Só que ele entregou a cópia do crachá para a Helena.
-        vance (bravo): Ele teve um ataque de consciência. Um relojoeiro!
-        * [razao] Quem sabia que ele ia falar?
-        > vance (medo): Eu não matei ninguém. Juro.
-        * [empatia] Você não queria que ele morresse.
-        > vance (triste): Queria que ele se calasse. Achei que eram coisas diferentes.
-        * [ironia] Cuidado, doutor. Consciência pega.
-        > vance (triste): Poupe-me do seu sarcasmo barato.
-        vance (medo): Só contei a uma pessoa que o Kael ia abrir a boca. À polícia. Está no meu depoimento do dia 16.
-        voce (desconfiado): A quem, na polícia?
-        narra: A porta se abre. No corredor estão o comissário, dois guardas e Íris, com a bandeja de café. Vance olha para lá e perde a cor.
-        vance (medo): Eu não tenho mais nada a declarar.
-        rangel (feliz): Que maldade deixar o doutor nessa sala fria! Daqui eu assumo, sangue novo.
+        vance (triste): Eu vendi o diamante em junho porque a galeria estava quebrada, afundada em dívida, e era a única coisa de valor que ainda me restava.
+        vance: O plano era deixar a réplica de vidro no cofre até a festa, aí o Kael apagaria a luz, sumiria com a pedra falsa e o seguro cobriria o roubo.
+        voce: Só que o Vitor se arrependeu e entregou a cópia do crachá para a Helena.
+        vance (bravo): Pois é, justo na última hora o relojoeiro resolveu ter crise de consciência e botou tudo a perder!
+        * [razao] Quem mais sabia que o Vitor ia procurar a polícia?
+        > vance (medo): Eu juro que não mandei matar ninguém, eu não tenho coragem para uma coisa dessas!
+        * [empatia] Pelo visto a situação saiu completamente do seu controle.
+        > vance (triste): Eu só queria que ele ficasse quieto por uns dias, nunca achei que alguém fosse matar o rapaz.
+        * [ironia] Ainda bem que você não teve crise de consciência também, né?
+        > vance (triste): Por favor, eu já estou com a vida arruinada aqui, não precisa ficar jogando isso na minha cara.
+        vance (medo): Eu só contei para uma pessoa que o Kael ia abrir o bico para o porão, foi quando prestei depoimento aqui na delegacia no dia dezesseis.
+        voce (desconfiado): Você contou isso para quem aqui dentro?
+        narra: Antes de ele responder, a porta se abre e entram o comissário Rangel, dois guardas e Íris trazendo uma bandeja de café. Vance olha para a porta e fica branco na hora.
+        vance (medo): Quer saber? Eu não vou falar mais nada sem meu advogado.
+        rangel (feliz): Mas que exagero deixar o doutor Vance nessa sala gelada! Pode deixar que daqui para frente eu mesmo assumo o interrogatório.
         @porao
-        narra: Tarde da noite, duas páginas coladas do caderno do Silva se soltam com o vapor do café.
-        nota silva: Contei as fichas de junho. Faltam duas. Contei as de julho. Faltam três. Quem apaga tem a chave do porão.
+        narra: Mais tarde, no porão vazio, duas páginas grudadas no caderno de Tomás Silva se soltam com o vapor do café quente.
+        nota silva: Conferi as fichas de junho e faltam duas, conferi julho e faltam três. Quem está apagando ocorrência tem a chave daqui do porão.
       `,
     },
   ],

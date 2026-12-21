@@ -5,12 +5,12 @@ export const chapter8: Chapter = {
   number: 8,
   title: "O Barão do Cais",
   when: "Sábado, 20 de novembro de 1954, seis da tarde",
-  teaser: "O navio zarpa às onze e meia. Falta entender a hora que um relojoeiro deixou.",
+  teaser: "O navio Santa Aurélia parte às onze e meia da noite, e ainda falta entender o horário que o relojoeiro deixou antes de morrer.",
   place: "doca",
   headline: {
     title: "O relógio estava certo",
-    deck: "Um volume sem navio, uma conta sem nome e uma lancha que salário de polícia não paga.",
-    briefs: ["Santa Aurélia zarpa sem passageiro", "Homenagem no pátio é cancelada", "Chuva dá trégua de onze minutos"],
+    deck: "Uma carga sem navio, uma conta sem titular e gastos de luxo que salário nenhum de comissário consegue explicar.",
+    briefs: ["Santa Aurélia zarpa com cabine vazia", "Homenagem no pátio da 4ª é cancelada", "Chuva finalmente dá trégua na cidade"],
   },
   steps: [
     {
@@ -18,17 +18,17 @@ export const chapter8: Chapter = {
       id: "8.a",
       script: `
         @porao
-        narra: Faltam cinco horas e meia para o apito do navio. Clara desce correndo e pula o terceiro degrau sem nem olhar. Já é da casa.
-        clara (feliz): Extratos de todos os funcionários da Prefeitura, com assinatura de juiz! Ele me devia uma manchete que eu engavetei.
-        iris: Já sabemos quem, meu bem. Falta o papel que nenhum promotor consiga amassar.
-        clara (desconfiado): E falta entender o Vitor. "Confie na hora que eu deixar." Ele deixou 02:17.
-        * [razao] O laudo diz que o relógio quebrou na queda.
-        > clara (bravo): O laudo assinado pelo Rangel. Papel dele não marca hora certa.
-        * [empatia] Ele estava tentando avisar a gente antes do fim.
-        > iris (triste): Estava. E nós vamos ouvir o que ele deixou, nem que seja a última coisa.
-        * [ironia] Quarenta relógios na oficina, e o único que fala é o parado.
-        > clara (feliz): Essa eu guardo para o rodapé da primeira página.
-        iris: Ponha a madrugada dele em ordem. Telefone e ponte, tudo numa fita só.
+        narra: Faltam pouco mais de cinco horas para o navio partir. Clara desce a escada correndo com uma pasta grossa debaixo do braço e joga os papéis em cima da mesa.
+        clara (feliz): Consegui os extratos bancários de todos os funcionários da prefeitura com ordem assinada por juiz! Ele estava me devendo um favor antigo do jornal.
+        iris: Saber que é o Rangel já não basta, a gente precisa de prova no papel que nenhum promotor nem advogado consiga derrubar.
+        clara (desconfiado): E ainda falta decifrar o que o Vitor quis dizer no telefone com "confia no horário que eu deixar", porque o relógio dele estava parado às 02:17.
+        * [razao] O laudo oficial diz que o relógio quebrou na hora da queda.
+        > clara (bravo): O laudo que o próprio Rangel mandou assinar, né? Eu não acredito numa linha daquilo.
+        * [empatia] Ele estava tentando deixar uma pista para a gente antes de morrer.
+        > iris (triste): Estava mesmo, e a gente só vai sossegar quando entender exatamente o que ele queria avisar.
+        * [ironia] Uma oficina inteira cheia de relógios funcionando e justo o que parou é o que interessa.
+        > clara (feliz): Pois é, pena que eu ainda não posso botar isso na primeira página.
+        iris: Vamos montar a madrugada do dia dezoito em ordem cronológica, juntando as ligações telefônicas e as passagens da ponte numa lista só.
       `,
     },
     {
@@ -55,13 +55,13 @@ export const chapter8: Chapter = {
       kind: "scene",
       id: "8.b",
       script: `
-        voce (triste): 02:22. O telefone tocou aqui no porão. Ninguém atendeu.
-        iris (triste): O comissário tinha mandado todo mundo para casa mais cedo. Eu passei a chave e fui embora.
-        clara (surpreso): Espera. Se ele ligou às 02:22, então estava vivo às 02:17!
-        narra: Os três param em volta do relógio de pulso, dentro do saquinho de provas.
-        voce: Não quebrou na queda. O Vitor parou os ponteiros com a própria mão antes de perder a corda.
-        iris (surpreso): Um relojoeiro não erra o minuto. Dois, um, sete.
-        clara (surpreso): "Doca 3, vol. 21"... Sete. Volume 217!
+        voce (triste): Às 02:22 o telefone daqui do porão tocou e ninguém atendeu.
+        iris (triste): O Rangel tinha mandado todo mundo ir para casa mais cedo naquela madrugada, então eu tranquei a sala e fui embora.
+        clara (surpreso): Espera um segundo! Se o Vitor ligou da oficina às 02:22, então ele ainda estava vivo às 02:17!
+        narra: Os três se inclinam sobre o relógio de pulso guardado no saquinho de provas em cima da mesa.
+        voce: O relógio não quebrou na queda. O próprio Vitor travou os ponteiros em 02:17 de propósito antes de alguém chegar.
+        iris (surpreso): Claro! Dois, um, sete... olha o pedaço da etiqueta rasgada na mão dele.
+        clara (surpreso): "Doca 3, vol. 21" e mais o sete do relógio... Volume 217!
       `,
     },
     {
@@ -89,19 +89,19 @@ export const chapter8: Chapter = {
       id: "8.c",
       script: `
         @doca
-        narra: Doca 3, oito da noite. Bruno Marchetti espera sob a chuva fina, pé de cabra encostado na perna.
-        bruno: Eu disse que pagava.
-        narra: A tampa de madeira range e cede. Dentro, um relógio de pêndulo da altura de uma criança, em silêncio. No lugar do peso, embrulhada em flanela, uma pedra vermelha.
-        clara (surpreso): Esta não tem H.V. na base. É a de verdade.
-        bruno: Tem um bilhete dobrado atrás do mostrador.
-        nota vitor: Para o porão. Eu fiz a fechadura do estojo deles e troquei o recheio. O violoncelo vai viajar com um pedaço de vidro. Desculpem o atraso. V.K.
-        * [empatia] Ele não se atrasou. Nós é que chegamos cinco minutos tarde.
-        > bruno (triste): Chegou alguém. Já é mais do que a maioria consegue nesta cidade.
-        * [razao] Então o Barão ainda acha que está levando a pedra.
-        > bruno (feliz): E vem buscar na doca, achando que ganhou o jogo.
-        * [ironia] O melhor relojoeiro da cidade.
-        > clara (triste): E a vida dele acabou por cinco minutos de diferença.
-        tel iris: Falta o dinheiro, meu bem. Nenhum juiz prende um comissário por causa de um relógio. Volte e some a vida dele.
+        narra: Doca 3, oito da noite. Bruno Marchetti já está esperando debaixo da chuva fina com um pé de cabra na mão.
+        bruno: Eu falei que pagava o favor quando vocês precisassem.
+        narra: A tampa da caixa de madeira range e se solta. Lá dentro há um relógio de pêndulo antigo e, no lugar do peso de metal, um pacote de flanela guardando o Diamante Escarlate.
+        clara (surpreso): Olha a base da pedra, não tem nenhuma inicial riscada. Esse é o diamante verdadeiro!
+        bruno: Espera, tem um bilhete dobrado preso atrás do mostrador.
+        nota vitor: Para o pessoal do porão: eu fiz a fechadura do estojo deles e troquei a pedra antes do embarque, então o violoncelo vai viajar só com vidro. Desculpem o atraso, V.K.
+        * [empatia] Ele não se atrasou nada, a gente é que chegou cinco minutos tarde demais.
+        > bruno (triste): Pelo menos vocês chegaram e acharam o que ele deixou, já é muito mais do que a maioria consegue por aqui.
+        * [razao] Isso quer dizer que o Barão ainda acha que está levando o diamante verdadeiro no estojo.
+        > bruno (feliz): E vai aparecer aqui na doca achando que deu o golpe perfeito.
+        * [ironia] O sujeito trocou a pedra debaixo do nariz deles e ainda deixou recado.
+        > clara (triste): Pena que ele pagou com a própria vida por cinco minutos de diferença.
+        tel iris: Olha, o diamante ajuda muito, mas nenhum juiz vai mandar prender o comissário só por causa de uma caixa na doca. Volta logo para cá e soma os extratos dele.
         @porao
       `,
     },
@@ -130,8 +130,8 @@ export const chapter8: Chapter = {
       kind: "accuse",
       id: "8.y",
       intro: `
-        iris (surpreso): Cento e oitenta e sete mil e quatrocentos. É o total da Conta 1138, até o último centavo.
-        tel clara: O promotor está na linha comigo. Ele quer um nome e três provas que fiquem de pé sozinhas.
+        iris (surpreso): Cento e oitenta e sete mil e quatrocentos cruzeiros, exatamente o mesmo valor que a Nassau depositou na Conta 1138, até o último centavo.
+        tel clara: Estou com o promotor na linha agora! Ele pediu o nome do acusado e três provas sólidas que fechem a conta de ponta a ponta.
       `,
       suspects: ["rangel", "iris", "vance", "otavio", "bruno", "helena"],
       culprit: "rangel",
@@ -141,9 +141,9 @@ export const chapter8: Chapter = {
         { label: "As fichas apagadas", question: "O que liga essa pessoa às sete noites?", proofs: ["7.3"] },
       ],
       outro: `
-        tel clara (feliz): Ele assinou! Os carros já saíram para o cais. Chegam às onze e vinte, se a ponte não travar.
-        iris (bravo): O navio sai às onze e meia. Alguém precisa segurar o Augusto dez minutos lá na doca.
-        voce: Eu converso com ele.
+        tel clara (feliz): Ele assinou o mandado na hora! As viaturas já saíram para o cais e chegam às onze e vinte se não tiver trânsito na ponte.
+        iris (bravo): O Santa Aurélia zarpa às onze e meia, alguém precisa ir até a doca e segurar o Augusto lá por uns dez minutos.
+        voce: Pode deixar que eu vou lá conversar com ele.
       `,
     },
     {
@@ -153,49 +153,49 @@ export const chapter8: Chapter = {
       place: "doca",
       intro: `
         @doca
-        narra: Onze e dez da noite. O Santa Aurélia solta vapor grosso no cais escuro. Rangel atravessa a doca com um estojo de violoncelo e o passo de quem já foi embora.
-        rangel (feliz): Veio se despedir, sangue novo? Que gentileza. Não sabia que o porão saía na chuva.
-        voce: Vim fechar a ficha.
+        narra: Onze e dez da noite. O navio Santa Aurélia solta vapor alto no cais escuro enquanto Augusto Rangel caminha pela doca carregando um estojo de violoncelo.
+        rangel (feliz): Veio se despedir de mim debaixo dessa chuva toda? Não sabia que o pessoal do arquivo se dava tanto trabalho assim.
+        voce: Eu vim só encerrar uma última ficha antes do seu embarque, comissário.
       `,
       lies: [
         {
           mood: "neutro",
-          text: "Na madrugada do dia 18 eu não saí da minha sala. Pergunta para quem quiser.",
+          text: "Na madrugada do dia dezoito eu não saí da minha sala na delegacia nem por cinco minutos, pode perguntar para qualquer um do plantão.",
           proofs: ["8.1", "6.1"],
-          deflect: "Isso aí não diz onde eu estava. Só diz que você anda dormindo pouco.",
+          deflect: "Esse papel aí não prova onde eu estava, só mostra que você anda trabalhando demais e dormindo pouco.",
           broken: `
-            rangel (surpreso): Um carro da frota. Qualquer um pega aquela chave no quadro.
-            voce: O 404 voltou às 02:31. Treze minutos depois, ligaram da Rua do Farol para o plantão. O senhor queria saber se a noite estava calma.
+            rangel (surpreso): Isso é só o registro de um carro da frota, qualquer policial da delegacia pode pegar aquela chave no quadro.
+            voce: O 404 voltou do Cais às 02:31 e treze minutos depois ligaram da Rua do Farol, 40, para o plantão. Você ligou para conferir se estava tudo tranquilo.
           `,
         },
         {
           mood: "bravo",
-          text: "Trinta anos de salário de polícia. Não devo um centavo a ninguém!",
+          text: "Foram trinta anos vivendo honestamente de salário de policial, eu não devo um centavo para ninguém nessa cidade!",
           proofs: ["8.3"],
-          deflect: "Papel. Sempre você e os seus papéis. Isso aí não é dinheiro meu.",
+          deflect: "Você não cansa de trazer papelada solta, né? Isso aí não tem nada a ver com a minha conta.",
           broken: `
-            rangel (bravo): Quem te deu essa porcaria?
-            voce: Um juiz. E a sua lancha nova, em nove parcelas.
+            rangel (bravo): Onde foi que você arranjou essa porcaria de extrato?!
+            voce: Com ordem de um juiz, incluindo o aluguel da Rua do Farol e as nove parcelas da sua lancha nova.
           `,
         },
         {
           mood: "desconfiado",
-          text: "Quem apagou aquelas fichas foi a Íris. A chave é dela. Está escrito na fita.",
+          text: "Se sumiram fichas daquele arquivo, a culpa é da Íris, porque a chave usada nas remoções era a dela e isso está gravado na máquina!",
           proofs: ["7.3"],
-          deflect: "Você está protegendo uma criminosa, sangue novo. Que coisa feia.",
+          deflect: "Você está querendo acobertar uma funcionária que adulterou o arquivo da polícia? Isso pega muito mal.",
           broken: `
-            rangel (medo): Escala de plantão. Você foi ler escala de plantão.
-            narra: Uma figura de guarda-chuva sai de trás dos caixotes.
-            iris (bravo): Eu apaguei, Augusto. E guardei cópia de tudo.
+            rangel (medo): Você foi cruzar a escala de plantão noturno...
+            narra: Uma mulher de guarda-chuva sai de trás dos caixotes empilhados na doca.
+            iris (bravo): Eu apaguei aquelas fichas porque você ameaçou o meu filho, Augusto, mas eu guardei a cópia de carbono de todas elas.
           `,
         },
       ],
       outro: `
-        narra: O estojo escorrega e bate no concreto. O fecho, obra de um relojoeiro, abre sozinho. Um pedaço de vidro comum rola até a água escura.
-        rangel (surpreso): Cadê?
-        voce: Está com quem o Vitor mandou entregar.
-        bruno (feliz): Boa viagem, comissário.
-        narra: Faróis cortam a ponte. Em algum lugar da doca, um relógio de pêndulo bate onze e meia. O Santa Aurélia zarpa sem passageiro.
+        narra: O estojo de violoncelo escorrega da mão de Rangel e bate no concreto. A trava feita por Vitor Kael se abre com o impacto e um pedaço de vidro comum rola até cair na água.
+        rangel (surpreso): Espera... cadê o diamante?!
+        voce: Está seguro onde o Vitor mandou entregar antes de morrer.
+        bruno (feliz): Acho que você perdeu o barco, comissário.
+        narra: Os faróis das viaturas iluminam a ponte e se aproximam rápido da doca. Quando o apito do Santa Aurélia toca às onze e meia, o navio parte sem o seu passageiro.
       `,
     },
     {
@@ -203,10 +203,10 @@ export const chapter8: Chapter = {
       id: "8.z",
       intro: `
         @porao
-        narra: Três da manhã. Em cima da mesa do porão, as cópias de carbono, os extratos e a pedra. Falta decidir a quem entregar.
-        clara: Me dá a história inteira. Nomes, contas, fichas. Amanhã a cidade acorda sabendo.
-        iris (triste): Inteira quer dizer comigo dentro.
-        bruno: Ou a Corregedoria. Devagar, com carimbo. Peixe pequeno foge, mas a Íris fica fora do jornal.
+        narra: Três da manhã no porão da delegacia. Em cima da mesa estão as cópias de carbono, os extratos bancários e o diamante verdadeiro, só esperando você decidir para quem entregar.
+        clara: Me passa essa história completa com nomes, contas e fichas apagadas, que amanhã cedo a cidade inteira acorda sabendo de tudo.
+        iris (triste): Só lembra que publicar tudo também significa colocar o meu nome no meio do escândalo.
+        bruno: Ou você entrega direto para a Corregedoria. Vai demorar mais e algum peixe pequeno pode escapar, mas pelo menos a Íris não vai parar na capa do jornal.
       `,
       endings: [
         {
@@ -215,14 +215,14 @@ export const chapter8: Chapter = {
           text: "Tudo na primeira página. Ninguém escapa, nem Íris.",
           headline: {
             title: "O Barão do Cais era o comissário",
-            deck: "Augusto Rangel chefiou a 4ª Delegacia e o contrabando ao mesmo tempo. A Gazeta publica as fichas apagadas, uma por uma.",
-            briefs: ["Otávio Mendes é preso de pijama", "Arquivista depõe por seis horas", "Parou de chover"],
+            deck: "Augusto Rangel comandava a 4ª Delegacia e o contrabando do porto ao mesmo tempo, enquanto a Gazeta publica todas as fichas apagadas.",
+            briefs: ["Otávio Mendes é preso em casa ainda de pijama", "Arquivista presta depoimento por seis horas", "Chuva finalmente para em Cidade Cinzenta"],
           },
           script: `
             @porao
-            clara (feliz): Três edições no mesmo dia! O Vance está contando tudo, até o que ninguém perguntou.
-            iris: Perdi o cargo. O juiz ouviu a história inteira e me mandou para casa.
-            iris (feliz): O Davi dorme no quarto dele. Ronca igual ao pai. Nunca achei tão bonito.
+            clara (feliz): Já rodamos três edições extras no mesmo dia! O Arthur Vance abriu a boca na delegacia e está entregando todo mundo.
+            iris: Eu acabei perdendo o cargo no arquivo, mas o juiz entendeu que eu fui coagida e me deixou responder em liberdade.
+            iris (feliz): E o mais importante é que o Davi já está em casa dormindo no quarto dele, nunca senti um alívio tão grande na minha vida.
           `,
         },
         {
@@ -230,36 +230,36 @@ export const chapter8: Chapter = {
           label: "Levar à Corregedoria",
           text: "Devagar e em sigilo. Íris fica protegida, e alguém vai escapar.",
           headline: {
-            title: "Comissário preso no próprio dia de festa",
-            deck: "Corregedoria não explica o motivo. A 4ª Delegacia passa a semana de portas fechadas.",
-            briefs: ["Otávio Mendes embarca para Lisboa", "Galeria Lumière vai a leilão", "Parou de chover"],
+            title: "Comissário preso no dia da aposentadoria",
+            deck: "A Corregedoria mantém o inquérito em sigilo enquanto a 4ª Delegacia passa a semana inteira de portas fechadas.",
+            briefs: ["Otávio Mendes embarca às pressas para Lisboa", "Galeria Lumière vai a leilão", "Chuva finalmente para em Cidade Cinzenta"],
           },
           script: `
             @porao
-            bruno: Onze dias, quatro carimbos. O Otávio fugiu com metade da coleção. O Barão, não.
-            clara (triste): Eu tinha a manchete do século e escrevi sobre a chuva.
-            iris (feliz): O Davi saiu na terça. Continuo no cargo. E alguém me deve um café, para variar.
+            bruno: Levou onze dias de papelada na Corregedoria e o Otávio conseguiu fugir com parte da coleção, mas pelo menos o Rangel não escapou.
+            clara (triste): Eu estava com a maior matéria da minha carreira na mão e acabei tendo que escrever notinha sobre a chuva.
+            iris (feliz): O Davi saiu na terça-feira e eu continuei no meu cargo aqui embaixo, então hoje o café é por minha conta.
           `,
         },
       ],
       epilogue: `
         @hotel
-        narra: Semanas depois. Debaixo do letreiro gasto do hotel, alguém de sobretudo espera com uma mala em cada mão.
-        silva (feliz): Você senta torto na minha cadeira. A Íris me contou.
-        voce (surpreso): Tomás Silva.
-        clara (feliz): Primeiro o quarto 302 do Meridiano, depois a casa da minha tia. Repórter também sabe guardar arquivo.
-        silva: Desci pela escada de serviço com as malas na mão. Devo onze diárias até hoje.
-        * [razao] Você já sabia que a Matilde tinha pulado.
-        > silva: Sabia o que faltava. Não sabia quem. Faltou alguém que perguntasse do jeito certo.
-        * [empatia] Você fez falta lá embaixo.
-        > silva (triste): E o porão me fez falta. Nunca pensei que fosse dizer isso de uma goteira.
-        * [ironia] O seu caderno tem mancha de café em todas as páginas.
-        > silva (feliz): É o método. Quanto mais mancha, mais importante a nota.
-        silva: Vim buscar o meu caderno. A cadeira é sua.
+        narra: Algumas semanas depois, com o céu finalmente limpo, um homem de sobretudo espera debaixo do letreiro do Hotel Meridiano segurando duas malas.
+        silva (feliz): Olha só, a Íris me contou que você assumiu a minha mesa lá embaixo e resolveu o que eu não consegui fechar.
+        voce (surpreso): Tomás Silva? Você esteve escondido aqui esse tempo todo?
+        clara (feliz): Primeiro ficou escondido no quarto 302 do Meridiano, depois levei ele para a casa da minha tia. Repórter também sabe guardar segredo quando precisa.
+        silva: Tive que descer pela escada de serviço com as malas na pressa quando percebi que estavam atrás de mim, e até hoje devo onze diárias para o hotel.
+        * [razao] Você já tinha percebido que estavam apagando fichas na Matilde.
+        > silva: Eu sabia que tinham fichas sumindo, mas não tinha como provar quem estava por trás sem acabar morto, então precisei sumir até alguém conseguir puxar o fio certo.
+        * [empatia] A Íris passou meses preocupada achando que tinham feito alguma coisa com você.
+        > silva (triste): Foi a parte mais difícil de ficar sumido, não poder avisar nem ela para não colocar a vida dela em risco.
+        * [ironia] Só achei exagero deixar o seu caderno todo manchado de café na gaveta.
+        > silva (feliz): Aquelas manchas fazem parte do meu método, quanto mais café derramado na página, mais importante era a anotação.
+        silva: Eu só vim mesmo buscar o meu caderno de volta, porque aquela cadeira no porão já é sua.
         @porao
-        iris (feliz): Chefe {nome}. Fica bonito na porta, meu bem. Mandei consertar o terceiro degrau, aliás.
-        narra: Um estrondo na escada. Um palavrão que a Gazeta jamais publicaria.
-        iris: Agora todo mundo tropeça nele.
+        iris (feliz): Chefe {nome}... até que ficou bonito ver o seu nome pintado na plaquinha da porta da S.Q.L.
+        narra: De repente, o telefone preto preso na parede começa a tocar de novo. Íris serve duas xícaras de café quente e empurra uma na sua direção.
+        iris: Pelo visto acabou o sossego aqui embaixo, pode atender que o próximo caso já chegou.
       `,
     },
   ],
