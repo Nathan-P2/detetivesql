@@ -34,7 +34,7 @@ const MOOD_INSTRUCTIONS: Record<Mood, string> = {
   bravo: "tom firme, tenso e contido, com irritação controlada",
   triste: "tom melancólico, mais lento e contido",
   surpreso: "tom levemente espantado e atento",
-  desconfiado: "tom cauteloso, cético e pausado",
+  desconfiado: "tom cauteloso e cético, mas em ritmo natural de conversa",
   medo: "tom baixo, apreensivo e hesitante",
 };
 
@@ -83,6 +83,7 @@ export async function synthesizeGeminiRaw(req: {
   via?: Line["via"];
   apiKey?: string;
   model?: string;
+  timeoutMs?: number;
 }): Promise<GeminiRawAudio> {
   const apiKey = (req.apiKey ?? process.env.GEMINI_API_KEY)?.trim();
   if (!apiKey) throw new Error("GEMINI_API_KEY não configurada.");
@@ -107,13 +108,13 @@ export async function synthesizeGeminiRaw(req: {
           },
         },
       }),
-      signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
+      signal: AbortSignal.timeout(req.timeoutMs ?? GEMINI_TIMEOUT_MS),
     }
   );
 
   if (!response.ok) {
     const detail = await response.text().catch(() => "");
-    throw new Error(`Gemini TTS falhou (${response.status})${detail ? `: ${detail.slice(0, 180)}` : ""}`);
+    throw new Error(`Gemini TTS falhou (${response.status})${detail ? `: ${detail.slice(0, 1200)}` : ""}`);
   }
 
   const payload = (await response.json()) as {

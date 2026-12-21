@@ -134,7 +134,27 @@ function encodePcmToMp3(pcm: Buffer, sampleRate: number, outFile: string) {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function generateWithRetry(target: TargetLine, provider: "elevenlabs" | "gemini", maxAttempts = 5) {
+function parseRetryDelayMs(msg: string, attempt: number): number {
+  const retryMatch = msg.match(/retryDelay["']?\s*[:=]\s*["']?(\d+(?:\.\d+)?)s/i) ?? msg.match(/retry in\s+(\d+(?:\.\d+)?)s/i);
+  if (retryMatch) {
+    const secs = Number.parseFloat(retryMatch[1]);
+    if (Number.isFinite(secs) && secs > 0) return Math.min(90_000, Math.ceil(secs + 2) * 1000);
+  }
+  return Math.min(65_000, 12_000 * attempt);
+}
+
+function isDailyQuotaError(msg: string): boolean {
+  return (
+    msg.includes("quota_exceeded") ||
+    msg.includes("exceeds your quota") ||
+    msg.includes("PerDay") ||
+    msg.includes("GenerateRequestsPerDay") ||
+    /per day/i.test(msg) ||
+    /limit:\s*0\b/i.test(msg)
+  );
+}
+
+async function generateWithRetry(target: TargetLine, provider: "elevenlabs" | "gemini", maxAttempts = 6) {
   const normalized = normalizeSpeechText(target.text);
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
@@ -152,13 +172,27 @@ async function generateWithRetry(target: TargetLine, provider: "elevenlabs" | "g
         text: normalized,
         mood: target.mood,
         via: target.via,
+        timeoutMs: 90_000,
       });
     } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      const isRateLimit = msg.includes("(429)") || msg.includes("(503)") || msg.includes("RESOURCE_EXHAUSTED");
-      if (!isRateLimit || attempt === maxAttempts) throw err;
-      const waitMs = Math.min(60_000, 6_000 * attempt);
-      console.log(`  [429/503] aguardando ${Math.round(waitMs / 1000)}s (tentativa ${attempt}/${maxAttempts})...`);
+      const msg = err instanceof Error ? `${err.name}: ${err.message}` : String(err);
+      if (isDailyQuotaError(msg)) throw err;
+      const isTransient =
+        msg.includes("(429)") ||
+        msg.includes("(500)") ||
+        msg.includes("(502)") ||
+        msg.includes("(503)") ||
+        msg.includes("(504)") ||
+        msg.includes("RESOURCE_EXHAUSTED") ||
+        msg.includes("TimeoutError") ||
+        msg.includes("timeout") ||
+        msg.includes("aborted") ||
+        msg.includes("fetch failed") ||
+        msg.includes("ECONNRESET") ||
+        msg.includes("sem áudio");
+      if (!isTransient || attempt === maxAttempts) throw err;
+      const waitMs = parseRetryDelayMs(msg, attempt);
+      console.log(`  [retry ${attempt}/${maxAttempts}] ${msg.slice(0, 120)} — aguardando ${Math.round(waitMs / 1000)}s...`);
       await sleep(waitMs);
     }
   }
@@ -259,9 +293,9 @@ async function main() {
         raw = await generateWithRetry(t, provider);
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
-        if (msg.includes("quota_exceeded") || msg.includes("exceeds your quota")) {
+        if (isDailyQuotaError(msg)) {
           quotaReached = true;
-          console.log(`[tts] cota atingida em "${t.id}": interrompendo com segurança.`);
+          console.log(`[tts] cota atingida em "${t.id}": interrompendo com segurança.\n  detalhe: ${msg.slice(0, 300)}`);
           return;
         }
         throw err;
